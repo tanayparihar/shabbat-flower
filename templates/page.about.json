@@ -519,7 +519,7 @@
                 "about_closing_heading": {
                   "type": "text",
                   "settings": {
-                    "text": "<h2>Flowers are temporary.<br/>That is part of why I love them.</h2>",
+                    "text": "<h2>Flowers are temporary.<br/>That is part of why I love them.</h2>",
                     "text_color": "{{ settings.color_palette.color1 }}",
                     "width": "100%",
                     "max_width": "none",
@@ -700,7 +700,15 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "custom_css": [
+        "p{margin-bottom:0;line-height:1.7}",
+        "p+p{margin-top:2rem}",
+        "[class*=_text]>p{line-height:1.3}",
+        "@media (min-width:750px) and (max-width:1199px){.layout-panel-flex--row{flex-direction:column;align-items:stretch;gap:2.5rem}.image-block{width:30rem;align-self:center}}",
+        "@media (max-width:1199px){[class*=_content]>div{gap:5rem}[class*=_text]>p{font-size:1.5rem}}",
+        "@media (max-width:809px){[class*=_content]>div{gap:3.75rem}.custom>*{font-size:1.125rem}[class*=_text]>p{font-size:1.3rem}}"
+      ]
     }
   },
   "order": [

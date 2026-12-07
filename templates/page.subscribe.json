@@ -168,7 +168,7 @@
         "image_1": "shopify://shop_images/hero_subscription.jpg",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
+        "custom_mobile_media": true,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
         "link": "",
@@ -195,8 +195,14 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 90
-      }
+        "padding-block-end": 90,
+        "image_1_mobile": "shopify://shop_images/subscribe.webp"
+      },
+      "custom_css": [
+        "@media (max-width: 1199px) {.hero__container {padding-block: 0;} .hero__content-wrapper {padding-block: 2.5rem 2rem;} [class*=\"_subtext\"] > * {font-size: 1.25rem;}}",
+        "@media (min-width: 810px) and (max-width: 1199px) {.hero, .hero__container {min-height: 400px;}}",
+        "@media (max-width: 809px) {.hero, .hero__container {min-height: 80svh;} .hero__content-wrapper {justify-content: flex-start;} [class*=\"_subtext\"] > * {font-size: 1.125rem;} .h1 > * {font-size: min(2.5rem, 9.2vw);}}"
+      ]
     },
     "club_intro": {
       "type": "section",
@@ -342,7 +348,12 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 0
-      }
+      },
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}",
+        "@media (max-width: 1199px) {[class*=\"_statement\"] > * {font-size: 1.25rem;}}",
+        "@media (max-width: 809px) {[class*=\"_statement\"] > * {font-size: 1.125rem;}}"
+      ]
     },
     "collections": {
       "type": "section",
@@ -384,7 +395,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 52,
+            "gap": 40,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -518,7 +529,7 @@
                     "colores_label": {
                       "type": "text",
                       "settings": {
-                        "text": "<h6>The seasonal collection</h6>",
+                        "text": "<h6>The seasonal collection.</h6>",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",
@@ -558,7 +569,7 @@
                         "wrap": "pretty",
                         "italic": false,
                         "max_lines": "0",
-                        "text_color": "{{ settings.color_palette.foreground }}",
+                        "text_color": "{{ settings.color_palette.color1 }}",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -572,7 +583,7 @@
                     "colores_description": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>The best the market had that morning: the most beautiful, the freshest, the ones that caught Joanne’s eye first.</p>",
+                        "text": "<p>The best the market had that morning: the most beautiful, the freshest, the ones that caught Joanne’s eye first. Warm, expressive, alive. Colour leads, the stems follow.</p>",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",
@@ -584,7 +595,7 @@
                         "case": "none",
                         "wrap": "pretty",
                         "italic": false,
-                        "max_lines": "0",
+                        "max_lines": "2",
                         "text_color": "",
                         "background": false,
                         "background_color": "#00000026",
@@ -777,7 +788,7 @@
                     "lavan_label": {
                       "type": "text",
                       "settings": {
-                        "text": "<h6>The white collection</h6>",
+                        "text": "<h6>The white collection.</h6>",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",
@@ -817,7 +828,7 @@
                         "wrap": "pretty",
                         "italic": false,
                         "max_lines": "0",
-                        "text_color": "{{ settings.color_palette.foreground }}",
+                        "text_color": "{{ settings.color_palette.color1 }}",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -843,7 +854,7 @@
                         "case": "none",
                         "wrap": "pretty",
                         "italic": false,
-                        "max_lines": "0",
+                        "max_lines": "2",
                         "text_color": "",
                         "background": false,
                         "background_color": "#00000026",
@@ -984,7 +995,10 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "custom_css": [
+        "@media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden;} .text-block.h3 > * {font-size: 1.75rem;}}"
+      ]
     },
     "how_it_works": {
       "type": "how-it-works",
@@ -1185,13 +1199,13 @@
             "gift_quote": {
               "type": "text",
               "settings": {
-                "text": "<p><em>“I have a subscription going to my grandmother and that makes her super happy every week.”</em><br/><strong>EMILIO SMEKE</strong></p>",
+                "text": "<p><em>“I have a subscription going to my grandmother and that makes her super happy every week.” — Emilio Smeke</em></p>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "left",
                 "type_preset": "custom",
                 "font": "var(--font-heading--family)",
-                "font_size": "1.25rem",
+                "font_size": "1.5rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -1270,7 +1284,11 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "custom_css": [
+        "@media (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem;} .section-content-wrapper > * {width: 100%; --size-style-width: 100%;} [class*=\"_quote\"] > * {font-size: 1.375rem;}}",
+        "@media (max-width: 809px) {[class*=\"_quote\"] > * {font-size: 1.25rem;}}"
+      ]
     },
     "nefesh": {
       "type": "card-showcase",
@@ -1918,7 +1936,10 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}"
+      ]
     },
     "closing_cta": {
       "type": "section",
@@ -1998,7 +2019,7 @@
         "cta_terms": {
           "type": "text",
           "settings": {
-            "text": "<p>Skip, pause or cancel any time after your first 4 deliveries.</p>",
+            "text": "<p>Skip, pause or cancel any time after first 4 deliveries.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",
@@ -2085,7 +2106,10 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "custom_css": [
+        "p a {color: var(--color-brand-raspberry);}"
+      ]
     }
   },
   "order": [
