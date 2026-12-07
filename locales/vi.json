@@ -9,6 +9,18 @@
  */
 {
   "blocks": {
+    "enquiry_form": {
+      "group_size": "Group size",
+      "group_size_placeholder": "10–20 guests",
+      "preferred_date": "Preferred date",
+      "venue_address": "Venue address",
+      "details": "Tell us more — colour, vibe (optional)",
+      "allergies": "Allergies (optional but encouraged)",
+      "allergies_name": "Allergies",
+      "discount_code": "Discount code (optional, SFC subscribers get 10% off)",
+      "discount_code_name": "Discount code",
+      "post_success": "Thank you. Your enquiry has been sent and Joanne will reply with a quote by email."
+    },
     "load_video": "Tải video: {{ description }}",
     "sold_out": "Hết hàng",
     "email_signup": {

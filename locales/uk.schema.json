@@ -217,6 +217,8 @@
     "work_quickly_to_ship": "<p>Ми будемо працювати швидко, щоб відправити ваше замовлення якомога швидше. Після відправлення замовлення ви отримаєте електронний лист із подальшою інформацією. Час доставки залежить від вашого місцезнаходження.</p>"
   },
   "info": {
+    "anchor_id": "Link a button to this card with #anchor-id",
+    "one_per_line": "One per line",
     "group_media_by_variant": "Shows the selected variant's photo and the photos after it, up to the next variant's photo.",
     "option_default_value": "For example a size. Leave empty to use the first variant.",
     "screen_height": "Desktop and tablet only. 0 keeps the image shape.",
@@ -253,6 +255,8 @@
     "show_physical_stores_help": "Також показувати розташування, позначені як фізична вітрина, де товар є в наявності, навіть якщо вони не пропонують самовивіз."
   },
   "names": {
+    "enquiry_forms": "Enquiry forms",
+    "enquiry_form": "Enquiry form",
     "gift_options": "Gift options",
     "benefit_list": "Benefit list",
     "benefit": "Benefit",
@@ -725,6 +729,12 @@
     "below_media": "Під мультимедіа"
   },
   "settings": {
+    "anchor_id": "Anchor ID",
+    "choice_label": "Dropdown label",
+    "choices": "Dropdown choices",
+    "date_label": "Date label",
+    "notice_days": "Minimum notice (days)",
+    "button_label": "Button label",
     "segmented_buttons": "Segmented buttons and icon cards",
     "group_media_by_variant": "Photo sets per variant",
     "show_from_price": "Show \"From\" before the price",

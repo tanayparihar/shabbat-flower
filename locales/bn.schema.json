@@ -217,6 +217,8 @@
     "work_quickly_to_ship": "<p>যত তাড়াতাড়ি সম্ভব আপনার অর্ডার শিপ করতে আমরা দ্রুত কাজ করব। আপনার অর্ডার শিপ করা হলে, আপনি আরও বিস্তারিত তথ্য সহ একটি ইমেইল পাবেন। আপনার লোকেশনের ওপর ভিত্তি করে ডেলিভারির সময় ভিন্ন হতে পারে।</p>"
   },
   "info": {
+    "anchor_id": "Link a button to this card with #anchor-id",
+    "one_per_line": "One per line",
     "group_media_by_variant": "Shows the selected variant's photo and the photos after it, up to the next variant's photo.",
     "option_default_value": "For example a size. Leave empty to use the first variant.",
     "screen_height": "Desktop and tablet only. 0 keeps the image shape.",
@@ -253,6 +255,8 @@
     "show_physical_stores_help": "পিকআপ অফার না করলেও, ফিজিক্যাল স্টোরফ্রন্ট হিসেবে চিহ্নিত এবং পণ্যটি স্টকে আছে এমন লোকেশনগুলোও তালিকাভুক্ত করুন।"
   },
   "names": {
+    "enquiry_forms": "Enquiry forms",
+    "enquiry_form": "Enquiry form",
     "gift_options": "Gift options",
     "benefit_list": "Benefit list",
     "benefit": "Benefit",
@@ -725,6 +729,12 @@
     "below_media": "মিডিয়ার নিচে"
   },
   "settings": {
+    "anchor_id": "Anchor ID",
+    "choice_label": "Dropdown label",
+    "choices": "Dropdown choices",
+    "date_label": "Date label",
+    "notice_days": "Minimum notice (days)",
+    "button_label": "Button label",
     "segmented_buttons": "Segmented buttons and icon cards",
     "group_media_by_variant": "Photo sets per variant",
     "show_from_price": "Show \"From\" before the price",

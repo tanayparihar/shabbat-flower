@@ -225,6 +225,8 @@
     "work_quickly_to_ship": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>"
   },
   "info": {
+    "anchor_id": "Link a button to this card with #anchor-id",
+    "one_per_line": "One per line",
     "group_media_by_variant": "Shows the selected variant's photo and the photos after it, up to the next variant's photo.",
     "option_default_value": "For example a size. Leave empty to use the first variant.",
     "screen_height": "Desktop and tablet only. 0 keeps the image shape.",
@@ -261,6 +263,8 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "enquiry_forms": "Enquiry forms",
+    "enquiry_form": "Enquiry form",
     "gift_options": "Gift options",
     "benefit_list": "Benefit list",
     "benefit": "Benefit",
@@ -783,6 +787,12 @@
     "below_media": "Below media"
   },
   "settings": {
+    "anchor_id": "Anchor ID",
+    "choice_label": "Dropdown label",
+    "choices": "Dropdown choices",
+    "date_label": "Date label",
+    "notice_days": "Minimum notice (days)",
+    "button_label": "Button label",
     "segmented_buttons": "Segmented buttons and icon cards",
     "group_media_by_variant": "Photo sets per variant",
     "show_from_price": "Show \"From\" before the price",
