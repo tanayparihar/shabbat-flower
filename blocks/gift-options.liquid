@@ -1,0 +1,448 @@
+{% doc %}
+  "Is this a gift?" choice for a product page. Choosing Yes shows a message field and a
+  card choice. The message and card are saved on the order line. A paid card design is
+  picked from the variants of a card product and added to the cart as its own line.
+{% enddoc %}
+
+{%- liquid
+  assign block_settings = block.settings
+  assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id
+  assign field_id = 'Gift-' | append: block.id
+  assign card_product = block_settings.card_product
+-%}
+
+<gift-options-component
+  class="gift-options spacing-style"
+  style="{% render 'spacing-style', settings: block_settings %}"
+  {{ block.shopify_attributes }}
+>
+  <fieldset class="gift-options__group">
+    <legend class="gift-options__legend">{{ block_settings.heading | escape }}</legend>
+    <div class="gift-options__toggle">
+      <label>
+        <input
+          type="radio"
+          name="{{ field_id }}-gift"
+          value="no"
+          class="gift-options__radio"
+          data-gift="no"
+          checked
+        >
+        <span>{{ block_settings.no_label | escape }}</span>
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="{{ field_id }}-gift"
+          value="yes"
+          class="gift-options__radio"
+          data-gift="yes"
+        >
+        <span>{{ block_settings.yes_label | escape }}</span>
+      </label>
+    </div>
+  </fieldset>
+
+  {% comment %} Disabled fields are left out of the form, so nothing is sent when it isn't a gift {% endcomment %}
+  <fieldset
+    class="gift-options__details"
+    data-gift-details
+    disabled
+    hidden
+  >
+    <div class="gift-options__group">
+      <label
+        class="gift-options__heading"
+        for="{{ field_id }}-message"
+      >
+        {{- block_settings.message_heading | escape -}}
+      </label>
+      <textarea
+        id="{{ field_id }}-message"
+        class="gift-options__message"
+        name="properties[{{ 'content.gift_message_property' | t }}]"
+        maxlength="{{ block_settings.max_length }}"
+        rows="4"
+        form="{{ product_form_id }}"
+      ></textarea>
+      {% if block_settings.message_help != blank %}
+        <p class="gift-options__help">{{ block_settings.message_help | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div
+      class="gift-options__group"
+      role="radiogroup"
+      aria-labelledby="{{ field_id }}-card-heading"
+    >
+      <p
+        id="{{ field_id }}-card-heading"
+        class="gift-options__heading"
+      >
+        {{- block_settings.card_heading | escape -}}
+      </p>
+      <div class="gift-options__cards">
+        {% if card_product != blank %}
+          <label class="gift-options__card">
+            <input
+              type="radio"
+              name="{{ field_id }}-card"
+              class="gift-options__radio"
+              data-card="paid"
+              data-title="{{ block_settings.card_title | escape }}"
+            >
+            {% assign paid_image = block_settings.card_image | default: card_product.featured_image %}
+            {% if paid_image != blank %}
+              {{
+                paid_image
+                | image_url: width: 500
+                | image_tag: widths: '250, 500', sizes: '250px', alt: '', data-card-image: ''
+              }}
+            {% endif %}
+            <span>{{ block_settings.card_title | escape }}</span>
+            <span>
+              {{- block_settings.card_note | escape }}
+              <bdi data-card-price>{{ card_product.selected_or_first_available_variant.price | money }}</bdi>
+            </span>
+          </label>
+        {% endif %}
+        <label class="gift-options__card">
+          <input
+            type="radio"
+            name="{{ field_id }}-card"
+            class="gift-options__radio"
+            data-card="free"
+            data-title="{{ block_settings.free_title | escape }}"
+            checked
+          >
+          {% if block_settings.free_image != blank %}
+            {{
+              block_settings.free_image
+              | image_url: width: 500
+              | image_tag: widths: '250, 500', sizes: '250px', alt: ''
+            }}
+          {% endif %}
+          <span>{{ block_settings.free_title | escape }}</span>
+          <span>{{ block_settings.free_note | escape }}</span>
+        </label>
+      </div>
+    </div>
+
+    {% if card_product != blank %}
+      <div
+        class="gift-options__selects"
+        data-card-selects
+        hidden
+      >
+        {% unless card_product.has_only_default_variant %}
+          {% for option in card_product.options_with_values %}
+            <label class="gift-options__select">
+              <span class="gift-options__heading">{{ option.name | escape }}</span>
+              <select data-card-option="{{ forloop.index0 }}">
+                {% for value in option.values %}
+                  <option value="{{ value.name | escape }}">{{ value.name | escape }}</option>
+                {% endfor %}
+              </select>
+            </label>
+          {% endfor %}
+        {% endunless %}
+      </div>
+      <script
+        type="application/json"
+        data-card-variants
+      >
+        [
+          {%- for variant in card_product.variants -%}
+            {
+              "id": {{ variant.id }},
+              "title": {{ variant.title | json }},
+              "options": {{ variant.options | json }},
+              "available": {{ variant.available | json }},
+              "price": {{ variant.price | money | strip_html | json }},
+              "image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 500 | json }}{% else %}null{% endif %}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      </script>
+      <input
+        type="hidden"
+        name="companion_id"
+        data-companion
+        form="{{ product_form_id }}"
+        disabled
+      >
+    {% endif %}
+
+    <input
+      type="hidden"
+      name="properties[{{ 'content.gift_card_property' | t }}]"
+      data-card-property
+      form="{{ product_form_id }}"
+    >
+  </fieldset>
+</gift-options-component>
+
+<script
+  src="{{ 'gift-options.js' | asset_url }}"
+  type="module"
+></script>
+
+{% stylesheet %}
+  .gift-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .gift-options [hidden] {
+    display: none;
+  }
+
+  .gift-options label {
+    position: relative;
+  }
+
+  /* The radios stay hidden when focused; their label shows the state */
+  .gift-options input.gift-options__radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .gift-options fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gift-options__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .gift-options__group > :is(p, label, textarea) {
+    margin: 0;
+  }
+
+  .gift-options__legend {
+    margin-block-end: 0.75rem;
+    padding: 0;
+    font-family: var(--font-h6--family);
+    font-size: var(--font-h6--size);
+    font-weight: var(--font-h6--weight);
+    letter-spacing: var(--font-h6--letter-spacing);
+    text-transform: var(--font-h6--case);
+  }
+
+  .gift-options__heading {
+    display: block;
+    margin-block-end: 0.75rem;
+    font-weight: 600;
+  }
+
+  .gift-options__group > .gift-options__heading {
+    margin-block-end: 0.75rem;
+  }
+
+  .gift-options__toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.25rem;
+    border-radius: 100px;
+    background-color: var(--color-brand-blush);
+    text-align: center;
+  }
+
+  .gift-options__toggle span {
+    display: block;
+    padding: 0.625rem;
+    border-radius: 100px;
+    cursor: pointer;
+  }
+
+  .gift-options__toggle input:checked + span {
+    background-color: var(--color-brand-berry);
+    color: var(--color-brand-white);
+  }
+
+  .gift-options__message,
+  .gift-options__selects select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-brand-blush);
+    border-radius: var(--brand-radius-lg);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  .gift-options__help {
+    padding-block-start: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .gift-options__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .gift-options__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-brand-blush);
+    border-radius: var(--brand-radius-lg);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+
+  .gift-options__card img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--brand-radius-lg);
+  }
+
+  .gift-options__card:has(input:checked) {
+    border-color: var(--color-brand-berry);
+    background-color: var(--color-brand-blush);
+  }
+
+  .gift-options__toggle input:focus-visible + span,
+  .gift-options__card:has(input:focus-visible) {
+    outline: var(--focus-outline-width) solid var(--color-brand-berry);
+  }
+
+  .gift-options__selects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.25rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.gift_options",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Is this a gift?"
+    },
+    {
+      "type": "text",
+      "id": "no_label",
+      "label": "t:settings.gift_options.no_label",
+      "default": "No"
+    },
+    {
+      "type": "text",
+      "id": "yes_label",
+      "label": "t:settings.gift_options.yes_label",
+      "default": "Yes"
+    },
+    {
+      "type": "text",
+      "id": "message_heading",
+      "label": "t:settings.gift_options.message_heading",
+      "default": "Your message to them"
+    },
+    {
+      "type": "textarea",
+      "id": "message_help",
+      "label": "t:settings.gift_options.message_help"
+    },
+    {
+      "type": "range",
+      "id": "max_length",
+      "label": "t:settings.gift_options.max_length",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "text",
+      "id": "card_heading",
+      "label": "t:settings.gift_options.card_heading",
+      "default": "Choose your card"
+    },
+    {
+      "type": "product",
+      "id": "card_product",
+      "label": "t:settings.gift_options.card_product",
+      "info": "t:settings.gift_options.card_product_info"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "t:settings.gift_options.card_title"
+    },
+    {
+      "type": "text",
+      "id": "card_note",
+      "label": "t:settings.gift_options.card_note"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "t:settings.gift_options.card_image"
+    },
+    {
+      "type": "text",
+      "id": "free_title",
+      "label": "t:settings.gift_options.free_title"
+    },
+    {
+      "type": "text",
+      "id": "free_note",
+      "label": "t:settings.gift_options.free_note"
+    },
+    {
+      "type": "image_picker",
+      "id": "free_image",
+      "label": "t:settings.gift_options.free_image"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.gift_options",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

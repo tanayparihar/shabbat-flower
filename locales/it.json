@@ -142,6 +142,8 @@
     "back_to_main_menu": "Torna al menu principale"
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "reviews": "recensioni",
     "no_results_found": "Nessun risultato trovato",
     "language": "Lingua",

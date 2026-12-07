@@ -46,6 +46,19 @@ export default class VariantPicker extends Component {
     });
 
     this.addEventListener('change', this.variantChanged.bind(this));
+
+    // A value preselected in the block settings, used when the URL doesn't name a variant
+    const defaultValue = /** @type {HTMLInputElement | null} */ (
+      this.querySelector('input[data-default-value]:not(:checked)')
+    );
+    if (defaultValue) {
+      customElements.whenDefined('media-gallery').then(() => {
+        // Marks the change as not made by the customer, so a "From" price stays
+        this.dataset.preselecting = '';
+        defaultValue.click();
+        delete this.dataset.preselecting;
+      });
+    }
     this.#resizeObserver.observe(this);
   }
 

@@ -279,7 +279,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 20,
-                "padding-inline-end": 20
+                "padding-inline-end": 20,
+                "show_from": true
               },
               "blocks": {}
             },
@@ -522,7 +523,7 @@
                 "zone_1_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>West LA, Beverly Hills, 90035 area, Pico Robertson, Beverlywood.</p>",
+                    "text": "<p>Beverly Hills (90211, 90212), West Hollywood, Mid-City, Miracle Mile, Pico-Robertson, Beverlywood, Century City and nearby</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -647,7 +648,7 @@
                 "zone_2_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Culver City, Mar Vista, Santa Monica, Century City, Westwood.</p>",
+                    "text": "<p>Beverly Hills (90210), West LA, Westwood, Culver City, Mar Vista, Laurel Canyon, central Santa Monica and nearby</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -772,7 +773,7 @@
                 "zone_3_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Bel Air, Brentwood.</p>",
+                    "text": "<p>Bel Air, Brentwood, north Santa Monica and Ocean Park</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -897,7 +898,7 @@
                 "zone_4_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Studio City, Sherman Oaks, Encino.</p>",
+                    "text": "<p>Studio City, Sherman Oaks, Encino, Valley Village and nearby</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -939,7 +940,7 @@
         "delivery_note": {
           "type": "text",
           "settings": {
-            "text": "<p>Delivery days: Friday and Monday. Minimum 3 days notice.</p>",
+            "text": "<p>Delivery days: Friday and Monday. Please order at least 3 days in advance.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",
@@ -1551,7 +1552,7 @@
                     "faq_5_answer": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Zone 1: $30 (West LA, Beverly Hills, 90035 area, Pico Robertson, Beverlywood). Zone 2: $40 (Culver City, Mar Vista, Santa Monica, Century City, Westwood). Zone 3: $50 (Bel Air, Brentwood). Zone 4: $60 (Studio City, Sherman Oaks, Encino).</p>",
+                        "text": "<p>Zone 1: $30 (Beverly Hills (90211, 90212), West Hollywood, Mid-City, Miracle Mile, Pico-Robertson, Beverlywood, Century City and nearby). Zone 2: $40 (Beverly Hills (90210), West LA, Westwood, Culver City, Mar Vista, Laurel Canyon, central Santa Monica and nearby). Zone 3: $50 (Bel Air, Brentwood, north Santa Monica and Ocean Park). Zone 4: $60 (Studio City, Sherman Oaks, Encino, Valley Village and nearby).</p>",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",

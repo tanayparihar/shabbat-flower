@@ -38,6 +38,7 @@ class ProductPrice extends Component {
    */
   #handleProductSelect = (event) => {
     if (!(event.target instanceof Element) || event.target.closest('product-card')) return;
+    if (event.target.closest('variant-picker[data-preselecting]')) return;
 
     event.promise
       .then(({ detail }) => {

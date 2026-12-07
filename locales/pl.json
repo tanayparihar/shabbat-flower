@@ -144,6 +144,8 @@
     "back_to_main_menu": "Wróć do menu głównego"
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "reviews": "recenzje",
     "language": "Język",
     "localization_region_and_language": "Region i język",

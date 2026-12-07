@@ -29,7 +29,7 @@
     {% render 'variant-button-custom-styles', block_settings: block_settings, block_id: block.id %}
   {% endif %}
   <variant-picker
-    class="variant-picker spacing-style variant-picker--{{ block_settings.alignment }}{% if has_custom_variant_buttons %} variant-picker--custom-{{ block.id }}{% endif %}"
+    class="variant-picker spacing-style variant-picker--{{ block_settings.alignment }}{% if has_custom_variant_buttons %} variant-picker--custom-{{ block.id }}{% endif %}{% if block_settings.segmented %} variant-picker--segmented{% endif %}"
     style="
       {% render 'spacing-style', settings: block_settings %}
        {% if block_settings.option_label_text_color != blank %}
@@ -131,7 +131,23 @@
                   {% else %}
                     data-current-checked="false"
                   {% endif %}
+                  {% if block_settings.default_value == product_option_value.name and product_resource.selected_variant == blank %}
+                    data-default-value
+                  {% endif %}
                 >
+                {%- for i in (1..3) -%}
+                  {%- liquid
+                    assign value_key = 'icon_' | append: i | append: '_value'
+                    assign icon_key = 'icon_' | append: i
+                  -%}
+                  {%- if block_settings[value_key] == product_option_value.name and block_settings[icon_key] != blank -%}
+                    {{
+                      block_settings[icon_key]
+                      | image_url: width: 160
+                      | image_tag: class: 'variant-option__icon', alt: '', widths: '80, 160', sizes: '60px'
+                    }}
+                  {%- endif -%}
+                {%- endfor -%}
                 {% if variant_style == 'swatch' %}
                   {% liquid
                     assign featured_media = product_option_value.variant.featured_media
@@ -165,6 +181,9 @@
                 {% render 'strikethrough-variant', product_option: product_option_value %}
               </label>
             {%- endfor -%}
+            {%- if block_settings.note_text != blank and block_settings.note_value == product_option.selected_value.name -%}
+              <p class="variant-option__note">{{ block_settings.note_text | escape }}</p>
+            {%- endif -%}
             {% if option_id_attribute %}
               {% style %}
                 [data-option-id="{{ fieldset_id }}"] {

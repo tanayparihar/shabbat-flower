@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "gift_options": "Gift options",
     "benefit_list": "Benefit list",
     "benefit": "Benefit",
     "check_list": "Check list",
@@ -188,6 +189,34 @@
     "disclosures": "Upplysningar"
   },
   "settings": {
+    "segmented_buttons": "Segmented buttons and icon cards",
+    "group_media_by_variant": "Photo sets per variant",
+    "show_from_price": "Show \"From\" before the price",
+    "option_icon_1_value": "Option value for icon 1",
+    "option_icon_1": "Icon 1",
+    "option_icon_2_value": "Option value for icon 2",
+    "option_icon_2": "Icon 2",
+    "option_icon_3_value": "Option value for icon 3",
+    "option_icon_3": "Icon 3",
+    "option_note_value": "Option value that shows a note",
+    "option_note_text": "Note",
+    "option_default_value": "Preselected option value",
+    "gift_options": {
+      "no_label": "\"No\" label",
+      "yes_label": "\"Yes\" label",
+      "message_heading": "Message heading",
+      "message_help": "Message help text",
+      "max_length": "Maximum characters",
+      "card_heading": "Card heading",
+      "card_product": "Paid card product",
+      "card_product_info": "Its variants are the designs and occasions. It is added to the cart as its own line.",
+      "card_title": "Paid card name",
+      "card_note": "Paid card note",
+      "card_image": "Paid card image",
+      "free_title": "Free card name",
+      "free_note": "Free card note",
+      "free_image": "Free card image"
+    },
     "one_point_per_line": "Points, one per line",
     "row_spacing": "Row spacing",
     "caption": "Caption",
@@ -555,6 +584,12 @@
     "add_to_cart_animation": "Lägg till i varukorgen",
     "custom_link": "Anpassad länk",
     "product_custom_property": {
+      "input_type_choices": "Choices",
+      "input_type_file": "Photo upload",
+      "choices": "Choices",
+      "choices_info": "One per line",
+      "product_tag": "Only for products tagged",
+      "product_tag_info": "Leave empty to show on every product",
       "heading": "Rubrik",
       "description": "Beskrivning",
       "key": "Egenskapsnamn",
@@ -937,6 +972,7 @@
     "direction_top_start": "Uppe till vänster"
   },
   "content": {
+    "option_extras": "Option extras",
     "button_sizing": "Size and spacing",
     "advanced": "Avancerat",
     "background_image": "Bakgrundsbild",
@@ -1161,6 +1197,8 @@
     "disclosures": "Upplysningar"
   },
   "info": {
+    "group_media_by_variant": "Shows the selected variant's photo and the photos after it, up to the next variant's photo.",
+    "option_default_value": "For example a size. Leave empty to use the first variant.",
     "screen_height": "Desktop and tablet only. 0 keeps the image shape.",
     "marquee_duration": "Higher values scroll more slowly",
     "type_heading_spectral": "Replaces the heading font with Spectral, which is hosted in the theme",

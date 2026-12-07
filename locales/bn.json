@@ -160,6 +160,8 @@
     }
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "cancel": "বাতিল করুন",
     "discount": "ডিসকাউন্ট",
     "account_title": "অ্যাকাউন্ট",

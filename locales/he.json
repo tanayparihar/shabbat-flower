@@ -166,6 +166,8 @@
     }
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "cancel": "ביטול",
     "discount": "הנחה",
     "account_title": "חשבון",

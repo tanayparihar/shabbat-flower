@@ -140,6 +140,8 @@
     "back_to_main_menu": "返回主菜单"
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "reviews": "评价",
     "no_results_found": "未找到结果",
     "language": "语言",

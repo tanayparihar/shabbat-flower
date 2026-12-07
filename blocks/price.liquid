@@ -56,7 +56,8 @@
   {% render 'price',
     show_unit_price: true,
     product_resource: product_resource,
-    show_sale_price_first: block_settings.show_sale_price_first
+    show_sale_price_first: block_settings.show_sale_price_first,
+    show_from: block_settings.show_from
   %}
 
   {% if block_settings.show_tax_info %}
@@ -110,6 +111,12 @@
       "id": "show_sale_price_first",
       "label": "t:settings.show_sale_price_first",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_from",
+      "label": "t:settings.show_from_price",
+      "default": false
     },
     {
       "type": "checkbox",

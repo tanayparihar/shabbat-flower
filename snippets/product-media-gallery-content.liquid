@@ -141,6 +141,28 @@
   else
     assign sorted_media = selected_product.media
   endif
+  # Variant photo sets: a variant's own photo and the photos after it, up to the next variant's photo.
+  if block_settings.group_by_variant and selected_variant_media
+    assign variant_media_ids = selected_product.variants | map: 'featured_media' | compact | map: 'id'
+    assign variant_set = '' | split: ','
+    assign in_set = false
+
+    for media in selected_product.media
+      if media.id == selected_variant_media.id
+        assign in_set = true
+      elsif variant_media_ids contains media.id
+        assign in_set = false
+      endif
+
+      if in_set
+        assign found_media = selected_product.media | where: 'id', media.id
+        assign variant_set = variant_set | concat: found_media
+      endif
+    endfor
+
+    assign sorted_media = variant_set
+  endif
+
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)

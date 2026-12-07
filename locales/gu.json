@@ -160,6 +160,8 @@
     }
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "cancel": "રદ કરો",
     "discount": "ડિસ્કાઉન્ટ",
     "account_title": "એકાઉન્ટ",

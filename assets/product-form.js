@@ -419,6 +419,10 @@ class ProductFormComponent extends Component {
 
     const formData = new FormData(form);
 
+    // A paid extra chosen on the page, such as a gift card, is added as its own line
+    const companionId = formData.get('companion_id');
+    formData.delete('companion_id');
+
     if (overrideVariantId) {
       formData.set('id', overrideVariantId);
     }
@@ -454,13 +458,23 @@ class ProductFormComponent extends Component {
 
     const fetchCfg = fetchConfig('javascript', { body: formData });
 
-    fetch(Theme.routes.cart_add_url, {
-      ...fetchCfg,
-      headers: {
-        ...fetchCfg.headers,
-        Accept: 'text/html',
-      },
-    })
+    const addProduct = () =>
+      fetch(Theme.routes.cart_add_url, {
+        ...fetchCfg,
+        headers: {
+          ...fetchCfg.headers,
+          Accept: 'text/html',
+        },
+      });
+
+    // The extra goes first so the sections returned with the product include both lines
+    const request = companionId
+      ? fetch(Theme.routes.cart_add_url, {
+          ...fetchConfig('json', { body: JSON.stringify({ items: [{ id: Number(companionId), quantity: 1 }] }) }),
+        }).then((response) => (response.ok ? addProduct() : response))
+      : addProduct();
+
+    request
       .then((response) => response.json())
       .then(async (response) => {
         if (response.status) {

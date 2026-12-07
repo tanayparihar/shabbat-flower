@@ -144,6 +144,8 @@
     "back_to_main_menu": "Atgal į pagrindinį meniu"
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "reviews": "apžvalgos (-ų; -a)",
     "language": "Kalba",
     "localization_region_and_language": "Regionas ir kalba",

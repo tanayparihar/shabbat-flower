@@ -160,6 +160,8 @@
     }
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "cancel": "Tühista",
     "discount": "Allahindlus",
     "account_title": "Konto",

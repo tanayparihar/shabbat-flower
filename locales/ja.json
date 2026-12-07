@@ -140,6 +140,8 @@
     "back_to_main_menu": "メインメニューに戻る"
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "reviews": "レビュー",
     "language": "言語",
     "localization_region_and_language": "地域と言語",

@@ -1231,7 +1231,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 20,
-                "padding-inline-end": 20
+                "padding-inline-end": 20,
+                "show_from": true
               },
               "blocks": {}
             }

@@ -5,6 +5,7 @@
   @param {product} product_resource - The product to render
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
+  @param {boolean} [show_from] - Show "From <lowest price>" while no variant is chosen
 {%- enddoc -%}
 
 {% render 'price-styles' %}
@@ -50,6 +51,14 @@
     endif
   endif
 
+  assign from_price = false
+  if show_from and product_resource.selected_variant == blank
+    assign from_price = true
+    assign price = product_resource.price_min
+    assign show_compare_price = false
+    assign has_volume_pricing = false
+  endif
+
   # Determine if currency code should be shown
   assign use_currency = false
   if product.handle == product_resource.handle
@@ -71,6 +80,10 @@
     assign compare_at_price = compare_at_price | money
     assign price_min = price_min | money
     assign price_max = price_max | money
+  endif
+
+  if from_price
+    assign price = 'content.price_from' | t: price: price
   endif
 -%}
 

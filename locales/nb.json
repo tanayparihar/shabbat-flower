@@ -140,6 +140,8 @@
     "zoom_media": "Zoom medier {{ index }}"
   },
   "content": {
+    "gift_message_property": "Gift message",
+    "gift_card_property": "Card",
     "reviews": "anmeldelser",
     "no_results_found": "Fant ingen resultater",
     "language": "Språk",

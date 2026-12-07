@@ -30,6 +30,7 @@
     "text": "உரை"
   },
   "content": {
+    "option_extras": "Option extras",
     "button_sizing": "Size and spacing",
     "visible_if_collection_has_more_products": "காட்டப்படுவதைவிடத் தொகுப்பில் அதிக தயாரிப்புகள் இருந்தால் புலப்படும்",
     "advanced": "மேம்பட்ட",
@@ -216,6 +217,8 @@
     "work_quickly_to_ship": "<p>கூடிய விரைவில் உங்கள் ஆர்டரை ஷிப்பிங் செய்ய நாங்கள் துரிதமாகச் செயல்படுவோம். உங்கள் ஆர்டர் ஷிப்பிங் செய்யப்பட்டவுடன், மேலதிகத் தகவல்களுடன் உங்களுக்கு ஒரு மின்னஞ்சல் வரும். டெலிவரி நேரங்கள் உங்கள் இருப்பிடத்தைப் பொறுத்து மாறுபடும்.</p>"
   },
   "info": {
+    "group_media_by_variant": "Shows the selected variant's photo and the photos after it, up to the next variant's photo.",
+    "option_default_value": "For example a size. Leave empty to use the first variant.",
     "screen_height": "Desktop and tablet only. 0 keeps the image shape.",
     "marquee_duration": "Higher values scroll more slowly",
     "type_heading_spectral": "Replaces the heading font with Spectral, which is hosted in the theme",
@@ -250,6 +253,7 @@
     "show_physical_stores_help": "நேரில் பெறுதல் வசதியை வழங்காவிட்டாலும், தயாரிப்பு சரக்கு இருப்பில் உள்ள, நேரடி ஸ்டோர்ஃபிரண்ட் எனக் குறிக்கப்பட்டுள்ள இடங்களையும் பட்டியலிடவும்."
   },
   "names": {
+    "gift_options": "Gift options",
     "benefit_list": "Benefit list",
     "benefit": "Benefit",
     "check_list": "Check list",
@@ -721,6 +725,34 @@
     "below_media": "மீடியாவுக்குக் கீழே"
   },
   "settings": {
+    "segmented_buttons": "Segmented buttons and icon cards",
+    "group_media_by_variant": "Photo sets per variant",
+    "show_from_price": "Show \"From\" before the price",
+    "option_icon_1_value": "Option value for icon 1",
+    "option_icon_1": "Icon 1",
+    "option_icon_2_value": "Option value for icon 2",
+    "option_icon_2": "Icon 2",
+    "option_icon_3_value": "Option value for icon 3",
+    "option_icon_3": "Icon 3",
+    "option_note_value": "Option value that shows a note",
+    "option_note_text": "Note",
+    "option_default_value": "Preselected option value",
+    "gift_options": {
+      "no_label": "\"No\" label",
+      "yes_label": "\"Yes\" label",
+      "message_heading": "Message heading",
+      "message_help": "Message help text",
+      "max_length": "Maximum characters",
+      "card_heading": "Card heading",
+      "card_product": "Paid card product",
+      "card_product_info": "Its variants are the designs and occasions. It is added to the cart as its own line.",
+      "card_title": "Paid card name",
+      "card_note": "Paid card note",
+      "card_image": "Paid card image",
+      "free_title": "Free card name",
+      "free_note": "Free card note",
+      "free_image": "Free card image"
+    },
     "one_point_per_line": "Points, one per line",
     "row_spacing": "Row spacing",
     "caption": "Caption",
@@ -1023,6 +1055,12 @@
     "products": "தயாரிப்புகள்",
     "products_per_page": "பக்கத்துக்குப் பல தயாரிப்புகள்",
     "product_custom_property": {
+      "input_type_choices": "Choices",
+      "input_type_file": "Photo upload",
+      "choices": "Choices",
+      "choices_info": "One per line",
+      "product_tag": "Only for products tagged",
+      "product_tag_info": "Leave empty to show on every product",
       "heading": "தலைப்பு",
       "description": "விளக்கம்",
       "key": "பண்பின் பெயர்",
