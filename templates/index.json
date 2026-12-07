@@ -137,7 +137,7 @@
         "media_type_1": "image",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
+        "custom_mobile_media": true,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
         "open_in_new_tab": false,
@@ -164,8 +164,13 @@
         "image_1": "shopify://shop_images/hero_image_home_mobile.jpg",
         "media_position_x": 73,
         "media_position_y": 68,
-        "text_above_media_on_mobile": true
-      }
+        "text_above_media_on_mobile": false,
+        "image_1_mobile": "shopify://shop_images/home.webp"
+      },
+      "custom_css": [
+        "@media screen and (max-width: 1199px) {.hero, .hero__container {min-height: 70svh;} .text-block.custom > * {font-size: 1.25rem;}}",
+        "@media screen and (max-width: 809px) {.hero, .hero__container {min-height: 80svh;} .hero__content-wrapper {justify-content: flex-start; padding-block-start: 2rem;} .text-block.custom > * {font-size: 1.125rem;} .text-block.h1 > * {font-size: min(2.5rem, 9.2vw);}}"
+      ]
     },
     "collections": {
       "type": "section",
@@ -207,7 +212,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 52,
+            "gap": 40,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -324,7 +329,7 @@
                     "colores_label": {
                       "type": "text",
                       "settings": {
-                        "text": "<h6>The seasonal collection</h6>",
+                        "text": "<h6>The seasonal collection.</h6>",
                         "text_color": "{{ settings.color_palette.color3 }}",
                         "width": "100%",
                         "max_width": "none",
@@ -351,7 +356,7 @@
                       "type": "text",
                       "settings": {
                         "text": "<h3>Colores de Temporada</h3>",
-                        "text_color": "{{ settings.color_palette.foreground }}",
+                        "text_color": "{{ settings.color_palette.color1 }}",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",
@@ -570,7 +575,7 @@
                     "lavan_label": {
                       "type": "text",
                       "settings": {
-                        "text": "<h6>The white collection</h6>",
+                        "text": "<h6>The white collection.</h6>",
                         "text_color": "{{ settings.color_palette.color3 }}",
                         "width": "100%",
                         "max_width": "none",
@@ -597,7 +602,7 @@
                       "type": "text",
                       "settings": {
                         "text": "<h3>Lavan</h3>",
-                        "text_color": "{{ settings.color_palette.foreground }}",
+                        "text_color": "{{ settings.color_palette.color1 }}",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",
@@ -757,7 +762,11 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "custom_css": [
+        "@media screen and (max-width: 1199px) {.button, .button-secondary {padding-inline: 0.875rem;}}",
+        "@media screen and (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden;} .text-block.h3 > * {font-size: 1.75rem;}}"
+      ]
     },
     "how_it_works": {
       "type": "how-it-works",
@@ -857,7 +866,11 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "custom_css": [
+        "@media screen and (max-width: 1199px) {.text-block > * {font-size: 1.875rem;}}",
+        "@media screen and (max-width: 809px) {.text-block > * {font-size: 1.5rem;}}"
+      ]
     },
     "gift_subscription": {
       "type": "section",
@@ -1023,7 +1036,10 @@
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center"
-      }
+      },
+      "custom_css": [
+        "@media screen and (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem;} .section-content-wrapper > * {width: 100%; --size-style-width: 100%;}}"
+      ]
     },
     "order_once": {
       "type": "product-list",
@@ -1305,7 +1321,11 @@
         "padding-block-start": 100,
         "padding-block-end": 100,
         "carousel_contained": true
-      }
+      },
+      "custom_css": [
+        "@media screen and (max-width: 1199px) {.resource-list__carousel .resource-list__slide {width: calc((100% - 48px) / 3);}}",
+        "@media screen and (max-width: 749px) {.resource-list__carousel .resource-list__slide {width: 70%;}}"
+      ]
     },
     "joanne_story": {
       "type": "section",
@@ -1494,7 +1514,10 @@
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center"
-      }
+      },
+      "custom_css": [
+        "@media screen and (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem;} .section-content-wrapper > * {width: 100%; --size-style-width: 100%;}}"
+      ]
     },
     "workshops": {
       "type": "feature-cards",

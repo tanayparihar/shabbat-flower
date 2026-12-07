@@ -66,6 +66,23 @@
     --brand-radius-pill: 6.25rem;
   }
 
+  /* Heading sizes step down on tablet and phone, in proportion to the desktop sizes in theme settings */
+  @media screen and (max-width: 1199px) {
+    :root {
+      --font-size--h1: {{ settings.type_size_h1 | times: 0.757 | round | divided_by: 16.0 }}rem;
+      --font-size--h2: {{ settings.type_size_h2 | times: 0.818 | round | divided_by: 16.0 }}rem;
+      --font-size--h3: {{ settings.type_size_h3 | times: 0.929 | round | divided_by: 16.0 }}rem;
+    }
+  }
+
+  @media screen and (max-width: 809px) {
+    :root {
+      --font-size--h1: {{ settings.type_size_h1 | times: 0.541 | round | divided_by: 16.0 }}rem;
+      --font-size--h2: {{ settings.type_size_h2 | times: 0.682 | round | divided_by: 16.0 }}rem;
+      --font-size--h3: {{ settings.type_size_h3 | times: 0.786 | round | divided_by: 16.0 }}rem;
+    }
+  }
+
   /* Sections with their own colors keep their own heading color */
   [class*='color-custom-'] {
     --color-foreground-heading: initial;

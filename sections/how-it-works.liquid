@@ -152,7 +152,7 @@
 
   .how-it-works__number {
     font-family: var(--font-h3--family);
-    font-size: var(--font-h3--size);
+    font-size: 1.75rem;
     font-weight: var(--font-h3--weight);
     line-height: 1.2;
   }
@@ -178,6 +178,10 @@
     max-width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+
+  .how-it-works__step > .how-it-works__title {
+    font-size: 1.75rem;
   }
 
   .how-it-works__description {
@@ -210,6 +214,12 @@
     .how-it-works__steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  @media screen and (min-width: 990px) {
+    .how-it-works__steps {
+      grid-template-columns: repeat(var(--how-columns), minmax(0, 1fr));
+    }
 
     .how-it-works__icon-row::before {
       content: '';
@@ -219,26 +229,6 @@
       height: 1px;
       background-color: var(--color-brand-berry);
     }
-
-    .how-it-works__step:nth-child(odd) .how-it-works__icon-row::before {
-      inset-inline-start: 0;
-    }
-
-    .how-it-works__step:nth-child(even) .how-it-works__icon-row::before,
-    .how-it-works__step:last-child .how-it-works__icon-row::before {
-      inset-inline-end: 0;
-    }
-  }
-
-  @media screen and (min-width: 990px) {
-    .how-it-works__steps {
-      grid-template-columns: repeat(var(--how-columns), minmax(0, 1fr));
-    }
-
-    .how-it-works__step:nth-child(n) .how-it-works__icon-row::before {
-      inset-inline: calc(var(--how-gap) / -2);
-    }
-
     .how-it-works__step:nth-child(4n + 1) .how-it-works__icon-row::before {
       inset-inline-start: 0;
     }

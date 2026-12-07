@@ -292,7 +292,10 @@
         "background_color": "{{ settings.color_palette.color1 }}",
         "padding-block-start": 80,
         "padding-block-end": 64
-      }
+      },
+      "custom_css": [
+        "@media screen and (min-width: 750px) and (max-width: 1199px) {.footer-content {grid-template-columns: 1fr; gap: 3rem;}}"
+      ]
     },
     "footer_utilities_jLGE8U": {
       "type": "footer-utilities",
