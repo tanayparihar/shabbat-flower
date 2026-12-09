@@ -437,6 +437,8 @@
     "comparison_slider": "شريط تمرير المقارنة"
   },
   "options": {
+    "group_booking": "Workshop or floral bar",
+    "full_project": "Full project",
     "first_column": "First column",
     "second_column": "Second column",
     "open_product_page": "Open product page",
@@ -729,6 +731,7 @@
     "below_media": "أسفل الوسائط"
   },
   "settings": {
+    "form_fields": "Form fields",
     "anchor_id": "Anchor ID",
     "choice_label": "Dropdown label",
     "choices": "Dropdown choices",

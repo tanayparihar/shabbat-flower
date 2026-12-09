@@ -136,6 +136,12 @@
   },
   "blocks": {
     "enquiry_form": {
+      "event_date": "Event date",
+      "venue_or_zip": "Venue address or zip code",
+      "event_type": "Event type",
+      "event_type_placeholder": "Birthday, dinner party, celebration…",
+      "scope": "Rough scope",
+      "scope_placeholder": "Tell us a little about what you’re planning.",
       "group_size": "Group size",
       "group_size_placeholder": "10–20 guests",
       "preferred_date": "Preferred date",

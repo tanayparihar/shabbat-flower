@@ -1527,7 +1527,7 @@
         "consultations": {
           "type": "card",
           "settings": {
-            "link": "shopify://pages/contact",
+            "link": "shopify://pages/consultations",
             "image": "shopify://shop_images/Events_TS_TF.jpg",
             "label": "Consultations",
             "title": "Every event begins with a feeling. Let’s find its colour.",
@@ -1548,7 +1548,7 @@
         "talk": {
           "type": "card",
           "settings": {
-            "link": "shopify://pages/contact",
+            "link": "shopify://pages/consultations",
             "title": "Not sure which one you need?",
             "link_label": "Talk to Joanne"
           }

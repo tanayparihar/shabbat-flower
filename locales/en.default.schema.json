@@ -452,6 +452,8 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "group_booking": "Workshop or floral bar",
+    "full_project": "Full project",
     "first_column": "First column",
     "second_column": "Second column",
     "open_product_page": "Open product page",
@@ -787,6 +789,7 @@
     "below_media": "Below media"
   },
   "settings": {
+    "form_fields": "Form fields",
     "anchor_id": "Anchor ID",
     "choice_label": "Dropdown label",
     "choices": "Dropdown choices",

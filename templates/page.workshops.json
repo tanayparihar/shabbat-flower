@@ -2081,7 +2081,8 @@
       ],
       "custom_css": [
         "[class*=__fb_body] {max-width: 47rem; margin-inline: auto;}",
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}"
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}",
+        "@media (min-width: 750px) {.image-block {flex: var(--ratio) 1 0; min-width: 0;}}"
       ]
     },
     "enquiry_forms": {
@@ -2731,6 +2732,9 @@
       "block_order": [
         "ev_title",
         "ev_photos"
+      ],
+      "custom_css": [
+        "@media (min-width: 750px) {.image-block {flex: var(--ratio) 1 0; min-width: 0;}}"
       ]
     },
     "closing_cta": {

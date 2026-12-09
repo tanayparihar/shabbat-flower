@@ -78,7 +78,7 @@
               endif
             %}
             <input type="hidden" name="contact[id]" value="{{ form_id }}">
-            <input type="hidden" name="contact[Enquiry]" value="{{ block_settings.heading | escape }}">
+            <input type="hidden" name="contact[Enquiry]" value="{{ block_settings.heading | default: section_settings.heading | escape }}">
 
             {%- if form.posted_successfully? and form_matches -%}
               <p class="enquiry__status" tabindex="-1" autofocus>
@@ -95,6 +95,100 @@
               </p>
             {%- endif -%}
 
+            {% capture name_field %}
+              <label class="enquiry__field">
+                <span>{{ 'blocks.contact_form.name' | t }}</span>
+                <input
+                  class="enquiry__input"
+                  type="text"
+                  autocomplete="name"
+                  name="contact[name]"
+                  value="{{ customer.name | escape }}"
+                  required
+                >
+              </label>
+            {% endcapture %}
+            {% capture email_field %}
+              <label class="enquiry__field">
+                <span>{{ 'blocks.contact_form.email' | t }}</span>
+                <input
+                  class="enquiry__input"
+                  type="email"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  name="contact[email]"
+                  value="{{ customer.email | escape }}"
+                  required
+                >
+              </label>
+            {% endcapture %}
+            {% capture phone_field %}
+            <label class="enquiry__field">
+              <span>{{ 'blocks.contact_form.phone' | t }}</span>
+              <input
+                class="enquiry__input"
+                type="tel"
+                autocomplete="tel"
+                name="contact[phone]"
+                value="{{ customer.phone | escape }}"
+                required
+              >
+            </label>
+            {% endcapture %}
+
+            {% if block_settings.fields == 'project' %}
+              <div class="enquiry__row">
+                {{ name_field }}
+                {{ email_field }}
+              </div>
+
+              <div class="enquiry__row">
+                {{ phone_field }}
+                <label class="enquiry__field">
+                  <span>{{ block_settings.date_label | escape }}</span>
+                  <input
+                    class="enquiry__input"
+                    type="date"
+                    name="contact[{{ 'blocks.enquiry_form.event_date' | t }}]"
+                    required
+                    data-enquiry-date
+                  >
+                </label>
+              </div>
+
+              <div class="enquiry__row">
+                <label class="enquiry__field">
+                  <span>{{ 'blocks.enquiry_form.venue_or_zip' | t }}</span>
+                  <input
+                    class="enquiry__input"
+                    type="text"
+                    name="contact[{{ 'blocks.enquiry_form.venue_or_zip' | t }}]"
+                    required
+                  >
+                </label>
+                <label class="enquiry__field">
+                  <span>{{ 'blocks.enquiry_form.event_type' | t }}</span>
+                  <input
+                    class="enquiry__input"
+                    type="text"
+                    name="contact[{{ 'blocks.enquiry_form.event_type' | t }}]"
+                    placeholder="{{ 'blocks.enquiry_form.event_type_placeholder' | t }}"
+                    required
+                  >
+                </label>
+              </div>
+
+              <label class="enquiry__field">
+                <span>{{ 'blocks.enquiry_form.scope' | t }}</span>
+                <textarea
+                  class="enquiry__input enquiry__input--textarea"
+                  rows="3"
+                  name="contact[body]"
+                  placeholder="{{ 'blocks.enquiry_form.scope_placeholder' | t }}"
+                ></textarea>
+              </label>
+          {% else %}
             {% if choices.size > 0 %}
               <label class="enquiry__field">
                 <span>{{ block_settings.choice_label | escape }}</span>
@@ -164,43 +258,12 @@
             </label>
 
             <div class="enquiry__row">
-              <label class="enquiry__field">
-                <span>{{ 'blocks.contact_form.name' | t }}</span>
-                <input
-                  class="enquiry__input"
-                  type="text"
-                  autocomplete="name"
-                  name="contact[name]"
-                  value="{{ customer.name | escape }}"
-                  required
-                >
-              </label>
-              <label class="enquiry__field">
-                <span>{{ 'blocks.contact_form.email' | t }}</span>
-                <input
-                  class="enquiry__input"
-                  type="email"
-                  autocomplete="email"
-                  autocapitalize="off"
-                  spellcheck="false"
-                  name="contact[email]"
-                  value="{{ customer.email | escape }}"
-                  required
-                >
-              </label>
+              {{ name_field }}
+              {{ email_field }}
             </div>
 
-            <label class="enquiry__field">
-              <span>{{ 'blocks.contact_form.phone' | t }}</span>
-              <input
-                class="enquiry__input"
-                type="tel"
-                autocomplete="tel"
-                name="contact[phone]"
-                value="{{ customer.phone | escape }}"
-                required
-              >
-            </label>
+            {{ phone_field }}
+          {% endif %}
 
             <button type="submit" class="button enquiry__submit">{{ block_settings.button_label | escape }}</button>
           {%- endform -%}
@@ -255,6 +318,12 @@
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: 1.5rem;
+  }
+
+  .enquiry__cards:has(> :only-child) {
+    width: 100%;
+    max-width: 56rem;
+    margin-inline: auto;
   }
 
   .enquiry__card {
@@ -380,13 +449,25 @@
           "info": "t:info.anchor_id"
         },
         {
+          "type": "select",
+          "id": "fields",
+          "label": "t:settings.form_fields",
+          "options": [
+            { "value": "group", "label": "t:options.group_booking" },
+            { "value": "project", "label": "t:options.full_project" }
+          ],
+          "default": "group"
+        },
+        {
           "type": "text",
           "id": "choice_label",
+          "visible_if": "{{ block.settings.fields != 'project' }}",
           "label": "t:settings.choice_label"
         },
         {
           "type": "textarea",
           "id": "choices",
+          "visible_if": "{{ block.settings.fields != 'project' }}",
           "label": "t:settings.choices",
           "info": "t:info.one_per_line"
         },
@@ -398,6 +479,7 @@
         {
           "type": "range",
           "id": "lead_days",
+          "visible_if": "{{ block.settings.fields != 'project' }}",
           "label": "t:settings.notice_days",
           "min": 0,
           "max": 60,
