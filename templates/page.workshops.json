@@ -152,12 +152,12 @@
         "image_1": "shopify://shop_images/workshops_hero.jpg",
         "media_position_x": 50,
         "media_position_y": 50,
-        "text_above_media_on_mobile": false
+        "text_above_media_on_mobile": true
       },
       "custom_css": [
-        ".overlay.overlay--gradient {background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-paper) 96%, transparent), color-mix(in srgb, var(--color-brand-paper) 85%, transparent) 34%, transparent 72%);}",
-        "@media (max-width: 1199px) {.hero__container {padding-block: 0;}}",
-        "@media (max-width: 809px) {.hero {min-height: 70svh;} .h1 > * {font-size: min(2.5rem, 9.6vw);}}"
+        ".overlay.overlay--gradient {background: linear-gradient(90deg,rgb(var(--color-background-rgb)/.95),rgb(var(--color-background-rgb)/.85) 34%,transparent 72%);}",
+        "@media (min-width: 1101px), (min-width: 810px) and (orientation: landscape) {.hero {min-height: calc(max(min(66.67vw,100svh),26rem) - var(--hero-height-offset));}}",
+        "@media (max-width: 749px), (orientation: portrait) and (max-width: 1100px) {.overlay {display: none;} .hero--text-above-mobile .hero__media-grid {aspect-ratio: 3/2;}}"
       ]
     },
     "intro": {
@@ -2675,7 +2675,7 @@
             "ev_1": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/workshop_event_1.jpg",
+                "image": "shopify://shop_images/workshops_carousel_1.jpg",
                 "image_ratio": "adapt",
                 "width": "fill",
                 "width_mobile": "fill",
@@ -2687,7 +2687,7 @@
             "ev_2": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/workshop_event_2.jpg",
+                "image": "shopify://shop_images/workshops_carousel_2.jpg",
                 "image_ratio": "adapt",
                 "width": "fill",
                 "width_mobile": "fill",
@@ -2699,7 +2699,7 @@
             "ev_3": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/workshop_event_3.jpg",
+                "image": "shopify://shop_images/workshops_carousel_3.jpg",
                 "image_ratio": "adapt",
                 "width": "fill",
                 "width_mobile": "fill",
@@ -2711,7 +2711,7 @@
             "ev_4": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/workshop_event_4.jpg",
+                "image": "shopify://shop_images/workshops_carousel_4.jpg",
                 "image_ratio": "adapt",
                 "width": "fill",
                 "width_mobile": "fill",
