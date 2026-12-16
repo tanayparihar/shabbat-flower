@@ -1958,12 +1958,151 @@
         "padding-block-start": 48,
         "padding-block-end": 100
       }
+    },
+    "builder": {
+      "type": "subscription-builder",
+      "name": "Build your gift",
+      "blocks": {
+        "colores": {
+          "type": "collection",
+          "settings": {
+            "product": "colores-de-temporada",
+            "title": "Colores de Temporada",
+            "tagline": "The seasonal collection.",
+            "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_3.jpg"
+          }
+        },
+        "lavan": {
+          "type": "collection",
+          "settings": {
+            "product": "lavan",
+            "title": "Lavan",
+            "tagline": "The white collection.",
+            "image": "shopify://shop_images/Lavan_abundant_Centerpiece_3.jpg"
+          }
+        },
+        "size_intimate": {
+          "type": "size",
+          "settings": {
+            "option_value": "Intimate",
+            "image": "shopify://shop_images/Size_Intimate.png"
+          }
+        },
+        "size_abundant": {
+          "type": "size",
+          "settings": {
+            "option_value": "Abundant",
+            "image": "shopify://shop_images/Size_Abundant.png"
+          }
+        },
+        "size_statement": {
+          "type": "size",
+          "settings": {
+            "option_value": "Statement",
+            "image": "shopify://shop_images/Size_Statement.png"
+          }
+        },
+        "card_craft": {
+          "type": "gift_card",
+          "settings": {
+            "title": "Simple craft paper in envelope",
+            "price_label": "Free",
+            "image": "shopify://shop_images/free_shbbat_card_on_craft_paper.jpg"
+          }
+        },
+        "card_nefesh": {
+          "type": "gift_card",
+          "settings": {
+            "title": "NefeshJardin card",
+            "price_label": "Add-on",
+            "image": "shopify://shop_images/Nefesh_Jardin_cards_fanned_x2cards_Flor_y_Alma.png",
+            "product": "nefeshjardin-card"
+          }
+        },
+        "set_1": {
+          "type": "card_set",
+          "settings": {
+            "title": "Design 1",
+            "image": "shopify://shop_images/welcome_flor_y_Alma_set.png"
+          }
+        },
+        "set_2": {
+          "type": "card_set",
+          "settings": {
+            "title": "Design 2",
+            "image": "shopify://shop_images/welcome_golden_Bloom_set.png"
+          }
+        },
+        "pref_1": {
+          "type": "preference",
+          "settings": {
+            "label": "Colours I love",
+            "placeholder": "e.g. blush, peach, soft greens"
+          }
+        },
+        "pref_2": {
+          "type": "preference",
+          "settings": {
+            "label": "Colours to avoid",
+            "placeholder": "e.g. no red"
+          }
+        },
+        "pref_3": {
+          "type": "preference",
+          "settings": {
+            "label": "Allergies or sensitivities",
+            "placeholder": "e.g. strong scents"
+          }
+        },
+        "pref_4": {
+          "type": "preference",
+          "settings": {
+            "label": "Anything else Joanne should know",
+            "placeholder": ""
+          }
+        }
+      },
+      "block_order": [
+        "colores",
+        "lavan",
+        "size_intimate",
+        "size_abundant",
+        "size_statement",
+        "card_craft",
+        "card_nefesh",
+        "set_1",
+        "set_2",
+        "pref_1",
+        "pref_2",
+        "pref_3",
+        "pref_4"
+      ],
+      "settings": {
+        "mode": "gift",
+        "heading": "Build your gift",
+        "anchor": "build-gift",
+        "zip_text": "We deliver across select areas in Los Angeles. Check your recipient’s area here.",
+        "step_style": "step",
+        "label_collection": "Choose gift collection.",
+        "label_presentation": "Choose your presentation.",
+        "label_size": "Choose your size.",
+        "label_frequency": "Choose your frequency.",
+        "frequency_note": "Ends automatically after 4 deliveries.",
+        "label_gift_card": "Choose gift card",
+        "label_card_set": "Choose your digital welcome card set.",
+        "card_set_note": "Your welcome gift, included.",
+        "label_preferences": "Any preferences?",
+        "summary_title": "Your gift",
+        "summary_notice": "Order by Tuesday for this Friday, after Tuesday for the next. Recipient name, address and email are added at checkout.",
+        "fine_print": "Receiver can skip or pause any time. Buyer can cancel ongoing gifts after first 4 deliveries."
+      }
     }
   },
   "order": [
     "hero",
     "club_intro",
     "collections",
+    "builder",
     "how_it_works",
     "benefits",
     "nefesh",

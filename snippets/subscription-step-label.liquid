@@ -1,0 +1,17 @@
+{% comment %}
+  Renders a numbered step label for the subscription builder.
+
+  Accepts:
+  - style {string}: 'number' (01 Label) or 'step' (Step 1: Label)
+  - number {number}: the step number
+  - label {string}: the label text
+
+  Usage:
+  {% render 'subscription-step-label', style: 'number', number: 1, label: 'Choose your collection' %}
+{% endcomment %}
+
+{%- if style == 'step' -%}
+  <span class="sb__num">{{ 'Step ' | append: number | append: ':' }}</span>{{ label | escape }}
+{%- else -%}
+  <span class="sb__num">{% if number < 10 %}0{% endif %}{{ number }}</span>{{ label | escape }}
+{%- endif -%}

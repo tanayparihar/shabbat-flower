@@ -1,0 +1,329 @@
+/**
+ * Subscription / gift builder. Builds the option steps from the product data printed
+ * by snippets/subscription-plan-data.liquid, keeps the preview and summary in sync, and
+ * adds the chosen variant, selling plan and line item properties to the cart.
+ */
+class SubscriptionBuilder extends HTMLElement {
+  /** @type {Array<any>} */
+  products = [];
+  /** @type {Record<string, string>} */
+  icons = {};
+  /** @type {{ product: number, options: Record<string, string>, plan: string }} */
+  state = { product: 0, options: {}, plan: '' };
+
+  connectedCallback() {
+    const data = this.querySelector('[data-builder-data]');
+    if (!data) return;
+
+    try {
+      this.products = JSON.parse(data.textContent || '[]');
+      this.icons = JSON.parse(this.querySelector('[data-size-icons]')?.textContent || '{}');
+    } catch {
+      return;
+    }
+    if (this.products.length === 0) return;
+
+    this.presentationName = (this.dataset.presentationOption || 'Presentation').toLowerCase();
+    this.sizeName = (this.dataset.sizeOption || 'Size').toLowerCase();
+
+    this.addEventListener('change', this.#onChange);
+    this.addEventListener('input', this.#onInput);
+    this.querySelector('[data-add-to-cart]')?.addEventListener('click', () => this.#addToCart());
+
+    this.#render();
+  }
+
+  get product() {
+    return this.products[this.state.product];
+  }
+
+  /** @param {Event} event */
+  #onChange = (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+
+    if (target.name.endsWith('-collection')) {
+      this.state.product = Number(target.value);
+      this.state.options = {};
+      this.state.plan = '';
+    } else if (target.dataset.option) {
+      this.state.options[target.dataset.option] = target.value;
+    } else if (target.name === 'frequency') {
+      this.state.plan = target.value;
+    }
+    this.#render();
+
+    // Rendering rebuilds the options: hand keyboard focus back to the chosen one
+    for (const input of this.querySelectorAll('input[type="radio"]')) {
+      if (input instanceof HTMLInputElement && input.name === target.name && input.value === target.value) {
+        input.focus();
+      }
+    }
+  };
+
+  /** @param {Event} event */
+  #onInput = (event) => {
+    if (event.target instanceof HTMLTextAreaElement && event.target.hasAttribute('data-message')) {
+      const count = this.querySelector('[data-message-count]');
+      if (count) count.textContent = `${event.target.value.length}/${this.dataset.messageMax}`;
+    }
+  };
+
+  /** Option whose name matches `name`, or undefined */
+  #option(name) {
+    return this.product.options.find((option) => option.name.toLowerCase() === name);
+  }
+
+  #findVariant() {
+    const product = this.product;
+    return product.variants.find((variant) =>
+      product.options.every((option, index) => variant.options[index] === this.state.options[option.name])
+    );
+  }
+
+  /** Keep each selection valid for the current product */
+  #normalise() {
+    const product = this.product;
+    for (const option of product.options) {
+      if (!option.values.includes(this.state.options[option.name])) {
+        // Prefer the first value that has an available variant
+        const available = option.values.find((value) =>
+          product.variants.some((variant) => variant.available && variant.options.includes(value))
+        );
+        this.state.options[option.name] = available || option.values[0];
+      }
+    }
+    if (!product.plans.some((plan) => String(plan.id) === this.state.plan)) {
+      this.state.plan = product.plans[0] ? String(product.plans[0].id) : '';
+    }
+  }
+
+  #render() {
+    this.#normalise();
+    const product = this.product;
+
+    this.#renderOptions('presentation', this.#option(this.presentationName), 'sb__segment');
+    this.#renderOptions('size', this.#option(this.sizeName), 'sb__card');
+    this.#renderFrequency();
+
+    const variant = this.#findVariant();
+    const image = variant?.image || product.image || product.cardImage;
+    const preview = this.querySelector('[data-preview-image]');
+    if (preview instanceof HTMLImageElement && image && preview.src !== image) {
+      preview.src = image;
+      preview.alt = product.title;
+    }
+
+    const set = (selector, text) => {
+      const node = this.querySelector(selector);
+      if (node) node.textContent = text;
+    };
+
+    const presentation = this.state.options[this.#option(this.presentationName)?.name];
+    const size = this.state.options[this.#option(this.sizeName)?.name];
+    const plan = product.plans.find((entry) => String(entry.id) === this.state.plan);
+
+    set('[data-product-title]', product.productTitle || product.title);
+    set('[data-product-text]', product.description);
+    set('[data-preview-title]', product.title);
+    set('[data-preview-detail]', [presentation, size].filter(Boolean).join(' · '));
+    set('[data-summary-line]', [product.title, presentation, size, plan?.name].filter(Boolean).join(' · '));
+    set('[data-first-delivery]', this.#firstDelivery());
+
+    const price = variant ? variant.planPrices[this.state.plan] || variant.price : '';
+    const priceNode = this.querySelector('[data-summary-price]');
+    if (priceNode instanceof HTMLElement) {
+      priceNode.hidden = !price;
+      priceNode.textContent = price ? `${price} ${this.dataset.textPerDelivery || ''}`.trim() : '';
+    }
+
+    const cardNode = this.querySelector('[data-summary-card]');
+    const card = this.querySelector('input[name$="-gift-card"]:checked');
+    if (cardNode instanceof HTMLElement) {
+      cardNode.hidden = !(card instanceof HTMLInputElement);
+      if (card instanceof HTMLInputElement) {
+        cardNode.textContent = [`${this.dataset.textCard}: ${card.dataset.label}`, card.dataset.priceLabel]
+          .filter(Boolean)
+          .join(' · ');
+      }
+    }
+
+    this.#showError('');
+    const button = this.querySelector('[data-add-to-cart]');
+    if (button instanceof HTMLButtonElement) {
+      button.disabled = !variant || !variant.available;
+    }
+    if (variant && !variant.available) this.#showError(this.dataset.textSoldOut || '');
+    if (!variant) this.#showError(this.dataset.textUnavailable || '');
+  }
+
+  /**
+   * @param {string} step
+   * @param {{ name: string, values: string[] } | undefined} option
+   * @param {string} itemClass
+   */
+  #renderOptions(step, option, itemClass) {
+    const container = this.querySelector(`[data-options="${step}"]`);
+    const wrapper = this.querySelector(`[data-step="${step}"]`);
+    if (!(container instanceof HTMLElement) || !(wrapper instanceof HTMLElement)) return;
+
+    wrapper.hidden = !option || option.values.length < 2;
+    container.replaceChildren();
+    if (!option) return;
+
+    for (const value of option.values) {
+      const available = this.product.variants.some((variant) => variant.available && variant.options.includes(value));
+      const label = document.createElement('label');
+      label.className = itemClass;
+
+      const input = document.createElement('input');
+      input.className = 'sb__radio';
+      input.type = 'radio';
+      input.name = `${this.id || 'sb'}-${step}`;
+      input.value = value;
+      input.dataset.option = option.name;
+      input.checked = this.state.options[option.name] === value;
+      input.disabled = !available;
+      label.append(input);
+
+      const icon = this.icons[value.toLowerCase()];
+      if (icon) {
+        const image = document.createElement('img');
+        image.className = 'sb__card-image';
+        image.src = icon;
+        image.alt = '';
+        image.loading = 'lazy';
+        label.append(image);
+      }
+
+      const text = document.createElement('span');
+      text.className = itemClass === 'sb__card' ? 'sb__card-title' : '';
+      text.textContent = value;
+      label.append(text);
+      container.append(label);
+    }
+  }
+
+  #renderFrequency() {
+    const container = this.querySelector('[data-options="frequency"]');
+    if (!(container instanceof HTMLElement)) return;
+    container.replaceChildren();
+
+    if (this.product.plans.length === 0) {
+      const note = document.createElement('p');
+      note.className = 'sb__note';
+      note.textContent = this.dataset.textNoPlans || '';
+      container.append(note);
+      return;
+    }
+
+    for (const plan of this.product.plans) {
+      const label = document.createElement('label');
+      label.className = 'sb__pill';
+      const input = document.createElement('input');
+      input.className = 'sb__radio';
+      input.type = 'radio';
+      input.name = 'frequency';
+      input.value = String(plan.id);
+      input.checked = this.state.plan === String(plan.id);
+      label.append(input, document.createTextNode(plan.name));
+      container.append(label);
+    }
+  }
+
+  /** The next delivery day on or after today, skipping to the following week once the cut-off has passed */
+  #firstDelivery() {
+    const cutoff = Number(this.dataset.cutoffDay || 2);
+    const delivery = Number(this.dataset.deliveryDay || 5);
+    const date = new Date();
+    date.setHours(12, 0, 0, 0);
+
+    // Up to the cut-off day this week's delivery is still open; after it, the next one
+    let days = delivery - date.getDay();
+    if (date.getDay() > cutoff) days += 7;
+    date.setDate(date.getDate() + days);
+
+    return date.toLocaleDateString(this.dataset.locale || undefined, {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    });
+  }
+
+  /** @param {string} message */
+  #showError(message) {
+    const node = this.querySelector('[data-error]');
+    if (!(node instanceof HTMLElement)) return;
+    node.textContent = message;
+    node.hidden = !message;
+  }
+
+  async #addToCart() {
+    const variant = this.#findVariant();
+    const button = this.querySelector('[data-add-to-cart]');
+    if (!(button instanceof HTMLButtonElement)) return;
+
+    if (!variant || !variant.available) {
+      this.#showError(this.dataset.textUnavailable || '');
+      return;
+    }
+    if (this.product.plans.length === 0 || !this.state.plan) {
+      this.#showError(this.dataset.textNoPlans || '');
+      return;
+    }
+
+    /** @type {Record<string, string>} */
+    const properties = {};
+    const cardSet = this.querySelector('input[name$="-card-set"]:checked');
+    if (cardSet instanceof HTMLInputElement) properties['Welcome card set'] = cardSet.value;
+
+    const items = [];
+    const giftCard = this.querySelector('input[name$="-gift-card"]:checked');
+    if (giftCard instanceof HTMLInputElement) {
+      properties['Gift card'] = giftCard.dataset.label || '';
+      const message = this.querySelector('[data-message]');
+      if (message instanceof HTMLTextAreaElement && message.value.trim()) {
+        properties['Gift message'] = message.value.trim();
+      }
+      if (giftCard.dataset.variantId) {
+        items.push({ id: Number(giftCard.dataset.variantId), quantity: 1 });
+      }
+    }
+
+    for (const field of this.querySelectorAll('[data-preference]')) {
+      if (field instanceof HTMLTextAreaElement && field.value.trim()) {
+        properties[field.dataset.preference || ''] = field.value.trim();
+      }
+    }
+
+    items.unshift({
+      id: variant.id,
+      quantity: 1,
+      selling_plan: Number(this.state.plan),
+      properties,
+    });
+
+    button.disabled = true;
+    button.textContent = this.dataset.textAdding || '';
+    this.#showError('');
+
+    try {
+      const response = await fetch(this.dataset.cartAddUrl || '', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      window.location.href = this.dataset.cartUrl || '/cart';
+    } catch {
+      this.#showError(this.dataset.textError || '');
+      button.disabled = false;
+      button.textContent = button.dataset.label || '';
+    }
+  }
+}
+
+if (!customElements.get('subscription-builder')) {
+  customElements.define('subscription-builder', SubscriptionBuilder);
+}

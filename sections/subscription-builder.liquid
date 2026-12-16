@@ -1,0 +1,1223 @@
+{% comment %}
+  Section contract.
+  The "Build your subscription" and "Build your gift" configurator. The customer
+  picks a collection (one product each), presentation, size, frequency, a welcome
+  card set and optional preferences, then adds the result to the cart.
+
+  Subscriptions run on selling plans, so the frequency step lists the selling plans
+  of the chosen product (set up in the subscription app, Recharge). All app-specific
+  markup lives in snippets/subscription-plan-data.liquid.
+  Presentation and size are product options, matched by option name.
+  Welcome card set, gift card, gift message and preferences are saved as line item
+  properties.
+
+  The ZIP code checker is a third-party widget: add it as an app block, or paste its
+  embed into the "ZIP checker embed" setting. Nothing here validates ZIP codes.
+
+  @example
+  <!-- Add "Subscription builder" in the theme editor and set Mode to Subscription or Gift.
+       Add one Collection block per product, then Size, Card set, Gift card and Preference blocks. -->
+{% endcomment %}
+
+<script
+  src="{{ 'subscription-builder.js' | asset_url }}"
+  type="module"
+></script>
+
+{% liquid
+  assign section_settings = section.settings
+  assign is_gift = false
+  if section_settings.mode == 'gift'
+    assign is_gift = true
+  endif
+
+  assign custom_class = ''
+  if section_settings.background_color != blank
+    assign custom_class = 'color-custom-' | append: section.id
+    render 'contrast-override', background_color: section_settings.background_color, section_id: section.id
+  endif
+
+  assign collection_blocks = section.blocks | where: 'type', 'collection'
+  assign size_blocks = section.blocks | where: 'type', 'size'
+  assign card_set_blocks = section.blocks | where: 'type', 'card_set'
+  assign gift_card_blocks = section.blocks | where: 'type', 'gift_card'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign preference_blocks = section.blocks | where: 'type', 'preference'
+  assign step = 0
+%}
+
+{%- if collection_blocks.size == 0 -%}
+  {%- if request.design_mode -%}
+    <div class="section section--page-width">
+      <p class="sb__notice">Add a Collection block with a product to show the builder.</p>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  <div class="section-background {{ custom_class }}"></div>
+  <div
+    class="section section--page-width sb {{ custom_class }}"
+    {% if section_settings.anchor != blank %}
+      id="{{ section_settings.anchor | handleize }}"
+    {% endif %}
+    style="
+      --sb-padding-start: {{ section_settings.padding_start }}px;
+      --sb-padding-end: {{ section_settings.padding_end }}px;
+    "
+  >
+    <subscription-builder
+      class="sb__root"
+      data-mode="{{ section_settings.mode }}"
+      data-cart-add-url="{{ routes.cart_add_url }}.js"
+      data-cart-url="{{ routes.cart_url }}"
+      data-presentation-option="{{ section_settings.presentation_option | escape }}"
+      data-size-option="{{ section_settings.size_option | escape }}"
+      data-cutoff-day="{{ section_settings.cutoff_day }}"
+      data-delivery-day="{{ section_settings.delivery_day }}"
+      data-locale="{{ request.locale.iso_code }}"
+      data-message-max="{{ section_settings.message_max_length }}"
+      data-text-unavailable="{{ section_settings.text_unavailable | escape }}"
+      data-text-sold-out="{{ section_settings.text_sold_out | escape }}"
+      data-text-no-plans="{{ section_settings.text_no_plans | escape }}"
+      data-text-error="{{ section_settings.text_error | escape }}"
+      data-text-adding="{{ section_settings.text_adding | escape }}"
+      data-text-card="{{ section_settings.summary_card_label | escape }}"
+      data-text-per-delivery="{{ section_settings.summary_price_label | escape }}"
+    >
+      {%- if section_settings.heading != blank -%}
+        <h2 class="sb__heading">{{ section_settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      <div class="sb__layout">
+        <div class="sb__preview">
+          <div class="sb__preview-frame">
+            <img
+              class="sb__preview-image"
+              data-preview-image
+              alt=""
+              loading="lazy"
+              width="1200"
+              height="1200"
+            >
+            <div class="sb__preview-caption">
+              <p class="sb__preview-title" data-preview-title></p>
+              <p class="sb__preview-detail" data-preview-detail></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb__form">
+          <div class="sb__intro">
+            <h3 class="sb__product-title" data-product-title></h3>
+            <div class="sb__product-text" data-product-text></div>
+          </div>
+
+          {%- if section_settings.zip_text != blank
+            or section_settings.zip_embed != blank
+            or app_blocks.size > 0
+          -%}
+            <div class="sb__zip">
+              {%- if section_settings.zip_text != blank -%}
+                <p class="sb__zip-text">{{ section_settings.zip_text | escape }}</p>
+              {%- endif -%}
+              {%- if section_settings.zip_embed != blank -%}
+                {{ section_settings.zip_embed }}
+              {%- endif -%}
+              {%- for block in app_blocks -%}
+                {% render block %}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <p class="sb__error" data-error role="alert" hidden></p>
+
+          {%- comment -%} Collection {%- endcomment -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="sb__step" data-step="collection">
+            <legend class="sb__legend">
+              {%- render 'subscription-step-label', style: section_settings.step_style, number: step, label: section_settings.label_collection -%}
+            </legend>
+            <div class="sb__cards sb__cards--collection">
+              {%- assign card_index = 0 -%}
+              {%- for block in collection_blocks -%}
+                {%- if block.settings.product == blank -%}{%- continue -%}{%- endif -%}
+                {%- liquid
+                  assign block_image = block.settings.image
+                  if block_image == blank
+                    assign block_image = block.settings.product.featured_image
+                  endif
+                -%}
+                <label class="sb__card" {{ block.shopify_attributes }}>
+                  <input
+                    class="sb__radio"
+                    type="radio"
+                    name="{{ section.id }}-collection"
+                    value="{{ card_index }}"
+                    {% if card_index == 0 %}
+                      checked
+                    {% endif %}
+                  >
+                  {%- assign card_index = card_index | plus: 1 -%}
+                  {%- if block_image != blank -%}
+                    {{
+                      block_image
+                      | image_url: width: 600
+                      | image_tag: class: 'sb__card-image', widths: '300, 450, 600', sizes: '(min-width: 990px) 20rem, 45vw', loading: 'lazy', alt: ''
+                    }}
+                  {%- endif -%}
+                  <span class="sb__card-title">{{ block.settings.title | default: block.settings.product.title | escape }}</span>
+                  {%- if block.settings.tagline != blank -%}
+                    <span class="sb__card-note">{{ block.settings.tagline | escape }}</span>
+                  {%- endif -%}
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+
+          {%- comment -%} Presentation {%- endcomment -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="sb__step" data-step="presentation">
+            <legend class="sb__legend">
+              {%- render 'subscription-step-label', style: section_settings.step_style, number: step, label: section_settings.label_presentation -%}
+            </legend>
+            <div class="sb__segmented" data-options="presentation"></div>
+          </fieldset>
+
+          {%- comment -%} Size {%- endcomment -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="sb__step" data-step="size">
+            <legend class="sb__legend">
+              {%- render 'subscription-step-label', style: section_settings.step_style, number: step, label: section_settings.label_size -%}
+            </legend>
+            <div class="sb__cards sb__cards--size" data-options="size"></div>
+            <script type="application/json" data-size-icons>
+              {
+                {%- for block in size_blocks -%}
+                  {%- if block.settings.image != blank -%}
+                    {{ block.settings.option_value | downcase | json }}: {{ block.settings.image | image_url: width: 200 | json }}{% unless forloop.last %},{% endunless %}
+                  {%- else -%}
+                    {{ block.settings.option_value | downcase | json }}: ""{% unless forloop.last %},{% endunless %}
+                  {%- endif -%}
+                {%- endfor -%}
+              }
+            </script>
+          </fieldset>
+
+          {%- comment -%} Frequency {%- endcomment -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="sb__step" data-step="frequency">
+            <legend class="sb__legend">
+              {%- render 'subscription-step-label', style: section_settings.step_style, number: step, label: section_settings.label_frequency -%}
+            </legend>
+            <div class="sb__pills" data-options="frequency"></div>
+            {%- if section_settings.frequency_note != blank -%}
+              <p class="sb__note">{{ section_settings.frequency_note | escape }}</p>
+            {%- endif -%}
+          </fieldset>
+
+          {%- comment -%} Gift card and message (gift only) {%- endcomment -%}
+          {%- if is_gift and gift_card_blocks.size > 0 -%}
+            {%- assign step = step | plus: 1 -%}
+            <fieldset class="sb__step" data-step="gift-card">
+              <legend class="sb__legend">
+                {%- render 'subscription-step-label', style: section_settings.step_style, number: step, label: section_settings.label_gift_card -%}
+              </legend>
+              <div class="sb__cards sb__cards--gift-card">
+                {%- for block in gift_card_blocks -%}
+                  {%- liquid
+                    assign addon_variant = block.settings.product.selected_or_first_available_variant
+                  -%}
+                  <label class="sb__card sb__card--left" {{ block.shopify_attributes }}>
+                    <input
+                      class="sb__radio"
+                      type="radio"
+                      name="{{ section.id }}-gift-card"
+                      value="{{ forloop.index0 }}"
+                      data-label="{{ block.settings.title | escape }}"
+                      data-price-label="{{ block.settings.price_label | escape }}"
+                      {% if addon_variant != blank %}
+                        data-variant-id="{{ addon_variant.id }}"
+                      {% endif %}
+                      {% if forloop.first %}
+                        checked
+                      {% endif %}
+                    >
+                    {%- if block.settings.image != blank -%}
+                      {{
+                        block.settings.image
+                        | image_url: width: 600
+                        | image_tag: class: 'sb__card-image', widths: '300, 450, 600', sizes: '(min-width: 990px) 20rem, 45vw', loading: 'lazy', alt: ''
+                      }}
+                    {%- endif -%}
+                    <span class="sb__card-title">{{ block.settings.title | escape }}</span>
+                    {%- if block.settings.price_label != blank -%}
+                      <span class="sb__card-note">{{ block.settings.price_label | escape }}</span>
+                    {%- endif -%}
+                  </label>
+                {%- endfor -%}
+              </div>
+              <label class="sb__field">
+                <span>{{ section_settings.message_label | escape }}</span>
+                <textarea
+                  class="sb__input sb__input--textarea"
+                  name="gift-message"
+                  rows="3"
+                  maxlength="{{ section_settings.message_max_length }}"
+                  placeholder="{{ section_settings.message_placeholder | escape }}"
+                  data-message
+                ></textarea>
+              </label>
+              <div class="sb__message-meta">
+                <p class="sb__note">{{ section_settings.message_note | escape }}</p>
+                <span class="sb__note" data-message-count>0/{{ section_settings.message_max_length }}</span>
+              </div>
+            </fieldset>
+          {%- endif -%}
+
+          {%- comment -%} Welcome card set {%- endcomment -%}
+          {%- if card_set_blocks.size > 0 -%}
+            {%- assign step = step | plus: 1 -%}
+            <fieldset class="sb__step" data-step="card-set">
+              <legend class="sb__legend">
+                {%- render 'subscription-step-label', style: section_settings.step_style, number: step, label: section_settings.label_card_set -%}
+              </legend>
+              {%- if section_settings.card_set_note != blank -%}
+                <p class="sb__note">{{ section_settings.card_set_note | escape }}</p>
+              {%- endif -%}
+              <div class="sb__cards sb__cards--card-set">
+                {%- for block in card_set_blocks -%}
+                  <label class="sb__card sb__card--left" {{ block.shopify_attributes }}>
+                    <input
+                      class="sb__radio"
+                      type="radio"
+                      name="{{ section.id }}-card-set"
+                      value="{{ block.settings.title | escape }}"
+                      {% if forloop.first %}
+                        checked
+                      {% endif %}
+                    >
+                    {%- if block.settings.image != blank -%}
+                      {{
+                        block.settings.image
+                        | image_url: width: 600
+                        | image_tag: class: 'sb__card-image', widths: '300, 450, 600', sizes: '(min-width: 990px) 20rem, 45vw', loading: 'lazy', alt: ''
+                      }}
+                    {%- endif -%}
+                    <span class="sb__card-title">{{ block.settings.title | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+
+          {%- comment -%} Preferences {%- endcomment -%}
+          {%- if preference_blocks.size > 0 -%}
+            {%- assign step = step | plus: 1 -%}
+            <details class="sb__preferences" data-step="preferences">
+              <summary class="sb__preferences-summary">
+                <span>{%- render 'subscription-step-label', style: section_settings.step_style, number: step, label: section_settings.label_preferences -%}</span>
+                <span class="sb__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="sb__preferences-body">
+                {%- for block in preference_blocks -%}
+                  <label class="sb__field" {{ block.shopify_attributes }}>
+                    <span>{{ block.settings.label | escape }}</span>
+                    <textarea
+                      class="sb__input sb__input--textarea"
+                      rows="2"
+                      maxlength="250"
+                      placeholder="{{ block.settings.placeholder | escape }}"
+                      data-preference="{{ block.settings.label | escape }}"
+                    ></textarea>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </details>
+          {%- endif -%}
+
+          <div class="sb__summary" aria-live="polite">
+            <p class="sb__summary-title">{{ section_settings.summary_title | escape }}</p>
+            <p class="sb__summary-line" data-summary-line></p>
+            <p class="sb__summary-sub" data-summary-card hidden></p>
+            <p class="sb__summary-sub" data-summary-price hidden></p>
+            <p class="sb__summary-delivery">
+              {{- section_settings.summary_delivery_label | escape }}
+              <strong data-first-delivery></strong>
+            </p>
+            {%- if section_settings.summary_notice != blank -%}
+              <p class="sb__summary-sub">{{ section_settings.summary_notice | escape }}</p>
+            {%- endif -%}
+          </div>
+
+          <button
+            class="button sb__submit{% if is_gift %} sb__submit--auto{% endif %}"
+            type="button"
+            data-add-to-cart
+            data-label="{{ section_settings.button_label | escape }}"
+          >
+            {{- section_settings.button_label | escape -}}
+          </button>
+
+          {%- if section_settings.fine_print != blank -%}
+            <p class="sb__fine-print">{{ section_settings.fine_print | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {% render 'subscription-plan-data', blocks: collection_blocks, plan_group_name: section_settings.plan_group_name %}
+    </subscription-builder>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .sb {
+    padding-block: min(var(--sb-padding-start), 4rem) min(var(--sb-padding-end), 4rem);
+    scroll-margin-top: var(--header-height, 6rem);
+  }
+
+  .sb__notice {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .sb__root {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    min-width: 0;
+  }
+
+  .sb__heading {
+    margin: 0;
+    color: var(--color-brand-forest);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .sb__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .sb__preview-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--brand-radius-lg);
+    background-color: var(--color-brand-placeholder, #e9e5df);
+  }
+
+  /* The photo keeps its own shape: never cropped */
+  .sb__preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .sb__preview-caption {
+    position: absolute;
+    inset: auto 1rem 1rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-brand-paper);
+  }
+
+  .sb__preview-caption > * {
+    margin: 0;
+  }
+
+  .sb__preview-title {
+    color: var(--color-brand-forest);
+    font-family: var(--font-heading--family);
+    font-size: var(--font-size--h4, 1.5rem);
+    font-weight: 500;
+  }
+
+  .sb__preview-detail {
+    font-size: 1rem;
+  }
+
+  .sb__form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+  }
+
+  .sb__intro > * {
+    margin: 0;
+  }
+
+  .sb__product-title {
+    color: var(--color-brand-forest);
+    font-family: var(--font-heading--family);
+    font-size: var(--font-size--h2);
+    font-weight: 500;
+  }
+
+  .sb__product-text {
+    margin-block-start: 0.75rem;
+  }
+
+  .sb__zip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .sb__zip-text,
+  .sb__note {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .sb__error {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-brand-blush);
+    color: var(--color-brand-berry);
+    font-weight: 600;
+  }
+
+  .sb__step {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .sb__step[hidden] {
+    display: none;
+  }
+
+  .sb__legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-block-end: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .sb__legend + * {
+    clear: both;
+  }
+
+  .sb__num {
+    margin-inline-end: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .sb__cards {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sb__cards--size {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sb__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: center;
+    padding: 0.75rem;
+    border: 2px solid var(--color-brand-blush);
+    border-radius: 0.75rem;
+    background-color: transparent;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .sb__card--left {
+    align-items: stretch;
+    text-align: start;
+  }
+
+  .sb__card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  /* Icons, not photos: fitted inside a fixed box so every label lines up */
+  .sb__cards--size .sb__card-image {
+    width: 100%;
+    height: 3.5rem;
+    border-radius: 0;
+    object-fit: contain;
+  }
+
+  .sb__card-title {
+    font-size: 1rem;
+  }
+
+  .sb__card-note {
+    font-size: 0.9375rem;
+    opacity: 0.75;
+  }
+
+  .sb input.sb__radio {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+    appearance: none;
+  }
+
+  .sb__card:has(.sb__radio:checked) {
+    border-color: var(--color-brand-berry);
+    background-color: var(--color-brand-blush);
+  }
+
+  .sb__card:has(.sb__radio:focus-visible),
+  .sb__segment:has(.sb__radio:focus-visible),
+  .sb__pill:has(.sb__radio:focus-visible) {
+    outline: 2px solid var(--color-brand-forest);
+    outline-offset: 2px;
+  }
+
+  .sb__card:has(.sb__radio:disabled),
+  .sb__segment:has(.sb__radio:disabled),
+  .sb__pill:has(.sb__radio:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .sb__segmented {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background-color: var(--color-brand-blush);
+  }
+
+  .sb__segment {
+    flex: 1 1 0;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .sb__segment:has(.sb__radio:checked) {
+    background-color: var(--color-brand-berry);
+    color: var(--color-brand-white);
+  }
+
+  .sb__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .sb__pill {
+    flex: 1 1 8rem;
+    padding: 0.625rem 1rem;
+    border: 2px solid var(--color-brand-blush);
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1.125rem;
+    text-align: center;
+  }
+
+  .sb__pill:has(.sb__radio:checked) {
+    border-color: var(--color-brand-berry);
+    background-color: var(--color-brand-berry);
+    color: var(--color-brand-white);
+  }
+
+  .sb__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+  }
+
+  .sb__input {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-brand-blush);
+    border-radius: 0.5rem;
+    background-color: var(--color-brand-white);
+    color: var(--color-foreground);
+    font: inherit;
+  }
+
+  .sb__input--textarea {
+    min-height: 4.5rem;
+    resize: vertical;
+  }
+
+  .sb__message-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .sb__preferences {
+    border-block-start: 1px solid var(--color-brand-blush);
+    padding-block-start: 0.5rem;
+  }
+
+  .sb__preferences-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    cursor: pointer;
+    font-size: 1.125rem;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .sb__preferences-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sb__plus {
+    position: relative;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .sb__plus::before,
+  .sb__plus::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background-color: currentcolor;
+  }
+
+  .sb__plus::after {
+    transform: rotate(90deg);
+    transition: transform 0.2s ease;
+  }
+
+  .sb__preferences[open] .sb__plus::after {
+    transform: rotate(0);
+  }
+
+  .sb__preferences-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+  }
+
+  .sb__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-brand-blush);
+  }
+
+  .sb__summary > * {
+    margin: 0;
+  }
+
+  .sb__summary-title {
+    font-family: var(--font-heading--family);
+    font-size: var(--font-size--h4, 1.5rem);
+  }
+
+  .sb__summary-line {
+    font-size: 1.125rem;
+  }
+
+  .sb__summary-sub {
+    font-size: 0.9375rem;
+  }
+
+  .sb__summary-delivery {
+    margin-block-start: 0.75rem;
+  }
+
+  .sb__submit {
+    width: 100%;
+    justify-content: center;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sb__submit--auto {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .sb__submit[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .sb__fine-print {
+    margin: 0;
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .sb {
+      padding-block: var(--sb-padding-start) var(--sb-padding-end);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .sb__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .sb__preview {
+      position: sticky;
+      top: calc(var(--header-height, 6rem) + 1rem);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Subscription builder",
+  "class": "section-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "One product per collection, with Presentation and Size options and the subscription selling plans."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "info": "Leave empty to use the product title."
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Short description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image",
+          "info": "Leave empty to use the product image."
+        }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Size icon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "option_value",
+          "label": "Size option value",
+          "info": "Must match the product's Size value, e.g. Intimate.",
+          "default": "Intimate"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Icon"
+        }
+      ]
+    },
+    {
+      "type": "card_set",
+      "name": "Welcome card set",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Botanical set"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "gift_card",
+      "name": "Gift card (gift only)",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Simple craft paper in envelope"
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price label",
+          "default": "Free"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Add-on product",
+          "info": "Leave empty for a free card. A product is added to the cart as a separate line."
+        }
+      ]
+    },
+    {
+      "type": "preference",
+      "name": "Preference field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Colours to avoid"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Mode",
+      "options": [
+        { "value": "subscribe", "label": "Subscription" },
+        { "value": "gift", "label": "Gift" }
+      ],
+      "default": "subscribe"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build your subscription"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id",
+      "info": "Buttons link here, e.g. build-subscription or build-gift.",
+      "default": "build-subscription"
+    },
+    {
+      "type": "header",
+      "content": "Subscription app"
+    },
+    {
+      "type": "text",
+      "id": "plan_group_name",
+      "label": "Selling plan group",
+      "info": "Optional. Name of the selling plan group to use for frequency. Empty uses the first group of the product."
+    },
+    {
+      "type": "text",
+      "id": "presentation_option",
+      "label": "Presentation option name",
+      "default": "Presentation"
+    },
+    {
+      "type": "text",
+      "id": "size_option",
+      "label": "Size option name",
+      "default": "Size"
+    },
+    {
+      "type": "header",
+      "content": "ZIP code checker"
+    },
+    {
+      "type": "text",
+      "id": "zip_text",
+      "label": "Text above the checker",
+      "default": "We deliver across select areas in Los Angeles. Check your area here."
+    },
+    {
+      "type": "liquid",
+      "id": "zip_embed",
+      "label": "ZIP checker embed",
+      "info": "Paste the widget's embed code, or add its app block instead."
+    },
+    {
+      "type": "header",
+      "content": "Step labels"
+    },
+    {
+      "type": "select",
+      "id": "step_style",
+      "label": "Numbering",
+      "options": [
+        { "value": "number", "label": "01 Label" },
+        { "value": "step", "label": "Step 1: Label" }
+      ],
+      "default": "number"
+    },
+    {
+      "type": "text",
+      "id": "label_collection",
+      "label": "Collection",
+      "default": "Choose your collection"
+    },
+    {
+      "type": "text",
+      "id": "label_presentation",
+      "label": "Presentation",
+      "default": "Choose your presentation"
+    },
+    {
+      "type": "text",
+      "id": "label_size",
+      "label": "Size",
+      "default": "Choose your size"
+    },
+    {
+      "type": "text",
+      "id": "label_frequency",
+      "label": "Frequency",
+      "default": "Choose your frequency"
+    },
+    {
+      "type": "text",
+      "id": "frequency_note",
+      "label": "Frequency note",
+      "info": "e.g. Ends automatically after 4 deliveries."
+    },
+    {
+      "type": "text",
+      "id": "label_gift_card",
+      "label": "Gift card (gift only)",
+      "default": "Choose gift card"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message label (gift only)",
+      "default": "Your message to them"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Message placeholder (gift only)",
+      "default": "Optional"
+    },
+    {
+      "type": "text",
+      "id": "message_note",
+      "label": "Message note (gift only)",
+      "default": "Joanne will handwrite this on your chosen card and include it with the first delivery."
+    },
+    {
+      "type": "range",
+      "id": "message_max_length",
+      "label": "Message length",
+      "min": 50,
+      "max": 500,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "text",
+      "id": "label_card_set",
+      "label": "Welcome card set",
+      "default": "Choose your welcome card set"
+    },
+    {
+      "type": "text",
+      "id": "card_set_note",
+      "label": "Welcome card set note",
+      "default": "Your editable digital welcome gift, included free."
+    },
+    {
+      "type": "text",
+      "id": "label_preferences",
+      "label": "Preferences",
+      "default": "Any preferences?"
+    },
+    {
+      "type": "header",
+      "content": "Summary and checkout"
+    },
+    {
+      "type": "text",
+      "id": "summary_title",
+      "label": "Summary title",
+      "default": "Your Friday flowers"
+    },
+    {
+      "type": "text",
+      "id": "summary_card_label",
+      "label": "Card line label (gift only)",
+      "default": "Card"
+    },
+    {
+      "type": "text",
+      "id": "summary_price_label",
+      "label": "Price line label",
+      "default": "per delivery"
+    },
+    {
+      "type": "text",
+      "id": "summary_delivery_label",
+      "label": "First delivery label",
+      "default": "First delivery:"
+    },
+    {
+      "type": "text",
+      "id": "summary_notice",
+      "label": "Cut-off notice",
+      "default": "Order by Tuesday for this Friday, after Tuesday for the next."
+    },
+    {
+      "type": "select",
+      "id": "cutoff_day",
+      "label": "Order cut-off day",
+      "options": [
+        { "value": "1", "label": "Monday" },
+        { "value": "2", "label": "Tuesday" },
+        { "value": "3", "label": "Wednesday" },
+        { "value": "4", "label": "Thursday" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "delivery_day",
+      "label": "Delivery day",
+      "options": [
+        { "value": "4", "label": "Thursday" },
+        { "value": "5", "label": "Friday" }
+      ],
+      "default": "5"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "fine_print",
+      "label": "Text below the button",
+      "default": "Skip, pause or cancel any time after your first 4 deliveries."
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "text_unavailable",
+      "label": "Combination not found",
+      "default": "This combination is not available."
+    },
+    {
+      "type": "text",
+      "id": "text_sold_out",
+      "label": "Sold out",
+      "default": "This combination is sold out."
+    },
+    {
+      "type": "text",
+      "id": "text_no_plans",
+      "label": "No selling plans",
+      "default": "Subscription plans are not set up for this product yet."
+    },
+    {
+      "type": "text",
+      "id": "text_adding",
+      "label": "While adding",
+      "default": "Adding…"
+    },
+    {
+      "type": "text",
+      "id": "text_error",
+      "label": "Add to cart error",
+      "default": "Sorry, we could not add this to your cart. Please try again."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "{{ settings.color_palette.background }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_start",
+      "label": "Top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Subscription builder"
+    }
+  ]
+}
+{% endschema %}
