@@ -127,27 +127,30 @@
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
     "blocks": {
-      "6372134702089524610": {
-        "type": "shopify://apps/pickeasy/blocks/zipcode-checker/7e06b047-cfd1-4df7-add1-81e9a842022c",
+      "16798170927650018749": {
+        "type": "shopify://apps/recharge-subscriptions/blocks/storefront-experiences/371eed76-0b44-4869-9813-730372ea378e",
         "disabled": false,
         "settings": {}
       },
-      "10111608272286102450": {
-        "type": "shopify://apps/pickeasy/blocks/app-embed/7e06b047-cfd1-4df7-add1-81e9a842022c",
+      "6641623160834462816": {
+        "type": "shopify://apps/recharge-subscriptions/blocks/unified-widget/371eed76-0b44-4869-9813-730372ea378e",
+        "disabled": false,
+        "settings": {}
+      },
+      "17151115064775110295": {
+        "type": "shopify://apps/recharge-subscriptions/blocks/recharge-theme/371eed76-0b44-4869-9813-730372ea378e",
         "disabled": false,
         "settings": {
-          "enable_network_listeners": false,
-          "xhrRequestExactMatch": "",
-          "xhrRequestExactMatchTimeout": 500,
-          "xhrRequestPartialMatch": "",
-          "xhrRequestPartialMatchTimeout": 500,
-          "fetchRequestExactMatch": "",
-          "fetchRequestExactMatchTimeout": 500,
-          "fetchRequestPartialMatch": "",
-          "fetchRequestPartialMatchimeout": 500,
-          "buttonClickClassName": "",
-          "buttonClickTimeout": 500,
-          "additionalJavascriptAndCss": ""
+          "color_brand": "#1773B0",
+          "contrast_color": "#FFFFFF",
+          "color_brand_secondary": "#1773B0",
+          "corners": "8px",
+          "app_background": "#f7f7f7",
+          "app_container": 1200,
+          "app_vertical_padding": 32,
+          "images_aspect_ratio": "1",
+          "cards_background": "#FFFFFF",
+          "cards_border_color": "rgba(0,0,0,0)"
         }
       }
     },
