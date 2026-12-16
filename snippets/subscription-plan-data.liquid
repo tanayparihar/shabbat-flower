@@ -5,7 +5,7 @@
 
   Accepts:
   - blocks {array}: the Collection blocks of the subscription builder
-  - plan_group_name {string}: optional selling plan group name; empty uses the first group
+  - plan_group_name {string}: optional selling plan group name; empty uses plans from all groups
 
   Usage:
   {% render 'subscription-plan-data', blocks: collection_blocks, plan_group_name: '' %}
@@ -20,16 +20,12 @@
       {%- assign comma = true -%}
       {%- liquid
         assign product = block.settings.product
-        assign group = blank
-        if product != blank
-          for candidate in product.selling_plan_groups
-            if group == blank
-              if plan_group_name == blank or candidate.name == plan_group_name
-                assign group = candidate
-              endif
-            endif
-          endfor
-        endif
+        assign matched_ids = '|'
+        for candidate in product.selling_plan_groups
+          if plan_group_name == blank or candidate.name == plan_group_name
+            assign matched_ids = matched_ids | append: candidate.id | append: '|'
+          endif
+        endfor
         assign card_url = ''
         if block.settings.image != blank
           assign card_url = block.settings.image | image_url: width: 1200
@@ -53,11 +49,17 @@
         "image": {{ fallback_url | json }},
         "cardImage": {{ card_url | json }},
         "plans": [
-          {%- if group != blank -%}
-            {%- for plan in group.selling_plans -%}
-              { "id": {{ plan.id | json }}, "name": {{ plan.name | json }} }{% unless forloop.last %},{% endunless %}
-            {%- endfor -%}
-          {%- endif -%}
+          {%- assign first_plan = true -%}
+          {%- for candidate in product.selling_plan_groups -%}
+            {%- assign key = '|' | append: candidate.id | append: '|' -%}
+            {%- if matched_ids contains key -%}
+              {%- for plan in candidate.selling_plans -%}
+                {%- unless first_plan %},{% endunless -%}
+                { "id": {{ plan.id | json }}, "name": {{ plan.name | json }} }
+                {%- assign first_plan = false -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
         ],
         "variants": [
           {%- for variant in product.variants -%}
@@ -76,7 +78,8 @@
               "planPrices": {
                 {%- assign first_price = true -%}
                 {%- for allocation in variant.selling_plan_allocations -%}
-                  {%- if allocation.selling_plan_group_id == group.id -%}
+                  {%- assign alloc_key = '|' | append: allocation.selling_plan_group_id | append: '|' -%}
+                  {%- if matched_ids contains alloc_key -%}
                     {%- unless first_price %},{% endunless -%}
                     "{{ allocation.selling_plan.id }}": {{ allocation.price | money | json }}
                     {%- assign first_price = false -%}

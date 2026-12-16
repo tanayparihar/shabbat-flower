@@ -2215,7 +2215,7 @@
         "heading": "Build your subscription",
         "anchor": "build-subscription",
         "step_style": "number",
-        "summary_notice": "Order by Tuesday for this Friday, after Tuesday for the next."
+        "summary_notice": "Order by [cutoff] for this [delivery], after [cutoff] for the next."
       }
     }
   },

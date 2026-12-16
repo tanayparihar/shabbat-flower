@@ -2093,7 +2093,7 @@
         "card_set_note": "Your welcome gift, included.",
         "label_preferences": "Any preferences?",
         "summary_title": "Your gift",
-        "summary_notice": "Order by Tuesday for this Friday, after Tuesday for the next. Recipient name, address and email are added at checkout.",
+        "summary_notice": "Order by [cutoff] for this [delivery], after [cutoff] for the next. Recipient name, address and email are added at checkout.",
         "fine_print": "Receiver can skip or pause any time. Buyer can cancel ongoing gifts after first 4 deliveries."
       }
     }

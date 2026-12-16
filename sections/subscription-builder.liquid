@@ -343,8 +343,13 @@
               {{- section_settings.summary_delivery_label | escape }}
               <strong data-first-delivery></strong>
             </p>
+            {%- assign day_names = "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday" | split: "," -%}
+            {%- assign cutoff_index = section_settings.cutoff_day | plus: 0 -%}
+            {%- assign cutoff_name = day_names[cutoff_index] -%}
+            {%- assign delivery_index = section_settings.delivery_day | plus: 0 -%}
+            {%- assign delivery_name = day_names[delivery_index] -%}
             {%- if section_settings.summary_notice != blank -%}
-              <p class="sb__summary-sub">{{ section_settings.summary_notice | escape }}</p>
+              <p class="sb__summary-sub">{{ section_settings.summary_notice | replace: "[cutoff]", cutoff_name | replace: "[delivery]", delivery_name | escape }}</p>
             {%- endif -%}
           </div>
 
@@ -956,7 +961,7 @@
       "type": "text",
       "id": "plan_group_name",
       "label": "Selling plan group",
-      "info": "Optional. Name of the selling plan group to use for frequency. Empty uses the first group of the product."
+      "info": "Optional. Name of the selling plan group to use for frequency. Empty uses the plans from all groups of the product."
     },
     {
       "type": "text",
@@ -1113,7 +1118,8 @@
       "type": "text",
       "id": "summary_notice",
       "label": "Cut-off notice",
-      "default": "Order by Tuesday for this Friday, after Tuesday for the next."
+      "info": "Use [cutoff] and [delivery] to insert the days set below.",
+      "default": "Order by [cutoff] for this [delivery], after [cutoff] for the next."
     },
     {
       "type": "select",
