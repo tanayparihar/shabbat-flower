@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "product-information",
@@ -19,6 +20,7 @@
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
+            "icons_style": "arrow",
             "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "thumbnails",
             "thumbnail_position": "bottom",
@@ -32,11 +34,11 @@
             "zoom": true,
             "video_loop": false,
             "hide_variants": false,
+            "group_by_variant": true,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "group_by_variant": true
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
@@ -98,6 +100,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 0,
@@ -109,7 +112,11 @@
                 "composition_type": {
                   "type": "product-type",
                   "settings": {
-                    "text_color": ""
+                    "text_color": "",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
                   },
                   "blocks": {}
                 },
@@ -127,6 +134,8 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
+                    "italic": false,
+                    "max_lines": "0",
                     "text_color": "{{ settings.color_palette.color1 }}",
                     "background": false,
                     "background_color": "#00000026",
@@ -142,6 +151,7 @@
                   "type": "price",
                   "settings": {
                     "show_sale_price_first": true,
+                    "show_from": true,
                     "show_installments": false,
                     "show_tax_info": false,
                     "type_preset": "rte",
@@ -156,8 +166,7 @@
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0,
-                    "show_from": true
+                    "padding-inline-end": 0
                   },
                   "blocks": {}
                 },
@@ -175,6 +184,8 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
+                    "italic": false,
+                    "max_lines": "0",
                     "text_color": "",
                     "background": false,
                     "background_color": "#00000026",
@@ -225,6 +236,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 0,
@@ -233,6 +245,25 @@
                 "padding-inline-end": 0
               },
               "blocks": {
+                "smart_zipcode_tracker_star_rating_jVjyNT": {
+                  "type": "shopify://apps/smart-zipcode-tracker/blocks/star_rating/6c1cea7c-ccbe-4a71-a72d-e732de2b5839",
+                  "settings": {
+                    "widget_position": "Customized",
+                    "palceholder_text": "Enter Your Zipcode",
+                    "only_for_text": "DELIVERY OPTIONS",
+                    "show_delivery_icons": true,
+                    "icons_select": "🚚",
+                    "button_for_extention": "Check",
+                    "succes_massege": "We deliver to your zipcode.",
+                    "failure_massage": "Unfortunately we do not ship to your zipcode.",
+                    "request_button": "Request Zipcode",
+                    "request_add_zipcode": "Add Zipcode",
+                    "request_name": "Name",
+                    "request_zipcode": "Zipcode",
+                    "request_submit": "Submit",
+                    "service_check": "Check whether we deliver/service in your area"
+                  }
+                },
                 "zip_text": {
                   "type": "text",
                   "settings": {
@@ -247,6 +278,8 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
+                    "italic": false,
+                    "max_lines": "0",
                     "text_color": "",
                     "background": false,
                     "background_color": "#00000026",
@@ -267,6 +300,7 @@
                 }
               },
               "block_order": [
+                "smart_zipcode_tracker_star_rating_jVjyNT",
                 "zip_text",
                 "zip_widget"
               ]
@@ -286,10 +320,6 @@
                 "custom_selected_variant_text": "{{ settings.color_palette.background }}",
                 "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
                 "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0,
                 "segmented": true,
                 "icon_1_value": "Intimate",
                 "icon_1": "shopify://shop_images/Size_Intimate.png",
@@ -299,7 +329,11 @@
                 "icon_3": "shopify://shop_images/Size_Statement.png",
                 "note_value": "Wrapped Bouquet",
                 "note_text": "A flower food packet is included with every wrapped bouquet.",
-                "default_value": "Statement"
+                "default_value": "Statement",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -307,10 +341,20 @@
               "type": "product-custom-property",
               "settings": {
                 "property_heading": "Colour direction (optional)",
+                "property_description": "",
                 "property_key": "Colour direction",
                 "input_type": "choices",
                 "choices": "Hot Pink\nGentle Pink\nPurple or Lavender\nPeach\nYellow\nRed\nSurprise me",
-                "product_tag": "colour-direction"
+                "product_tag": "colour-direction",
+                "max_length": 100,
+                "checkbox_label": "Include gift wrapping",
+                "required": false,
+                "placeholder": "Enter your special instructions",
+                "placeholder_textarea": "Enter your special instructions",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -321,7 +365,17 @@
                 "property_description": "For inspiration only, not a guarantee of an exact match. Joanne will not replicate the photo.",
                 "property_key": "Inspiration photo",
                 "input_type": "file",
-                "product_tag": "inspiration-photo"
+                "choices": "",
+                "product_tag": "inspiration-photo",
+                "max_length": 100,
+                "checkbox_label": "Include gift wrapping",
+                "required": false,
+                "placeholder": "Enter your special instructions",
+                "placeholder_textarea": "Enter your special instructions",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -335,11 +389,14 @@
                 "message_help": "Joanne will handwrite this on your chosen card and include it with the delivery. Up to 200 characters.",
                 "max_length": 200,
                 "card_heading": "Choose your card",
+                "card_product": "",
                 "card_title": "NefeshJardin congratulations card",
                 "card_note": "Add-on",
                 "free_title": "Simple craft paper in envelope",
                 "free_note": "Free",
-                "free_image": "shopify://shop_images/free_shbbat_card_on_craft_paper.jpg"
+                "free_image": "shopify://shop_images/free_shbbat_card_on_craft_paper.jpg",
+                "padding-block-start": 0,
+                "padding-block-end": 0
               },
               "blocks": {}
             },
@@ -357,6 +414,8 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "italic": false,
+                "max_lines": "0",
                 "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
@@ -374,6 +433,7 @@
                 "stacking": false,
                 "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": false,
                 "recipient_button_style": "default",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
@@ -441,7 +501,12 @@
           ]
         }
       },
-      "block_order": [],
+      "custom_css": [
+        "quantity-selector-component,.accelerated-checkout-block,.add-to-cart-icon {display: none;}",
+        ".product-form-buttons .add-to-cart-button {flex: 0 0 auto; width: auto;}",
+        ".product-form-buttons {gap: 0;}",
+        "@media (max-width: 749px) {media-gallery {padding: 20px 20px 0; }}"
+      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -452,13 +517,7 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 60,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "quantity-selector-component,.accelerated-checkout-block,.add-to-cart-icon{display:none}",
-        ".product-form-buttons .add-to-cart-button{flex:0 0 auto;width:auto}",
-        ".product-form-buttons{gap:0}",
-        "@media (max-width:749px){media-gallery{padding:20px 20px 0}}"
-      ]
+      }
     },
     "friday_table": {
       "type": "product-list",
@@ -469,13 +528,27 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": false,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 28,
             "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "height": "fit",
+            "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
             "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -521,14 +594,14 @@
             "product_card_gap": 8,
             "background_color": "",
             "border": "solid",
+            "border_width": 2,
+            "border_opacity": 100,
+            "border_color": "{{ settings.color_palette.color4 }}",
             "border_radius": 8,
             "padding-block-start": 16,
             "padding-block-end": 16,
             "padding-inline-start": 16,
-            "padding-inline-end": 16,
-            "border_width": 2,
-            "border_opacity": 100,
-            "border_color": "{{ settings.color_palette.color4 }}"
+            "padding-inline-end": 16
           },
           "blocks": {
             "card_image": {
@@ -536,6 +609,9 @@
               "settings": {
                 "image_ratio": "adapt",
                 "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 8,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -560,6 +636,7 @@
                 "reserve_two_lines": false,
                 "text_color": "{{ settings.color_palette.foreground }}",
                 "background": false,
+                "background_color": "#00000026",
                 "corner_radius": 0,
                 "padding-block-start": 12,
                 "padding-block-end": 0,
@@ -572,6 +649,7 @@
               "type": "price",
               "settings": {
                 "show_sale_price_first": true,
+                "show_from": false,
                 "show_installments": false,
                 "show_tax_info": false,
                 "type_preset": "custom",
@@ -582,6 +660,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -611,6 +690,10 @@
           ]
         }
       },
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}",
+        "@media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}"
+      ],
       "name": "Complete your Friday table",
       "settings": {
         "collection": "oneg",
@@ -631,11 +714,7 @@
         "background_color": "{{ settings.color_palette.color4 }}",
         "padding-block-start": 100,
         "padding-block-end": 0
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr));}}",
-        "@media (max-width: 749px) {.resource-list--grid {row-gap: 2rem;}}"
-      ]
+      }
     },
     "friday_table_note": {
       "type": "section",
@@ -673,6 +752,7 @@
       ],
       "name": "Oneg shipping note",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -750,6 +830,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -759,8 +840,11 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -796,8 +880,11 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 8,
+                "link": "",
                 "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 20,
                 "padding-block-end": 20,
                 "padding-inline-start": 20,
@@ -921,8 +1008,11 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 8,
+                "link": "",
                 "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 20,
                 "padding-block-end": 20,
                 "padding-inline-start": 20,
@@ -1046,8 +1136,11 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 8,
+                "link": "",
                 "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 20,
                 "padding-block-end": 20,
                 "padding-inline-start": 20,
@@ -1171,8 +1264,11 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 8,
+                "link": "",
                 "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 20,
                 "padding-block-end": 20,
                 "padding-inline-start": 20,
@@ -1308,21 +1404,39 @@
         "delivery_zones",
         "delivery_note"
       ],
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*=\"_zone_\"]) {flex-wrap: wrap; } [class*=\"_zone_\"].group-block {flex: 1 1 calc(50% - 20px); height: auto; } .group-block-content:has(> [class*=\"_zone_\"]) {align-items: stretch; }}"
+      ],
       "name": "Delivery information",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 40,
         "section_width": "page-width",
         "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
         "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*=_zone_]) {flex-wrap: wrap;} [class*=_zone_].group-block {flex: 1 1 calc(50% - 20px); height: auto;} .group-block-content:has(> [class*=_zone_]) {align-items: stretch;}}"
-      ]
+      }
     }
   },
   "order": [
