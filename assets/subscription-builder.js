@@ -10,6 +10,10 @@ class SubscriptionBuilder extends HTMLElement {
   icons = {};
   /** @type {{ product: number, options: Record<string, string>, plan: string }} */
   state = { product: 0, options: {}, plan: '' };
+  /** True while the ZIP checker reports an area we do not deliver to. */
+  zipBlocked = false;
+  /** False until the ZIP checker has confirmed a served ZIP (only used when the checker is required). */
+  zipVerified = true;
 
   connectedCallback() {
     const data = this.querySelector('[data-builder-data]');
@@ -31,6 +35,42 @@ class SubscriptionBuilder extends HTMLElement {
     this.querySelector('[data-add-to-cart]')?.addEventListener('click', () => this.#addToCart());
 
     this.#render();
+    if (this.dataset.textZipBlocked) {
+      this.zipVerified = false;
+      this.#watchZip();
+    }
+  }
+
+  /**
+   * The ZIP checker is a third-party widget, so we only read its result: its message
+   * is painted red for an unserved ZIP and green for a served one. Adding to the cart
+   * needs the green result.
+   */
+  #watchZip() {
+    const zip = this.querySelector('.sb__zip');
+    if (!zip) return;
+
+    const check = () => {
+      const message = zip.querySelector('#msg_Value');
+      const color = message instanceof HTMLElement ? message.style.color.replace(/\s/g, '') : '';
+      const hasResult = message instanceof HTMLElement && !!message.textContent?.trim();
+      const blocked = hasResult && color === 'rgb(255,0,0)';
+      const verified = hasResult && color === 'rgb(0,128,0)';
+      if (blocked === this.zipBlocked && verified === this.zipVerified) return;
+
+      this.zipBlocked = blocked;
+      this.zipVerified = verified;
+      this.#render();
+    };
+
+    new MutationObserver(check).observe(zip, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['style'],
+    });
+    check();
   }
 
   get product() {
@@ -151,8 +191,9 @@ class SubscriptionBuilder extends HTMLElement {
     this.#showError('');
     const button = this.querySelector('[data-add-to-cart]');
     if (button instanceof HTMLButtonElement) {
-      button.disabled = !variant || !variant.available;
+      button.disabled = this.zipBlocked || !variant || !variant.available;
     }
+    if (this.zipBlocked) this.#showError(this.dataset.textZipBlocked || '');
     if (variant && !variant.available) this.#showError(this.dataset.textSoldOut || '');
     if (!variant) this.#showError(this.dataset.textUnavailable || '');
   }
@@ -264,6 +305,12 @@ class SubscriptionBuilder extends HTMLElement {
     const button = this.querySelector('[data-add-to-cart]');
     if (!(button instanceof HTMLButtonElement)) return;
 
+    if (this.zipBlocked || !this.zipVerified) {
+      this.#showError(this.dataset.textZipBlocked || '');
+      const input = this.querySelector('.sb__zip input');
+      if (input instanceof HTMLElement) input.focus();
+      return;
+    }
     if (!variant || !variant.available) {
       this.#showError(this.dataset.textUnavailable || '');
       return;

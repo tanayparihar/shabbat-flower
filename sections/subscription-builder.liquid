@@ -79,6 +79,7 @@
       data-text-sold-out="{{ section_settings.text_sold_out | escape }}"
       data-text-no-plans="{{ section_settings.text_no_plans | escape }}"
       data-text-error="{{ section_settings.text_error | escape }}"
+      data-text-zip-blocked="{{ section_settings.text_zip_blocked | escape }}"
       data-text-adding="{{ section_settings.text_adding | escape }}"
       data-text-card="{{ section_settings.summary_card_label | escape }}"
       data-text-per-delivery="{{ section_settings.summary_price_label | escape }}"
@@ -997,6 +998,13 @@
       "id": "zip_embed",
       "label": "ZIP checker embed",
       "info": "Paste the widget's embed code, or add its app block instead."
+    },
+    {
+      "type": "text",
+      "id": "text_zip_blocked",
+      "label": "Message when ZIP is not verified",
+      "info": "Requires a served ZIP in the Smart Zipcode Tracker before Add to cart works. Leave empty to not require it.",
+      "default": "Please check that we deliver to your ZIP code before adding this subscription."
     },
     {
       "type": "header",

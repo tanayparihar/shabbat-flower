@@ -1382,6 +1382,66 @@
     }
   }
 
+  /* Desktop submenus open as a small floating card under their link (220px, as in Framer), not a full-width panel */
+  @media screen and (min-width: 750px) {
+    .header--large .menu-list__list-item:where(:not([slot='overflow'])) {
+      position: relative;
+    }
+
+    .header--large .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu {
+      --submenu-padding-block-start: 0px;
+      --submenu-padding-block-end: 0px;
+
+      top: 100%;
+      inset-inline-start: 0;
+      width: 220px;
+      padding: 0.25rem 0 0;
+      clip-path: none;
+      transition: opacity var(--animation-speed) var(--animation-easing);
+      opacity: 0;
+    }
+
+    .header--large .menu-list__list-item:where(:not([slot='overflow'])):has([aria-expanded='true']) > .menu-list__submenu,
+    .header--large .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu:hover {
+      opacity: 1;
+    }
+
+    .header--large .menu-list__list-item:where(:not([slot='overflow'])) .menu-list__submenu-inner {
+      padding: 0.5rem;
+      transform: none;
+      border-radius: 0.75rem;
+      background-color: var(--color-background);
+      box-shadow: 0 0.5rem 1.5rem rgb(var(--color-brand-warm-dark-rgb) / 12%);
+    }
+
+    .header--large .menu-list__submenu .mega-menu,
+    .header--large .menu-list__submenu .mega-menu__grid {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .header--large .menu-list__submenu .mega-menu__list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header--large .menu-list__submenu .mega-menu__link {
+      display: flex;
+      width: 100%;
+      padding: 0.75rem 0.875rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    /* The page header no longer grows to hold the submenu */
+    .header--large .header__underlay-open {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .header--large .header__row--top .header__columns {
       transition: min-height var(--animation-speed-slow) var(--ease-out-cubic);
