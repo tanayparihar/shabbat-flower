@@ -1,7 +1,7 @@
 {% comment %}
   Section contract.
   The "Build your subscription" and "Build your gift" configurator. The customer
-  picks a collection (one product each), presentation, size, frequency, a welcome
+  picks a product (up to 12 Collection blocks), presentation, size, frequency, a welcome
   card set and optional preferences, then adds the result to the cart.
 
   Subscriptions run on selling plans, so the frequency step lists the selling plans
@@ -820,13 +820,13 @@
     {
       "type": "collection",
       "name": "Collection",
-      "limit": 4,
+      "limit": 12,
       "settings": [
         {
           "type": "product",
           "id": "product",
           "label": "Product",
-          "info": "One product per collection, with Presentation and Size options and the subscription selling plans."
+          "info": "Any product with subscription selling plans. Presentation and Size steps show only if the product has those options."
         },
         {
           "type": "text",

@@ -1,0 +1,13 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant SKU,Variant Inventory Tracker,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Requires Shipping,Variant Taxable,Status
+colores-de-temporada,TEST Colores de Temporada,<p>Test product for the subscription builder. Delete after testing.</p>,Shabbat Flowers Club,Subscription test,test,TRUE,Presentation,Bouquet,Size,Intimate,TEST-CDT-BOU-INT,,deny,manual,50.00,TRUE,TRUE,active
+colores-de-temporada,,,,,,,,Bouquet,,Abundant,TEST-CDT-BOU-ABU,,deny,manual,75.00,TRUE,TRUE,
+colores-de-temporada,,,,,,,,Bouquet,,Statement,TEST-CDT-BOU-STA,,deny,manual,100.00,TRUE,TRUE,
+colores-de-temporada,,,,,,,,Centerpiece,,Intimate,TEST-CDT-CEN-INT,,deny,manual,75.00,TRUE,TRUE,
+colores-de-temporada,,,,,,,,Centerpiece,,Abundant,TEST-CDT-CEN-ABU,,deny,manual,100.00,TRUE,TRUE,
+colores-de-temporada,,,,,,,,Centerpiece,,Statement,TEST-CDT-CEN-STA,,deny,manual,125.00,TRUE,TRUE,
+lavan,TEST Lavan,<p>Test product for the subscription builder. Delete after testing.</p>,Shabbat Flowers Club,Subscription test,test,TRUE,Presentation,Bouquet,Size,Intimate,TEST-LAV-BOU-INT,,deny,manual,50.00,TRUE,TRUE,active
+lavan,,,,,,,,Bouquet,,Abundant,TEST-LAV-BOU-ABU,,deny,manual,75.00,TRUE,TRUE,
+lavan,,,,,,,,Bouquet,,Statement,TEST-LAV-BOU-STA,,deny,manual,100.00,TRUE,TRUE,
+lavan,,,,,,,,Centerpiece,,Intimate,TEST-LAV-CEN-INT,,deny,manual,75.00,TRUE,TRUE,
+lavan,,,,,,,,Centerpiece,,Abundant,TEST-LAV-CEN-ABU,,deny,manual,100.00,TRUE,TRUE,
+lavan,,,,,,,,Centerpiece,,Statement,TEST-LAV-CEN-STA,,deny,manual,125.00,TRUE,TRUE,

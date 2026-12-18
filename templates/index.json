@@ -109,7 +109,7 @@
               "type": "button",
               "settings": {
                 "label": "Subscribe",
-                "link": "shopify://pages/subscribe",
+                "link": "shopify://pages/build-subscription",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -305,7 +305,7 @@
                   "type": "image",
                   "settings": {
                     "image": "shopify://shop_images/Colored_De_temporada_collection.jpg",
-                    "link": "shopify://pages/subscribe",
+                    "link": "shopify://pages/build-subscription",
                     "image_ratio": "adapt",
                     "screen_height": 0,
                     "width": "fill",
@@ -488,7 +488,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Subscribe",
-                            "link": "shopify://pages/subscribe",
+                            "link": "shopify://pages/build-subscription",
                             "open_in_new_tab": false,
                             "style_class": "button",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -583,7 +583,7 @@
                   "type": "image",
                   "settings": {
                     "image": "shopify://shop_images/Lavan_collection.jpg",
-                    "link": "shopify://pages/subscribe",
+                    "link": "shopify://pages/build-subscription",
                     "image_ratio": "adapt",
                     "screen_height": 0,
                     "width": "fill",
@@ -766,7 +766,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Subscribe",
-                            "link": "shopify://pages/subscribe",
+                            "link": "shopify://pages/build-subscription",
                             "open_in_new_tab": false,
                             "style_class": "button",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -924,7 +924,7 @@
         "eyebrow": "Your Friday flowers in 4 steps",
         "heading": "How it works",
         "button_label": "Subscribe",
-        "button_link": "shopify://pages/subscribe",
+        "button_link": "shopify://pages/build-subscription",
         "note": "Skip, pause or cancel any time after your first 4 deliveries. Subscribers get insider discounts and other benefits.",
         "background_color": "{{ settings.color_palette.color4 }}",
         "padding_start": 100,
@@ -1140,7 +1140,7 @@
               "type": "button",
               "settings": {
                 "label": "Gift a subscription",
-                "link": "shopify://pages/gift-subscription",
+                "link": "shopify://pages/build-gift",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -1981,7 +1981,7 @@
               "type": "button",
               "settings": {
                 "label": "Subscribe",
-                "link": "shopify://pages/subscribe",
+                "link": "shopify://pages/build-subscription",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",

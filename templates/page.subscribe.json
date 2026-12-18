@@ -109,7 +109,7 @@
               "type": "button",
               "settings": {
                 "label": "Subscribe",
-                "link": "/pages/subscribe#build-subscription",
+                "link": "/pages/build-subscription",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -467,7 +467,7 @@
                   "type": "image",
                   "settings": {
                     "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_1.jpg",
-                    "link": "/pages/subscribe#build-subscription",
+                    "link": "/pages/build-subscription",
                     "image_ratio": "adapt",
                     "screen_height": 0,
                     "width": "fill",
@@ -650,7 +650,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Subscribe",
-                            "link": "/pages/subscribe#build-subscription",
+                            "link": "/pages/build-subscription",
                             "open_in_new_tab": false,
                             "style_class": "button",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -726,7 +726,7 @@
                   "type": "image",
                   "settings": {
                     "image": "shopify://shop_images/Lavan_abundant_Centerpiece_1.jpg",
-                    "link": "/pages/subscribe#build-subscription",
+                    "link": "/pages/build-subscription",
                     "image_ratio": "adapt",
                     "screen_height": 0,
                     "width": "fill",
@@ -909,7 +909,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Subscribe",
-                            "link": "/pages/subscribe#build-subscription",
+                            "link": "/pages/build-subscription",
                             "open_in_new_tab": false,
                             "style_class": "button",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -1046,7 +1046,7 @@
         "eyebrow": "Your Friday flowers in 4 steps",
         "heading": "How it works",
         "button_label": "Subscribe",
-        "button_link": "/pages/subscribe#build-subscription",
+        "button_link": "/pages/build-subscription",
         "note": "Skip, pause or cancel any time after your first 4 deliveries. Subscribers get insider discounts and other benefits.",
         "background_color": "{{ settings.color_palette.color4 }}",
         "padding_start": 100,
@@ -1227,7 +1227,7 @@
               "type": "button",
               "settings": {
                 "label": "Gift a subscription",
-                "link": "/pages/gift-subscription",
+                "link": "/pages/build-gift",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -2002,7 +2002,7 @@
           "type": "button",
           "settings": {
             "label": "Subscribe",
-            "link": "/pages/subscribe#build-subscription",
+            "link": "/pages/build-subscription",
             "open_in_new_tab": false,
             "style_class": "button",
             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -2110,120 +2110,12 @@
       "custom_css": [
         "p a {color: var(--color-brand-raspberry);}"
       ]
-    },
-    "builder": {
-      "type": "subscription-builder",
-      "name": "Build your subscription",
-      "blocks": {
-        "colores": {
-          "type": "collection",
-          "settings": {
-            "product": "colores-de-temporada",
-            "title": "Colores de Temporada",
-            "tagline": "Seasonal colour, chosen by Joanne.",
-            "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_1.jpg"
-          }
-        },
-        "lavan": {
-          "type": "collection",
-          "settings": {
-            "product": "lavan",
-            "title": "Lavan",
-            "tagline": "White flowers, arranged with intention.",
-            "image": "shopify://shop_images/Lavan_abundant_Centerpiece_1.jpg"
-          }
-        },
-        "size_intimate": {
-          "type": "size",
-          "settings": {
-            "option_value": "Intimate",
-            "image": "shopify://shop_images/Size_Intimate.png"
-          }
-        },
-        "size_abundant": {
-          "type": "size",
-          "settings": {
-            "option_value": "Abundant",
-            "image": "shopify://shop_images/Size_Abundant.png"
-          }
-        },
-        "size_statement": {
-          "type": "size",
-          "settings": {
-            "option_value": "Statement",
-            "image": "shopify://shop_images/Size_Statement.png"
-          }
-        },
-        "set_1": {
-          "type": "card_set",
-          "settings": {
-            "title": "Botanical set",
-            "image": "shopify://shop_images/welcome_golden_Bloom_set.png"
-          }
-        },
-        "set_2": {
-          "type": "card_set",
-          "settings": {
-            "title": "Floral set",
-            "image": "shopify://shop_images/welcome_flor_y_Alma_set.png"
-          }
-        },
-        "pref_1": {
-          "type": "preference",
-          "settings": {
-            "label": "Colours I love",
-            "placeholder": "e.g. blush, peach, soft greens"
-          }
-        },
-        "pref_2": {
-          "type": "preference",
-          "settings": {
-            "label": "Colours to avoid",
-            "placeholder": "e.g. no red"
-          }
-        },
-        "pref_3": {
-          "type": "preference",
-          "settings": {
-            "label": "Allergies or sensitivities",
-            "placeholder": "e.g. strong scents"
-          }
-        },
-        "pref_4": {
-          "type": "preference",
-          "settings": {
-            "label": "Anything else Joanne should know",
-            "placeholder": ""
-          }
-        }
-      },
-      "block_order": [
-        "colores",
-        "lavan",
-        "size_intimate",
-        "size_abundant",
-        "size_statement",
-        "set_1",
-        "set_2",
-        "pref_1",
-        "pref_2",
-        "pref_3",
-        "pref_4"
-      ],
-      "settings": {
-        "mode": "subscribe",
-        "heading": "Build your subscription",
-        "anchor": "build-subscription",
-        "step_style": "number",
-        "summary_notice": "Order by [cutoff] for this [delivery], after [cutoff] for the next."
-      }
     }
   },
   "order": [
     "hero",
     "club_intro",
     "collections",
-    "builder",
     "how_it_works",
     "gift_callout",
     "nefesh",

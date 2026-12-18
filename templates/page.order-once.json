@@ -1733,7 +1733,7 @@
         "cta_link": {
           "type": "text",
           "settings": {
-            "text": "<p><a href=\"/pages/subscribe\">Subscribe and never think about it again →</a></p>",
+            "text": "<p><a href=\"/pages/build-subscription\">Subscribe and never think about it again →</a></p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",
