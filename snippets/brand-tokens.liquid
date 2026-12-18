@@ -204,7 +204,7 @@
       --button-border-width: 1px;
     }
   }
-  /* ZIP code checker (Smart Zipcode Tracker app block): one frame holding field and button, per the design */
+  /* ZIP code checker (Smart Zipcode Tracker app block): separate field and button, as in the design */
   /* The app block is wrapped in a page-width section: drop its side margins so it lines up with the other form fields */
   .shopify-app-block.section:has(#delivery-checker-section) {
     width: 100%;
@@ -243,39 +243,36 @@
   }
 
   #delivery-checker-section .input_text_WithBtn {
+    width: 90%;
     height: 50px;
-    gap: 0;
-    overflow: hidden;
-    border: 1px solid #d7d7d7;
-    border-radius: 10px;
-    background-color: var(--color-brand-white);
-  }
-
-  #delivery-checker-section .input_text_WithBtn:focus-within {
-    outline: 2px solid var(--color-brand-raspberry);
-    outline-offset: 2px;
+    gap: 10px;
   }
 
   #delivery-checker-section .input_by_placeholder {
-    flex: 1;
-    width: auto;
+    flex: none;
+    width: 63%;
     min-width: 0;
   }
 
   #delivery-checker-section .input-item {
     height: 100%;
     padding: 0 15px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
+    border: 1px solid #d7d7d7;
+    border-radius: 10px;
+    background-color: var(--color-brand-white);
     color: var(--color-foreground) !important;
     font: inherit;
-    outline: none;
+  }
+
+  #delivery-checker-section .input-item:focus-visible {
+    outline: 2px solid var(--color-brand-raspberry);
+    outline-offset: 2px;
   }
 
   #delivery-checker-section .pincode_send_button_layout {
-    flex: none;
+    flex: 1;
     width: auto;
+    min-width: 0;
   }
 
   #delivery-checker-section #butn_click {
@@ -283,7 +280,7 @@
     height: 100%;
     padding: 0 20px;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--style-border-radius-buttons-primary);
     background-color: var(--color-brand-berry);
     color: var(--color-brand-white) !important;
     font-family: var(--button-font-family-primary, var(--font-body--family));
@@ -308,7 +305,7 @@
     color: var(--color-brand-raspberry) !important;
   }
 
-  #delivery-checker-section .input_text_with_button:has(#msg_Value[style*='rgb(255, 0, 0)']) .input_text_WithBtn {
+  #delivery-checker-section .input_text_with_button:has(#msg_Value[style*='rgb(255, 0, 0)']) .input-item {
     border-color: var(--color-brand-raspberry);
   }
 

@@ -12,7 +12,7 @@
     "logo": "shopify://shop_images/SFC_logo_black.svg",
     "logo_inverse": "shopify://shop_images/SFC_logo_white.svg",
     "logo_height": 100,
-    "logo_height_mobile": 56,
+    "logo_height_mobile": 64,
     "page_text_color": "{{ settings.color_palette.foreground }}",
     "page_heading_color": "{{ settings.color_palette.color1 }}",
     "type_body_font": "plus_jakarta_sans_n4",
