@@ -205,6 +205,30 @@
     }
   }
   /* ZIP code checker (Smart Zipcode Tracker app block): one frame holding field and button, per the design */
+  /* The app block is wrapped in a page-width section: drop its side margins so it lines up with the other form fields */
+  .shopify-app-block.section:has(#delivery-checker-section) {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shopify-app-block.section:has(#delivery-checker-section) > * {
+    grid-column: 1;
+  }
+
+  #delivery-checker-section {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #delivery-checker-section .input_text_with_button {
+    width: 100%;
+  }
+
   #delivery-checker-section .for_heading_font_size {
     padding-inline-start: 0;
     color: var(--color-brand-forest);
