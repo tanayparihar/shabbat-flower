@@ -245,25 +245,6 @@
                 "padding-inline-end": 0
               },
               "blocks": {
-                "smart_zipcode_tracker_star_rating_jVjyNT": {
-                  "type": "shopify://apps/smart-zipcode-tracker/blocks/star_rating/6c1cea7c-ccbe-4a71-a72d-e732de2b5839",
-                  "settings": {
-                    "widget_position": "Customized",
-                    "palceholder_text": "Enter Your Zipcode",
-                    "only_for_text": "DELIVERY OPTIONS",
-                    "show_delivery_icons": true,
-                    "icons_select": "🚚",
-                    "button_for_extention": "Check",
-                    "succes_massege": "We deliver to your zipcode.",
-                    "failure_massage": "Unfortunately we do not ship to your zipcode.",
-                    "request_button": "Request Zipcode",
-                    "request_add_zipcode": "Add Zipcode",
-                    "request_name": "Name",
-                    "request_zipcode": "Zipcode",
-                    "request_submit": "Submit",
-                    "service_check": "Check whether we deliver/service in your area"
-                  }
-                },
                 "zip_text": {
                   "type": "text",
                   "settings": {
@@ -291,6 +272,25 @@
                   },
                   "blocks": {}
                 },
+                "smart_zipcode_tracker_star_rating_jVjyNT": {
+                  "type": "shopify://apps/smart-zipcode-tracker/blocks/star_rating/6c1cea7c-ccbe-4a71-a72d-e732de2b5839",
+                  "settings": {
+                    "widget_position": "Customized",
+                    "palceholder_text": "Enter Your Zipcode",
+                    "only_for_text": "DELIVERY OPTIONS",
+                    "show_delivery_icons": true,
+                    "icons_select": "🚚",
+                    "button_for_extention": "Check",
+                    "succes_massege": "We deliver to your zipcode.",
+                    "failure_massage": "Unfortunately we do not ship to your zipcode.",
+                    "request_button": "Request Zipcode",
+                    "request_add_zipcode": "Add Zipcode",
+                    "request_name": "Name",
+                    "request_zipcode": "Zipcode",
+                    "request_submit": "Submit",
+                    "service_check": "Check whether we deliver/service in your area"
+                  }
+                },
                 "zip_widget": {
                   "type": "custom-liquid",
                   "settings": {
@@ -300,8 +300,8 @@
                 }
               },
               "block_order": [
-                "smart_zipcode_tracker_star_rating_jVjyNT",
                 "zip_text",
+                "smart_zipcode_tracker_star_rating_jVjyNT",
                 "zip_widget"
               ]
             },
