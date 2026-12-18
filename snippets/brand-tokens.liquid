@@ -87,4 +87,20 @@
   [class*='color-custom-'] {
     --color-foreground-heading: initial;
   }
+  /* Recharge plan selector on product pages: brand look for the widget's select */
+  select[name='selling_plan'] {
+    min-width: min(100%, 16rem);
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    border: 2px solid var(--color-brand-blush);
+    border-radius: 0.75rem;
+    background-color: var(--color-brand-white);
+    color: var(--color-foreground);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  select[name='selling_plan']:focus-visible {
+    outline: 2px solid var(--color-brand-forest);
+    outline-offset: 2px;
+  }
 {% endstyle %}
