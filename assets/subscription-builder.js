@@ -56,7 +56,7 @@ class SubscriptionBuilder extends HTMLElement {
     // Rendering rebuilds the options: hand keyboard focus back to the chosen one
     for (const input of this.querySelectorAll('input[type="radio"]')) {
       if (input instanceof HTMLInputElement && input.name === target.name && input.value === target.value) {
-        input.focus();
+        input.focus({ preventScroll: true });
       }
     }
   };
