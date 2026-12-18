@@ -162,10 +162,15 @@
         "hero_actions",
         "hero_note"
       ],
+      "custom_css": [
+        "@media (max-width: 1199px) {.hero__container {padding-block: 0; } .hero__content-wrapper {padding-block: 2.5rem 2rem; } [class*=\"_subtext\"] > * {font-size: 1.25rem; }}",
+        "@media (min-width: 810px) and (max-width: 1199px) {.hero, .hero__container {min-height: 400px; }}",
+        "@media (max-width: 809px) {.hero, .hero__container {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; } [class*=\"_subtext\"] > * {font-size: 1.125rem; } .h1 > * {font-size: min(2.5rem, 9.2vw); }}"
+      ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/hero_Subscription_.jpg",
+        "image_1": "shopify://shop_images/hero_subscription.jpg",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
@@ -187,6 +192,7 @@
         "media_position_x": 76,
         "media_position_y": 50,
         "section_height_custom": 85,
+        "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": true,
         "overlay_color": "#1c1a1899",
@@ -195,14 +201,8 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 90,
-        "image_1_mobile": "shopify://shop_images/subscribe.webp"
-      },
-      "custom_css": [
-        "@media (max-width: 1199px) {.hero__container {padding-block: 0;} .hero__content-wrapper {padding-block: 2.5rem 2rem;} [class*=\"_subtext\"] > * {font-size: 1.25rem;}}",
-        "@media (min-width: 810px) and (max-width: 1199px) {.hero, .hero__container {min-height: 400px;}}",
-        "@media (max-width: 809px) {.hero, .hero__container {min-height: 80svh;} .hero__content-wrapper {justify-content: flex-start;} [class*=\"_subtext\"] > * {font-size: 1.125rem;} .h1 > * {font-size: min(2.5rem, 9.2vw);}}"
-      ]
+        "padding-block-end": 90
+      }
     },
     "club_intro": {
       "type": "section",
@@ -320,8 +320,14 @@
       "block_order": [
         "club_content"
       ],
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}",
+        "@media (max-width: 1199px) {[class*=\"_statement\"] > * {font-size: 1.25rem; }}",
+        "@media (max-width: 809px) {[class*=\"_statement\"] > * {font-size: 1.125rem; }}"
+      ],
       "name": "What is Shabbat Flowers Club",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -348,12 +354,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 0
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}",
-        "@media (max-width: 1199px) {[class*=\"_statement\"] > * {font-size: 1.25rem;}}",
-        "@media (max-width: 809px) {[class*=\"_statement\"] > * {font-size: 1.125rem;}}"
-      ]
+      }
     },
     "collections": {
       "type": "section",
@@ -967,8 +968,12 @@
         "collections_cards",
         "collections_spacer"
       ],
+      "custom_css": [
+        "@media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}"
+      ],
       "name": "Collections",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -995,10 +1000,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden;} .text-block.h3 > * {font-size: 1.75rem;}}"
-      ]
+      }
     },
     "how_it_works": {
       "type": "how-it-works",
@@ -1156,7 +1158,9 @@
                 "label_2": "8 weeks",
                 "note_2": "",
                 "label_3": "12 weeks",
-                "note_3": ""
+                "note_3": "",
+                "label_4": "",
+                "note_4": ""
               },
               "blocks": {}
             },
@@ -1254,8 +1258,13 @@
         "gift_image",
         "gift_content"
       ],
+      "custom_css": [
+        "@media (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem; } .section-content-wrapper > * {width: 100%; --size-style-width: 100%; } [class*=\"_quote\"] > * {font-size: 1.375rem; }}",
+        "@media (max-width: 809px) {[class*=\"_quote\"] > * {font-size: 1.25rem; }}"
+      ],
       "name": "Gift subscription",
       "settings": {
+        "anchor_id": "",
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -1282,11 +1291,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem;} .section-content-wrapper > * {width: 100%; --size-style-width: 100%;} [class*=\"_quote\"] > * {font-size: 1.375rem;}}",
-        "@media (max-width: 809px) {[class*=\"_quote\"] > * {font-size: 1.25rem;}}"
-      ]
+      }
     },
     "nefesh": {
       "type": "card-showcase",
@@ -1312,7 +1317,6 @@
       ],
       "name": "Nefesh Jardin cards",
       "settings": {
-        "icon": "shopify://shop_images/Nefesh_Jardin_icon_70947b52-6806-4ebe-882d-5bbc63d2b2c2.svg",
         "label": "Nefesh Jardin",
         "heading": "What is Nefesh Jardin",
         "text": "<p>Joanne’s own creation, inspired by her background and her floristry.</p>",
@@ -1384,7 +1388,6 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_3.svg",
             "lead": "Trim the stems.",
             "text": "Remove rubber bands. Cut at an angle, removing at least 2cm."
           }
@@ -1393,7 +1396,6 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_4.svg",
             "lead": "Add the flower food.",
             "text": "Dissolve the enclosed packet in the water. It feeds and protects your flowers best."
           }
@@ -1402,7 +1404,6 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_6.svg",
             "lead": "Choose the right spot.",
             "text": "Away from direct sunlight, heat, air vents and the fruit bowl."
           }
@@ -1411,7 +1412,6 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_5.svg",
             "lead": "Change the water and refresh.",
             "text": "Every two days. Re-trim stems. Remove wilting petals."
           }
@@ -1420,7 +1420,6 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_7.svg",
             "lead": "Vase not included.",
             "text": "Please have a vase ready before your flowers arrive."
           }
@@ -1429,7 +1428,6 @@
           "type": "step",
           "settings": {
             "column": "2",
-            "icon": "shopify://shop_images/Artboard_6.svg",
             "lead": "Choose the right spot.",
             "text": "Away from direct sunlight, heat, air vents and the fruit bowl."
           }
@@ -1438,7 +1436,6 @@
           "type": "step",
           "settings": {
             "column": "2",
-            "icon": "shopify://shop_images/Artboard_5.svg",
             "lead": "Change the water.",
             "text": "Every two days or keep adding water daily."
           }
@@ -1447,7 +1444,6 @@
           "type": "step",
           "settings": {
             "column": "2",
-            "icon": "shopify://shop_images/Artboard_2.svg",
             "lead": "Remove wilting petals.",
             "text": "Check every few days and remove any petals that are past their best."
           }
@@ -1906,8 +1902,12 @@
         "faq_heading",
         "faq_list"
       ],
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}"
+      ],
       "name": "Questions answered",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -1934,10 +1934,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}"
-      ]
+      }
     },
     "closing_cta": {
       "type": "section",
@@ -2076,8 +2073,12 @@
         "cta_terms",
         "cta_order"
       ],
+      "custom_css": [
+        "p a {color: var(--color-brand-raspberry);}"
+      ],
       "name": "Closing banner",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -2104,10 +2105,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "p a {color: var(--color-brand-raspberry);}"
-      ]
+      }
     }
   },
   "order": [
