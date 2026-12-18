@@ -90,7 +90,7 @@
         "text_above_media_on_mobile": false,
         "media_position_x": 75,
         "media_position_y": 50,
-        "section_height_custom": 94,
+        "section_height_custom": 85,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": true,
         "overlay_color": "#1c1a184f",
