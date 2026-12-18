@@ -12,7 +12,7 @@
     "builder": {
       "type": "subscription-builder",
       "blocks": {
-        "aj_zipcode_validator_header_global_EnDY49": {
+        "aj_zipcode_validator_header_global_qqLaix": {
           "type": "shopify://apps/aj-zipcode-validator/blocks/header_global/ea3fc2c3-2e25-4cad-99d5-39d982011c28",
           "settings": {}
         },
@@ -99,7 +99,7 @@
         }
       },
       "block_order": [
-        "aj_zipcode_validator_header_global_EnDY49",
+        "aj_zipcode_validator_header_global_qqLaix",
         "colores",
         "lavan",
         "size_intimate",
