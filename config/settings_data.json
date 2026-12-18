@@ -153,10 +153,12 @@
           "cards_border_color": "rgba(0,0,0,0)"
         }
       },
-      "3161698713811685280": {
-        "type": "shopify://apps/aj-zipcode-validator/blocks/app-embed/ea3fc2c3-2e25-4cad-99d5-39d982011c28",
+      "806993175287456481": {
+        "type": "shopify://apps/zox-zipcode-check-validate/blocks/widgetmodal/8f113172-96a1-4cb7-8226-cd8f9d4d37cd",
         "disabled": false,
-        "settings": {}
+        "settings": {
+          "app_url": ""
+        }
       }
     },
     "color_palette": {
