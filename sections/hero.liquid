@@ -475,6 +475,7 @@
     {% else %}
       --hero-min-height: var(--section-height-{{ section.settings.section_height }});
     {% endif %}
+    --hero-min-height-mobile: {{ section.settings.section_height_mobile }}svh;
   "
   {% if request.visual_preview_mode %}
     data-shopify-visual-preview
@@ -568,6 +569,12 @@
   .hero {
     position: relative;
     min-height: calc(var(--hero-min-height) - var(--hero-height-offset));
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero {
+      min-height: calc(var(--hero-min-height-mobile) - var(--hero-height-offset));
+    }
   }
 
   .hero[data-shopify-visual-preview] {
@@ -1223,6 +1230,17 @@
       "default": 50,
       "unit": "%",
       "visible_if": "{{ section.settings.section_height == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "section_height_mobile",
+      "label": "Phone height",
+      "info": "Share of the screen height on phones. Under 100% the next section peeks in.",
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "default": 85,
+      "unit": "%"
     },
     {
       "type": "header",

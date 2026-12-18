@@ -177,11 +177,11 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 20,
         "section_width": "page-width",
-        "section_height": "full-screen",
+        "section_height": "custom",
         "text_above_media_on_mobile": false,
         "media_position_x": 73,
         "media_position_y": 68,
-        "section_height_custom": 80,
+        "section_height_custom": 94,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": false,
         "overlay_color": "#12121266",
@@ -1124,15 +1124,13 @@
               "type": "option-pills",
               "settings": {
                 "legend": "Subscription length",
-                "default_note": "Billed per delivery, monthly.",
+                "default_note": "",
                 "label_1": "4 weeks",
                 "note_1": "Ends automatically after 4 deliveries. No further charges.",
                 "label_2": "8 weeks",
                 "note_2": "Ends automatically after 8 deliveries. No further charges.",
                 "label_3": "12 weeks",
-                "note_3": "Ends automatically after 12 deliveries. No further charges.",
-                "label_4": "Ongoing",
-                "note_4": "Continues until cancelled, minimum 4 deliveries."
+                "note_3": "Ends automatically after 12 deliveries. No further charges."
               },
               "blocks": {}
             },
