@@ -573,7 +573,12 @@
 
   @media screen and (max-width: 749px) {
     .hero {
-      min-height: calc(var(--hero-min-height-mobile) - var(--hero-height-offset));
+      min-height: var(--hero-min-height-mobile);
+    }
+
+    .hero:not(.hero--text-above-mobile) .hero__container {
+      padding-block-start: 2rem;
+      padding-block-end: 4rem;
     }
   }
 
@@ -1235,11 +1240,11 @@
       "type": "range",
       "id": "section_height_mobile",
       "label": "Phone height",
-      "info": "Share of the screen height on phones. Under 100% the next section peeks in.",
+      "info": "Height of the hero itself as a share of the screen on phones, not counting the header. Under 100% the next section peeks in.",
       "min": 50,
       "max": 100,
       "step": 1,
-      "default": 85,
+      "default": 80,
       "unit": "%"
     },
     {

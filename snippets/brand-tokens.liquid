@@ -189,4 +189,108 @@
     color: var(--color-brand-white) !important;
     font-family: var(--font-body--family);
   }
+  /* Button hover colours from the design (desktop and any device with hover) */
+  @media (hover: hover) {
+    .button:not(.button-secondary):hover {
+      --button-color: var(--color-brand-white);
+      --button-background-color: #b64c7e;
+      --button-border-color: #b64c7e;
+    }
+
+    .button-secondary:hover {
+      --button-color: var(--color-brand-white);
+      --button-background-color: rgb(168 35 91 / 76%);
+      --button-border-color: var(--color-brand-raspberry);
+      --button-border-width: 1px;
+    }
+  }
+  /* ZIP code checker (Smart Zipcode Tracker app block): one frame holding field and button, per the design */
+  #delivery-checker-section .for_heading_font_size {
+    padding-inline-start: 0;
+    color: var(--color-brand-forest);
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  #delivery-checker-section .icons {
+    filter: none;
+  }
+
+  #delivery-checker-section .input_text_WithBtn {
+    height: 50px;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid #d7d7d7;
+    border-radius: 10px;
+    background-color: var(--color-brand-white);
+  }
+
+  #delivery-checker-section .input_text_WithBtn:focus-within {
+    outline: 2px solid var(--color-brand-raspberry);
+    outline-offset: 2px;
+  }
+
+  #delivery-checker-section .input_by_placeholder {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  #delivery-checker-section .input-item {
+    height: 100%;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-foreground) !important;
+    font: inherit;
+    outline: none;
+  }
+
+  #delivery-checker-section .pincode_send_button_layout {
+    flex: none;
+    width: auto;
+  }
+
+  #delivery-checker-section #butn_click {
+    min-width: 0;
+    height: 100%;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--color-brand-berry);
+    color: var(--color-brand-white) !important;
+    font-family: var(--button-font-family-primary, var(--font-body--family));
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  #delivery-checker-section #butn_click:hover {
+    background-color: #b64c7e;
+    transform: none;
+    box-shadow: none;
+  }
+
+  #delivery-checker-section #msg_Value[style*='rgb(0, 128, 0)'] {
+    color: var(--color-brand-forest) !important;
+  }
+
+  #delivery-checker-section #msg_Value[style*='rgb(255, 0, 0)'] {
+    color: var(--color-brand-raspberry) !important;
+  }
+
+  #delivery-checker-section .input_text_with_button:has(#msg_Value[style*='rgb(255, 0, 0)']) .input_text_WithBtn {
+    border-color: var(--color-brand-raspberry);
+  }
+
+  @media screen and (max-width: 480px) {
+    #delivery-checker-section #butn_click {
+      padding: 0 14px;
+    }
+  }
 {% endstyle %}
