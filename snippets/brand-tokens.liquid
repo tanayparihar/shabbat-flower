@@ -94,13 +94,52 @@
     border: 2px solid var(--color-brand-blush);
     border-radius: 0.75rem;
     background-color: var(--color-brand-white);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--color-foreground) 50%),
+      linear-gradient(135deg, var(--color-foreground) 50%, transparent 50%);
+    background-position:
+      calc(100% - 1.25rem) 50%,
+      calc(100% - 0.875rem) 50%;
+    background-size: 0.4375rem 0.4375rem;
+    background-repeat: no-repeat;
     color: var(--color-foreground);
     font: inherit;
     cursor: pointer;
+    appearance: none;
   }
 
   select[name='selling_plan']:focus-visible {
     outline: 2px solid var(--color-brand-forest);
     outline-offset: 2px;
+  }
+  /* Recharge "Subscription details" button and its popup */
+  .rc_popup_label_wrapper {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    color: var(--color-brand-berry);
+    font: inherit;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .rc_popup_label_wrapper .reload-icon {
+    flex: none;
+    color: currentcolor;
+  }
+
+  .rc_popup_label_wrapper .rc_popup__label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .rc_popup__block {
+    border-radius: 0.75rem;
+    background-color: var(--color-brand-forest) !important;
+    color: var(--color-brand-white) !important;
+    font-family: var(--font-body--family);
   }
 {% endstyle %}
