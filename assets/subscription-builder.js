@@ -53,6 +53,7 @@ class SubscriptionBuilder extends HTMLElement {
     const check = () => {
       const message = zip.querySelector('#msg_Value');
       const color = message instanceof HTMLElement ? message.style.color.replace(/\s/g, '') : '';
+      this.#syncZipProduct();
       const hasResult = message instanceof HTMLElement && !!message.textContent?.trim();
       const blocked = hasResult && color === 'rgb(255,0,0)';
       const verified = hasResult && color === 'rgb(0,128,0)';
@@ -73,6 +74,25 @@ class SubscriptionBuilder extends HTMLElement {
     check();
   }
 
+  /**
+   * The checker app looks up delivery zones per product and reads the product id from its
+   * input, which only exists on product pages. Here we hand it the product being built.
+   */
+  #syncZipProduct() {
+    const id = this.product?.id;
+    if (!id) return;
+    for (const input of this.querySelectorAll('.sb__zip input.input-item')) {
+      if (input.getAttribute('product_id') !== String(id)) input.setAttribute('product_id', String(id));
+    }
+  }
+
+  /** A ZIP result belongs to one product, so a new collection needs a new check. */
+  #resetZip() {
+    const message = this.querySelector('.sb__zip #msg_Value');
+    if (message instanceof HTMLElement) message.textContent = '';
+    this.#syncZipProduct();
+  }
+
   get product() {
     return this.products[this.state.product];
   }
@@ -84,6 +104,7 @@ class SubscriptionBuilder extends HTMLElement {
 
     if (target.name.endsWith('-collection')) {
       this.state.product = Number(target.value);
+      this.#resetZip();
       this.state.options = {};
       this.state.plan = '';
     } else if (target.dataset.option) {

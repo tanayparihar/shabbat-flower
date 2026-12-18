@@ -38,6 +38,7 @@
         assign card_title = block.settings.title | default: product.title
       -%}
       {
+        "id": {{ product.id }},
         "title": {{ card_title | json }},
         "productTitle": {{ product.title | json }},
         "description": {{ product.description | strip_html | truncatewords: 40 | json }},
