@@ -1,12 +1,36 @@
 /*
- * Build your gift page (builder only). Assign this template to the page with the handle "build-gift" in Shopify admin.
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
  */
 {
   "sections": {
     "builder": {
       "type": "subscription-builder",
-      "name": "Build your gift",
       "blocks": {
+        "smart_zipcode_tracker_star_rating_Q8kjWe": {
+          "type": "shopify://apps/smart-zipcode-tracker/blocks/star_rating/6c1cea7c-ccbe-4a71-a72d-e732de2b5839",
+          "settings": {
+            "widget_position": "Customized",
+            "palceholder_text": "Enter Your Zipcode",
+            "only_for_text": "DELIVERY OPTIONS",
+            "show_delivery_icons": true,
+            "icons_select": "🚚",
+            "button_for_extention": "Check",
+            "succes_massege": "We deliver to your zipcode.",
+            "failure_massage": "Unfortunately we do not ship to your zipcode.",
+            "request_button": "Request Zipcode",
+            "request_add_zipcode": "Add Zipcode",
+            "request_name": "Name",
+            "request_zipcode": "Zipcode",
+            "request_submit": "Submit",
+            "service_check": "Check whether we deliver/service in your area"
+          }
+        },
         "colores": {
           "type": "collection",
           "settings": {
@@ -51,7 +75,8 @@
           "settings": {
             "title": "Simple craft paper in envelope",
             "price_label": "Free",
-            "image": "shopify://shop_images/free_shbbat_card_on_craft_paper.jpg"
+            "image": "shopify://shop_images/free_shbbat_card_on_craft_paper.jpg",
+            "product": ""
           }
         },
         "card_nefesh": {
@@ -107,6 +132,7 @@
         }
       },
       "block_order": [
+        "smart_zipcode_tracker_star_rating_Q8kjWe",
         "colores",
         "lavan",
         "size_intimate",
@@ -121,11 +147,17 @@
         "pref_3",
         "pref_4"
       ],
+      "name": "Build your gift",
       "settings": {
         "mode": "gift",
         "heading": "Build your gift",
         "anchor": "build-gift",
+        "plan_group_name": "",
+        "presentation_option": "Presentation",
+        "size_option": "Size",
         "zip_text": "We deliver across select areas in Los Angeles. Check your recipient’s area here.",
+        "zip_embed": "",
+        "text_zip_blocked": "Please check that we deliver to your ZIP code before adding this subscription.",
         "step_style": "step",
         "label_collection": "Choose gift collection.",
         "label_presentation": "Choose your presentation.",
@@ -133,12 +165,30 @@
         "label_frequency": "Choose your frequency.",
         "frequency_note": "Ends automatically after 4 deliveries.",
         "label_gift_card": "Choose gift card",
+        "message_label": "Your message to them",
+        "message_placeholder": "Optional",
+        "message_note": "Joanne will handwrite this on your chosen card and include it with the first delivery.",
+        "message_max_length": 200,
         "label_card_set": "Choose your digital welcome card set.",
         "card_set_note": "Your welcome gift, included.",
         "label_preferences": "Any preferences?",
         "summary_title": "Your gift",
+        "summary_card_label": "Card",
+        "summary_price_label": "per delivery",
+        "summary_delivery_label": "First delivery:",
         "summary_notice": "Order by [cutoff] for this [delivery], after [cutoff] for the next. Recipient name, address and email are added at checkout.",
-        "fine_print": "Receiver can skip or pause any time. Buyer can cancel ongoing gifts after first 4 deliveries."
+        "cutoff_day": "2",
+        "delivery_day": "5",
+        "button_label": "Add to cart",
+        "fine_print": "Receiver can skip or pause any time. Buyer can cancel ongoing gifts after first 4 deliveries.",
+        "text_unavailable": "This combination is not available.",
+        "text_sold_out": "This combination is sold out.",
+        "text_no_plans": "Subscription plans are not set up for this product yet.",
+        "text_adding": "Adding…",
+        "text_error": "Sorry, we could not add this to your cart. Please try again.",
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding_start": 100,
+        "padding_end": 100
       }
     }
   },
