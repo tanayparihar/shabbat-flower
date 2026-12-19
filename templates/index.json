@@ -1236,7 +1236,7 @@
         "order_oneg": {
           "type": "text",
           "settings": {
-            "text": "<p><a href=\"/collections/oneg\">Oneg collection →</a></p>",
+            "text": "<p><a href=\"/collections/collab-with-oneg\" title=\"Collab with Oneg\">Oneg collection →</a></p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",
