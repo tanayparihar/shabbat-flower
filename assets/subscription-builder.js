@@ -1,5 +1,3 @@
-import { CartLinesUpdateEvent } from '@shopify/events';
-
 /**
  * Subscription / gift builder. Builds the option steps from the product data printed
  * by snippets/subscription-plan-data.liquid, keeps the preview and summary in sync, and
@@ -327,11 +325,14 @@ class SubscriptionBuilder extends HTMLElement {
    * Shows the added items in the side cart, like the normal Add to cart does.
    * Returns false when the store uses a cart page instead, so the caller can redirect.
    * @param {Array<{ id: number, quantity: number }>} items
+   * @param {Record<string, string> | undefined} sections Rendered cart sections from the add response.
    * @returns {Promise<boolean>}
    */
-  async #openCartDrawer(items) {
-    if (!document.querySelector('cart-drawer-component')) return false;
+  async #openCartDrawer(items, sections) {
+    const drawer = document.querySelector('theme-drawer#cart-drawer');
+    if (!drawer || !document.querySelector('cart-drawer-component')) return false;
     try {
+      const { CartLinesUpdateEvent } = await import('@shopify/events');
       const response = await fetch(`${this.dataset.cartUrl || '/cart'}.js`, {
         headers: { Accept: 'application/json' },
         credentials: 'same-origin',
@@ -345,14 +346,25 @@ class SubscriptionBuilder extends HTMLElement {
           lines: items.map((item) => ({ merchandiseId: String(item.id), quantity: item.quantity })),
           promise: Promise.resolve({
             cart: CartLinesUpdateEvent.createCartFromAjaxResponse(ajaxCart),
-            detail: { items: ajaxCart.items, source: 'subscription-builder', didError: false },
+            detail: { items: ajaxCart.items, source: 'subscription-builder', sections, didError: false },
           }),
         })
       );
+      // Open it here too, so it does not depend on the auto-open theme setting.
+      if (typeof drawer.open === 'function' && !drawer.isOpen) drawer.open();
       return true;
     } catch {
       return false;
     }
+  }
+
+  /** @returns {string[]} Section ids of the cart item lists on the page (drawer and cart page). */
+  #cartSectionIds() {
+    const ids = [];
+    for (const el of document.querySelectorAll('cart-items-component')) {
+      if (el instanceof HTMLElement && el.dataset.sectionId) ids.push(el.dataset.sectionId);
+    }
+    return ids;
   }
 
   async #addToCart() {
@@ -414,10 +426,11 @@ class SubscriptionBuilder extends HTMLElement {
       const response = await fetch(this.dataset.cartAddUrl || '', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, sections: this.#cartSectionIds().join(',') }),
       });
       if (!response.ok) throw new Error(String(response.status));
-      if (!(await this.#openCartDrawer(items))) {
+      const added = await response.json().catch(() => ({}));
+      if (!(await this.#openCartDrawer(items, added.sections))) {
         window.location.href = this.dataset.cartUrl || '/cart';
         return;
       }
