@@ -109,7 +109,7 @@
               "type": "button",
               "settings": {
                 "label": "Subscribe",
-                "link": "shopify://pages/build-subscription",
+                "link": "shopify://pages/subscribe",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -183,6 +183,7 @@
         "media_position_x": 73,
         "media_position_y": 68,
         "section_height_custom": 85,
+        "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": false,
         "overlay_color": "#12121266",
@@ -1131,7 +1132,9 @@
                 "label_2": "8 weeks",
                 "note_2": "Ends automatically after 8 deliveries. No further charges.",
                 "label_3": "12 weeks",
-                "note_3": "Ends automatically after 12 deliveries. No further charges."
+                "note_3": "Ends automatically after 12 deliveries. No further charges.",
+                "label_4": "",
+                "note_4": ""
               },
               "blocks": {}
             },
