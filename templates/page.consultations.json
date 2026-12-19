@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "hero": {
       "type": "hero",
@@ -152,7 +151,7 @@
         "gap": 20,
         "section_width": "page-width",
         "section_height": "custom",
-        "section_height_custom": 80,
+        "section_height_custom": 85,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": true,
         "overlay_color": "#12121266",
@@ -169,7 +168,6 @@
       },
       "custom_css": [
         ".overlay.overlay--gradient {background: linear-gradient(90deg,rgb(var(--color-background-rgb)/.95),rgb(var(--color-background-rgb)/.85) 34%,transparent 72%);}",
-        "@media (min-width: 1101px), (min-width: 810px) and (orientation: landscape) {.hero {min-height: calc(max(min(66.67vw,100svh),26rem) - var(--hero-height-offset));}}",
         "@media (max-width: 749px), (orientation: portrait) and (max-width: 1100px) {.overlay {display: none;} .hero--text-above-mobile .hero__media-grid {aspect-ratio: 3/2;}}"
       ]
     },
