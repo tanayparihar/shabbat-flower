@@ -795,16 +795,33 @@
             "padding-inline-end": 24
           },
           "blocks": {
-            "cowlendar_booking_event_calendar_pqUfU9": {
-              "type": "shopify://apps/cowlendar-booking/blocks/event-calendar/6d8b8f6a-9b3c-42b8-b2e6-a758c38d45bf",
+            "easy_appointment_booking_event_calendar_kDyAcp": {
+              "type": "shopify://apps/easy-appointment-booking/blocks/event_calendar/cc7b690c-65b5-4bb4-a46c-1e4bd73e1c12",
               "settings": {
-                "section_title": "My event calendar",
-                "section_number": "event-calendar-2"
+                "height": 600,
+                "iframe_title": "Easy Appointment Booking Calendar",
+                "initial_view": "month",
+                "location_filter": "",
+                "show_timezone": true,
+                "show_today_button": true,
+                "show_duration": true,
+                "css_class_names": "servicify-event-calendar",
+                "accent_color": "",
+                "use_mobile_height": false,
+                "mobile_height": 550,
+                "frame_radius": 0,
+                "show_frame_border": false,
+                "heading": "",
+                "heading_size": "medium",
+                "heading_alignment": "left",
+                "spacing_top": 0,
+                "spacing_bottom": 0
               }
             },
             "book_widget": {
               "type": "custom-liquid",
               "name": "Booking calendar widget",
+              "disabled": true,
               "settings": {
                 "custom_liquid": "<p>Online booking is coming soon. <a href=\"{{ pages.contact.url }}\">Contact us</a> to arrange your call.</p>"
               },
@@ -812,7 +829,7 @@
             }
           },
           "block_order": [
-            "cowlendar_booking_event_calendar_pqUfU9",
+            "easy_appointment_booking_event_calendar_kDyAcp",
             "book_widget"
           ]
         }
