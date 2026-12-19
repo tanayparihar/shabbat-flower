@@ -1292,7 +1292,7 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_3.svg",
+            "icon": "shopify://shop_images/Flower_Care_trim_ends.png",
             "lead": "Trim the stems.",
             "text": "Remove rubber bands. Cut at an angle, removing at least 2cm."
           }
@@ -1301,7 +1301,7 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_4.svg",
+            "icon": "shopify://shop_images/Flower_Care_Add_flower_food.png",
             "lead": "Add the flower food.",
             "text": "Dissolve the enclosed packet in the water. It feeds and protects your flowers best."
           }
@@ -1310,7 +1310,7 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_6.svg",
+            "icon": "shopify://shop_images/Flower_Care_Keep_away_from_heat.png",
             "lead": "Choose the right spot.",
             "text": "Away from direct sunlight, heat, air vents and the fruit bowl."
           }
@@ -1319,7 +1319,7 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_5.svg",
+            "icon": "shopify://shop_images/Flower_Care_Change_water.png",
             "lead": "Change the water and refresh.",
             "text": "Every two days. Re-trim stems. Remove wilting petals."
           }
@@ -1328,7 +1328,7 @@
           "type": "step",
           "settings": {
             "column": "1",
-            "icon": "shopify://shop_images/Artboard_7.svg",
+            "icon": "shopify://shop_images/Flower_Care_vase_not_included.png",
             "lead": "Vase not included.",
             "text": "Please have a vase ready before your flowers arrive."
           }
@@ -1337,7 +1337,7 @@
           "type": "step",
           "settings": {
             "column": "2",
-            "icon": "shopify://shop_images/Artboard_6.svg",
+            "icon": "shopify://shop_images/Flower_Care_Keep_away_from_heat.png",
             "lead": "Choose the right spot.",
             "text": "Away from direct sunlight, heat, air vents and the fruit bowl."
           }
@@ -1346,7 +1346,7 @@
           "type": "step",
           "settings": {
             "column": "2",
-            "icon": "shopify://shop_images/Artboard_5.svg",
+            "icon": "shopify://shop_images/Flower_Care_Change_water.png",
             "lead": "Change the water.",
             "text": "Every two days or keep adding water daily."
           }
@@ -1355,7 +1355,7 @@
           "type": "step",
           "settings": {
             "column": "2",
-            "icon": "shopify://shop_images/Artboard_2.svg",
+            "icon": "shopify://shop_images/Flower_Care_Remove_viliting_flowers_leaves.png",
             "lead": "Remove wilting petals.",
             "text": "Check every few days and remove any petals that are past their best."
           }
