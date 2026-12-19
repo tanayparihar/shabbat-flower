@@ -1,7 +1,7 @@
 {% comment %}
   Section contract.
   Shows a photo beside a heading and a list of benefits separated by divider
-  lines. Each benefit is a block with an icon, title, text and note. On screens
+  lines, or (layout "Columns") a centred heading over benefits in columns with no photo. Each benefit is a block with an icon, title, text and note. On screens
   narrower than 1200px the photo sits above the text. The photo keeps its own
   shape and is never cropped. Reusable on any page.
 
@@ -20,14 +20,14 @@
 
 <div class="section-background {{ custom_class }}"></div>
 <div
-  class="section section--page-width benefit-list {{ custom_class }}"
+  class="section section--page-width benefit-list{% if section_settings.layout == 'columns' %} benefit-list--columns{% endif %} {{ custom_class }}"
   style="
     --benefit-padding-start: {{ section_settings.padding_start }}px;
     --benefit-padding-end: {{ section_settings.padding_end }}px;
   "
 >
-  <div class="benefit-list__layout{% if section_settings.image == blank %} benefit-list__layout--no-image{% endif %}">
-    {% if section_settings.image != blank %}
+  <div class="benefit-list__layout{% if section_settings.image == blank or section_settings.layout == 'columns' %} benefit-list__layout--no-image{% endif %}">
+    {% if section_settings.image != blank and section_settings.layout != 'columns' %}
       <div class="benefit-list__media">
         {{
           section_settings.image
@@ -52,18 +52,21 @@
               class="benefit-list__item"
               {{ block.shopify_attributes }}
             >
-              <span class="benefit-list__icon">
-                {% if block.settings.icon != blank %}
+              {% if block.settings.icon != blank %}
+                <span class="benefit-list__icon">
                   {{
                     block.settings.icon
                     | image_url: width: 240
                     | image_tag: widths: '80, 160, 240', sizes: '80px', loading: 'lazy', alt: ''
                   }}
-                {% endif %}
-              </span>
+                </span>
+              {% endif %}
               <div class="benefit-list__body">
                 {% if block.settings.title != blank %}
                   <h3 class="benefit-list__title">{{ block.settings.title | escape }}</h3>
+                {% endif %}
+                {% if block.settings.meta != blank %}
+                  <p class="benefit-list__meta">{{ block.settings.meta | escape }}</p>
                 {% endif %}
                 {% if block.settings.text != blank %}
                   <p class="benefit-list__text">{{ block.settings.text | escape | newline_to_br }}</p>
@@ -75,6 +78,10 @@
             </li>
           {% endfor %}
         </ul>
+      {% endif %}
+
+      {% if section_settings.footer_note != blank %}
+        <p class="benefit-list__footer-note">{{ section_settings.footer_note | escape }}</p>
       {% endif %}
     </div>
   </div>
@@ -158,6 +165,15 @@
     color: var(--color-brand-forest);
   }
 
+  .benefit-list__meta {
+    font-family: var(--font-h6--family);
+    font-size: var(--font-h6--size);
+    font-weight: var(--font-h6--weight);
+    letter-spacing: var(--font-h6--letter-spacing);
+    text-transform: var(--font-h6--case);
+    color: var(--color-brand-berry);
+  }
+
   .benefit-list__text,
   .benefit-list__note {
     font-size: 0.9375rem;
@@ -166,6 +182,73 @@
 
   .benefit-list__note {
     font-style: italic;
+  }
+
+  /* Columns layout: centred heading, benefits side by side, no divider lines */
+  .benefit-list--columns .benefit-list__content {
+    align-items: center;
+    gap: 3.75rem;
+    text-align: center;
+  }
+
+  .benefit-list--columns .benefit-list__heading {
+    text-align: center;
+  }
+
+  .benefit-list--columns .benefit-list__items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    width: 100%;
+  }
+
+  .benefit-list--columns .benefit-list__item {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.875rem;
+    padding-block: 0;
+    border-block-start: 0;
+  }
+
+  .benefit-list--columns .benefit-list__icon {
+    flex: none;
+    height: 3.75rem;
+    aspect-ratio: auto;
+  }
+
+  .benefit-list--columns .benefit-list__icon img {
+    width: auto;
+  }
+
+  .benefit-list--columns .benefit-list__body {
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .benefit-list--columns .benefit-list__body > * {
+    max-width: 17rem;
+  }
+
+  .benefit-list__footer-note {
+    margin: 0;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .benefit-list--columns .benefit-list__items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .benefit-list--columns .benefit-list__item {
+      gap: 1.875rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .benefit-list--columns .benefit-list__items {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   @media screen and (min-width: 750px) {
@@ -214,6 +297,12 @@
           "label": "t:settings.title"
         },
         {
+          "type": "text",
+          "id": "meta",
+          "label": "Label under the title",
+          "info": "For example a price."
+        },
+        {
           "type": "textarea",
           "id": "text",
           "label": "t:settings.text"
@@ -236,6 +325,22 @@
       "type": "text",
       "id": "heading",
       "label": "t:settings.heading"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "info": "Columns centres the heading over the benefits and hides the photo.",
+      "options": [
+        { "value": "rows", "label": "Photo and rows" },
+        { "value": "columns", "label": "Columns" }
+      ],
+      "default": "rows"
+    },
+    {
+      "type": "text",
+      "id": "footer_note",
+      "label": "Note under the benefits"
     },
     {
       "type": "header",

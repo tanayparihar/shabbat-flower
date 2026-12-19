@@ -1,7 +1,7 @@
 {% comment %}
   Section contract.
   Shows an icon, label, heading, text and link beside up to three captioned
-  images. On screens narrower than 990px the text sits above the images. Images
+  images (or, with layout "Centred", centred above them). On screens narrower than 990px the text sits above the images. Images
   keep their own shape and are never cropped. Reusable on any page.
 
   @example
@@ -17,9 +17,25 @@
   endif
 %}
 
+{% capture link_html %}
+    {% if section_settings.link_label != blank %}
+      <a
+        class="card-showcase__link"
+        {% if section_settings.link != blank %}
+          href="{{ section_settings.link }}"
+        {% else %}
+          role="link"
+          aria-disabled="true"
+        {% endif %}
+      >
+        {{- section_settings.link_label | escape -}}
+      </a>
+    {% endif %}
+{% endcapture %}
+
 <div class="section-background {{ custom_class }}"></div>
 <div
-  class="section section--page-width card-showcase {{ custom_class }}"
+  class="section section--page-width card-showcase{% if section_settings.layout == 'centered' %} card-showcase--centered{% endif %} {{ custom_class }}"
   style="
     --showcase-padding-start: {{ section_settings.padding_start }}px;
     --showcase-padding-end: {{ section_settings.padding_end }}px;
@@ -47,19 +63,9 @@
       {% if section_settings.text != blank %}
         <div class="card-showcase__text rte">{{ section_settings.text }}</div>
       {% endif %}
-      {% if section_settings.link_label != blank %}
-        <a
-          class="card-showcase__link"
-          {% if section_settings.link != blank %}
-            href="{{ section_settings.link }}"
-          {% else %}
-            role="link"
-            aria-disabled="true"
-          {% endif %}
-        >
-          {{- section_settings.link_label | escape -}}
-        </a>
-      {% endif %}
+      {% unless section_settings.layout == 'centered' %}
+        {{ link_html }}
+      {% endunless %}
     </div>
 
     {% if section.blocks.size > 0 %}
@@ -87,6 +93,10 @@
           </li>
         {% endfor %}
       </ul>
+    {% endif %}
+
+    {% if section_settings.layout == 'centered' %}
+      {{ link_html }}
     {% endif %}
   </div>
 </div>
@@ -194,6 +204,24 @@
     }
   }
 
+  /* Centred layout: text centred above the images, which are centred below it */
+  .card-showcase--centered .card-showcase__content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .card-showcase--centered .card-showcase__cards {
+    gap: 2.5rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .card-showcase--centered .card-showcase__layout {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+  }
+
   @media screen and (min-width: 990px) {
     .card-showcase__layout {
       display: grid;
@@ -260,6 +288,16 @@
       "type": "url",
       "id": "link",
       "label": "t:settings.link"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "side", "label": "Text beside images" },
+        { "value": "centered", "label": "Centred" }
+      ],
+      "default": "side"
     },
     {
       "type": "header",

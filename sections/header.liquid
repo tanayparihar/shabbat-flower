@@ -1382,6 +1382,40 @@
     }
   }
 
+  /* Phone menu drawer: full width, with a plain close button instead of a boxed one (Framer "Mobile Open") */
+  @media screen and (max-width: 749px) {
+    .menu-drawer {
+      width: 100vw;
+      max-width: none;
+      border-inline-end: 0;
+    }
+
+    .menu-drawer .menu-drawer__close-button {
+      padding: 1.25rem;
+      border: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .menu-drawer__navigation {
+      padding-block-end: 3rem;
+    }
+
+    /* Framer: Spectral 32px / 500 / 1.4 line height, 12px between links */
+    .menu-drawer .menu-drawer__menu-item--mainlist {
+      font-family: var(--font-heading--family);
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .menu-drawer .menu-drawer__menu--flat > .menu-drawer__list-item,
+    .menu-drawer__menu.has-submenu > .menu-drawer__list-item {
+      margin-block-end: 0.75rem;
+    }
+  }
+
   /* Desktop submenus open as a small floating card under their link (220px, as in Framer), not a full-width panel */
   @media screen and (min-width: 750px) {
     .header--large .menu-list__list-item:where(:not([slot='overflow'])) {

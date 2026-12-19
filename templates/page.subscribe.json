@@ -1,13 +1,12 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
-{
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
   "sections": {
     "hero": {
       "type": "hero",
@@ -1295,14 +1294,14 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/x2_add_on_cards.png",
-            "caption": "Add on cards"
+            "caption": ""
           }
         },
         "welcome": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/free_card_sets.png",
-            "caption": "Welcome cards"
+            "caption": ""
           }
         }
       },
@@ -1312,15 +1311,16 @@
       ],
       "name": "Nefesh Jardin cards",
       "settings": {
-        "icon": "shopify://shop_images/Nefesh_Jardin_icon_70947b52-6806-4ebe-882d-5bbc63d2b2c2.svg",
-        "label": "Nefesh Jardin",
-        "heading": "What is Nefesh Jardin",
+        "icon": "",
+        "label": "",
+        "heading": "What is NefeshJardin?",
         "text": "<p>Joanne’s own creation, inspired by her background and her floristry.</p>",
-        "link_label": "Visit the Nefesh Jardin shop",
+        "link_label": "Visit the NefeshJardin shop",
         "link": "",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
-        "padding_end": 100
+        "padding_end": 100,
+        "layout": "centered"
       }
     },
     "benefits": {
@@ -1329,27 +1329,27 @@
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "icon": "shopify://shop_images/Membership_Benefits_Different_arrangement_every_time.svg",
-            "title": "Share your Friday flowers",
-            "text": "Twice a month, you can send that surprise to someone else entirely, a different address or person, same thoughtful arrangement.",
-            "note": "Delivery address needs to be within delivery zones."
+            "icon": "shopify://shop_images/Membership_Benefits_Shop_discount.svg",
+            "title": "10% off one-time orders",
+            "text": "Insider discounts on one-time orders 10%",
+            "note": ""
           }
         },
         "benefit_2": {
           "type": "benefit",
           "settings": {
-            "icon": "shopify://shop_images/Membership_Benefits_Shop_discount.svg",
-            "title": "10% off single orders",
-            "text": "10% off every bouquet you order outside your subscription.",
+            "icon": "shopify://shop_images/Membership_Benefits_TS_TF_workshops_discount.svg",
+            "title": "10% off workshops",
+            "text": "Discount on The Stem & The Flower workshops 10%",
             "note": ""
           }
         },
         "benefit_3": {
           "type": "benefit",
           "settings": {
-            "icon": "shopify://shop_images/Membership_Benefits_TS_TF_workshops_discount.svg",
-            "title": "10% off workshops",
-            "text": "10% discount on Joanne’s flower workshops and Floral Bars.",
+            "icon": "shopify://shop_images/Membership_Benefits_Different_arrangement_every_time.svg",
+            "title": "Never the same twice",
+            "text": "Twice a month, you can send that surprise to someone else entirely, a different address, a different person, same thoughtful arrangement.",
             "note": ""
           }
         },
@@ -1358,7 +1358,7 @@
           "settings": {
             "icon": "shopify://shop_images/Membership_Benefits_NJ_card_set.svg",
             "title": "Welcome card set",
-            "text": "Nefesh Jardin editable digital welcome card set.",
+            "text": "NefeshJardin editable digital welcome card set.",
             "note": ""
           }
         }
@@ -1371,10 +1371,12 @@
       ],
       "settings": {
         "image": "shopify://shop_images/subscription_gift_image.jpg",
-        "heading": "What you get as a subscriber",
+        "heading": "What you get as a subscriber.",
         "background_color": "{{ settings.color_palette.color4 }}",
         "padding_start": 100,
-        "padding_end": 100
+        "padding_end": 100,
+        "layout": "columns",
+        "footer_note": "Delivery address needs to be within delivery zones."
       }
     },
     "flower_care": {
