@@ -34,8 +34,8 @@
         "colores": {
           "type": "collection",
           "settings": {
-            "product": "colores-de-temporada",
-            "title": "Colores de Temporada",
+            "product": "alma",
+            "title": "Alma",
             "tagline": "Seasonal colour, chosen by Joanne.",
             "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_1.jpg"
           }
@@ -43,8 +43,8 @@
         "lavan": {
           "type": "collection",
           "settings": {
-            "product": "lavan",
-            "title": "Lavan",
+            "product": "lev",
+            "title": "Lev",
             "tagline": "White flowers, arranged with intention.",
             "image": "shopify://shop_images/Lavan_abundant_Centerpiece_1.jpg"
           }
@@ -137,6 +137,7 @@
         "size_option": "Size",
         "zip_text": "We deliver across select areas in Los Angeles. Check your area here.",
         "zip_embed": "",
+        "text_zip_blocked": "Please check that we deliver to your ZIP code before adding this subscription.",
         "step_style": "number",
         "label_collection": "Choose your collection",
         "label_presentation": "Choose your presentation",
