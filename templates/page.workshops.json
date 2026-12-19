@@ -423,7 +423,7 @@
             "ws_photo": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/workshops_hands.jpg",
+                "image": "shopify://shop_images/workshop.jpg",
                 "image_ratio": "adapt",
                 "width": "custom",
                 "width_mobile": "fill",
@@ -614,7 +614,7 @@
             "fb_setup": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/floral_bar_setup.jpg",
+                "image": "shopify://shop_images/floral_bar.jpg",
                 "image_ratio": "adapt",
                 "width": "fill",
                 "width_mobile": "fill",
