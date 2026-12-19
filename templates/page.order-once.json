@@ -1464,6 +1464,7 @@
         "review_j4rtGq",
         "review_GQ79eK"
       ],
+      "disabled": true,
       "name": "t:names.reviews",
       "settings": {
         "heading": "",
