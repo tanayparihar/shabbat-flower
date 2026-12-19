@@ -1662,7 +1662,7 @@
             "joanne_link": {
               "type": "text",
               "settings": {
-                "text": "<p><a href=\"/pages/about\">Read Joanne’s story →</a></p>",
+                "text": "<p><a href=\"/pages/about\" title=\"About\">Read Joanne’s story →</a></p>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "left",
