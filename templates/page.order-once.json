@@ -1965,6 +1965,41 @@
         "padding-block-start": 80,
         "padding-block-end": 80
       }
+    },
+    "reviews_RbxxiE": {
+      "type": "reviews",
+      "blocks": {
+        "review_j4rtGq": {
+          "type": "review",
+          "settings": {
+            "quote": "“Every week the flowers were gorgeous and would last much longer than store bought.”",
+            "author": "Gabriela Berkstein",
+            "stars": 5
+          }
+        },
+        "review_GQ79eK": {
+          "type": "review",
+          "settings": {
+            "quote": "“They bring so much light to our home.”",
+            "author": "Ron Friedman",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_j4rtGq",
+        "review_GQ79eK"
+      ],
+      "name": "t:names.reviews",
+      "settings": {
+        "heading": "",
+        "rating_label": "",
+        "rating_link": "",
+        "background_color": "{{ settings.color_palette.background }}",
+        "star_color": "#f4b400",
+        "padding_start": 0,
+        "padding_end": 100
+      }
     }
   },
   "order": [
@@ -1976,6 +2011,7 @@
     "nefesh",
     "flower_care",
     "faq",
-    "closing_cta"
+    "closing_cta",
+    "reviews_RbxxiE"
   ]
 }
