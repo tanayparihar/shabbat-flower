@@ -1686,164 +1686,47 @@
       ]
     },
     "events": {
-      "type": "section",
-      "name": "Recent events",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 40,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 100,
-        "padding-block-end": 60
-      },
+      "type": "photo-strip",
       "blocks": {
-        "ev_title": {
-          "type": "text",
+        "photo_1": {
+          "type": "photo",
           "settings": {
-            "text": "<h2>A few moments from recent events.</h2>",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "center",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1.125rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "balance",
-            "italic": false,
-            "max_lines": "0",
-            "text_color": "{{ settings.color_palette.color1 }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "image": "shopify://shop_images/workshops_carousel_1.jpg"
+          }
         },
-        "ev_photos": {
-          "type": "group",
-          "name": "Photos",
+        "photo_2": {
+          "type": "photo",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "open_in_new_tab": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "ev_1": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/workshops_carousel_1.jpg",
-                "image_ratio": "adapt",
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "border_radius": 12
-              },
-              "blocks": {}
-            },
-            "ev_2": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/workshops_carousel_2.jpg",
-                "image_ratio": "adapt",
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "border_radius": 12
-              },
-              "blocks": {}
-            },
-            "ev_3": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/workshops_carousel_3.jpg",
-                "image_ratio": "adapt",
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "border_radius": 12
-              },
-              "blocks": {}
-            },
-            "ev_4": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/workshops_carousel_4.jpg",
-                "image_ratio": "adapt",
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "border_radius": 12
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "ev_1",
-            "ev_2",
-            "ev_3",
-            "ev_4"
-          ]
+            "image": "shopify://shop_images/workshops_carousel_2.jpg"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/workshops_carousel_3.jpg"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/workshops_carousel_4.jpg"
+          }
         }
       },
       "block_order": [
-        "ev_title",
-        "ev_photos"
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4"
       ],
-      "custom_css": [
-        "@media (min-width: 750px) {.image-block {flex: var(--ratio) 1 0; min-width: 0;}}"
-      ]
+      "name": "Recent events",
+      "settings": {
+        "heading": "A few moments from recent events.",
+        "text": "",
+        "background_color": "{{ settings.color_palette.color4 }}",
+        "padding_start": 100,
+        "padding_end": 100
+      }
     },
     "closing_cta": {
       "type": "section",
