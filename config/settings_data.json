@@ -153,16 +153,9 @@
           "cards_border_color": "rgba(0,0,0,0)"
         }
       },
-      "806993175287456481": {
-        "type": "shopify://apps/zox-zipcode-check-validate/blocks/widgetmodal/8f113172-96a1-4cb7-8226-cd8f9d4d37cd",
-        "disabled": true,
-        "settings": {
-          "app_url": ""
-        }
-      },
-      "3161698713811685280": {
-        "type": "shopify://apps/aj-zipcode-validator/blocks/app-embed/ea3fc2c3-2e25-4cad-99d5-39d982011c28",
-        "disabled": true,
+      "3886181796285292942": {
+        "type": "shopify://apps/cowlendar-booking/blocks/app-embed/6d8b8f6a-9b3c-42b8-b2e6-a758c38d45bf",
+        "disabled": false,
         "settings": {}
       }
     },
