@@ -1492,7 +1492,7 @@
       ],
       "name": "Order once flowers",
       "settings": {
-        "collection": "pessach",
+        "collection": "collab-with-oneg",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 8,
