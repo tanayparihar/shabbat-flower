@@ -1983,7 +1983,7 @@
               "type": "button",
               "settings": {
                 "label": "Subscribe",
-                "link": "shopify://pages/build-subscription",
+                "link": "shopify://pages/subscribe",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
