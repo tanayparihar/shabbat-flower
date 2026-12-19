@@ -1299,14 +1299,14 @@
         "add_on": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/x2_add_on_cards.png",
+            "image": "shopify://shop_images/welcome_flor_y_Alma_set.png",
             "caption": ""
           }
         },
         "welcome": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/free_card_sets.png",
+            "image": "shopify://shop_images/welcome_golden_Bloom_set.png",
             "caption": ""
           }
         }
