@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "hero": {
       "type": "hero",
@@ -15,7 +16,6 @@
           "type": "text",
           "settings": {
             "text": "<h1>Every event begins<br/>with a feeling.<br/>Let’s find its colour.</h1>",
-            "text_color": "{{ settings.color_palette.color1 }}",
             "width": "100%",
             "max_width": "none",
             "alignment": "left",
@@ -26,6 +26,9 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "italic": false,
+            "max_lines": "0",
+            "text_color": "{{ settings.color_palette.color1 }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -40,7 +43,6 @@
           "type": "text",
           "settings": {
             "text": "<p>Guidance to plan it yourself, or Joanne planning and delivering it all, either way, let’s start with a free 20-minute call.</p>",
-            "text_color": "",
             "width": "100%",
             "max_width": "narrow",
             "alignment": "left",
@@ -51,6 +53,9 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "balance",
+            "italic": false,
+            "max_lines": "0",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -79,17 +84,21 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
             "toggle_overlay": false,
             "overlay_color": "#00000026",
             "overlay_style": "solid",
             "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 20,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -103,8 +112,14 @@
                 "link": "/pages/consultations#book-call",
                 "open_in_new_tab": false,
                 "style_class": "button",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
                 "width": "fit-content",
-                "width_mobile": "fit-content"
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
               },
               "blocks": {}
             },
@@ -115,8 +130,14 @@
                 "link": "/pages/consultations#free-call",
                 "open_in_new_tab": false,
                 "style_class": "button-secondary",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
                 "width": "fit-content",
-                "width_mobile": "fit-content"
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
               },
               "blocks": {}
             }
@@ -132,14 +153,20 @@
         "hero_subtext",
         "hero_actions"
       ],
+      "custom_css": [
+        ".overlay.overlay--gradient {background: linear-gradient( 90deg, rgb(var(--color-background-rgb) / 0.95), rgb(var(--color-background-rgb) / 0.85) 34%, transparent 72% );}",
+        "@media (max-width: 749px), (orientation: portrait) and (max-width: 1100px) {.overlay {display: none; } .hero--text-above-mobile .hero__media-grid {aspect-ratio: 3/2; }}"
+      ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
+        "image_1": "shopify://shop_images/hero_Consultations.png",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": false,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
+        "link": "",
         "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -151,7 +178,11 @@
         "gap": 20,
         "section_width": "page-width",
         "section_height": "custom",
+        "text_above_media_on_mobile": true,
+        "media_position_x": 70,
+        "media_position_y": 50,
         "section_height_custom": 85,
+        "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": true,
         "overlay_color": "#12121266",
@@ -160,48 +191,11 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 90,
-        "image_1": "shopify://shop_images/hero_Consultations.png",
-        "media_position_x": 70,
-        "media_position_y": 50,
-        "text_above_media_on_mobile": true
-      },
-      "custom_css": [
-        ".overlay.overlay--gradient {background: linear-gradient(90deg,rgb(var(--color-background-rgb)/.95),rgb(var(--color-background-rgb)/.85) 34%,transparent 72%);}",
-        "@media (max-width: 749px), (orientation: portrait) and (max-width: 1100px) {.overlay {display: none;} .hero--text-above-mobile .hero__media-grid {aspect-ratio: 3/2;}}"
-      ]
+        "padding-block-end": 90
+      }
     },
     "intro": {
       "type": "section",
-      "name": "Introduction",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 100,
-        "padding-block-end": 40
-      },
       "blocks": {
         "ws_statement": {
           "type": "text",
@@ -235,16 +229,14 @@
         "ws_statement"
       ],
       "custom_css": [
-        "[class*=__ws_] {max-width: 47rem; margin-inline: auto;}",
-        "[class*=__ws_statement] {max-width: 56rem;}",
-        "@media (max-width: 1199px) {[class*=__ws_statement] > * {font-size: 1.75rem;}}",
-        "@media (max-width: 809px) {[class*=__ws_statement] > * {font-size: 1.375rem;}}"
-      ]
-    },
-    "free_call": {
-      "type": "section",
-      "name": "Free 20-minute call",
+        "[class*=\"__ws_\"] {max-width: 47rem; margin-inline: auto;}",
+        "[class*=\"__ws_statement\"] {max-width: 56rem;}",
+        "@media (max-width: 1199px) {[class*=\"__ws_statement\"] > * {font-size: 1.75rem; }}",
+        "@media (max-width: 809px) {[class*=\"__ws_statement\"] > * {font-size: 1.375rem; }}"
+      ],
+      "name": "Introduction",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -252,7 +244,7 @@
         "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 40,
+        "gap": 24,
         "section_width": "page-width",
         "section_height": "",
         "section_height_custom": 50,
@@ -270,9 +262,11 @@
         "border_color": "",
         "border_radius": 0,
         "padding-block-start": 100,
-        "padding-block-end": 100,
-        "anchor_id": "free-call"
-      },
+        "padding-block-end": 40
+      }
+    },
+    "free_call": {
+      "type": "section",
       "blocks": {
         "call_row": {
           "type": "group",
@@ -293,6 +287,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -302,8 +297,11 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -329,6 +327,7 @@
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
+                "background_color": "",
                 "video_position": "cover",
                 "background_image_position": "cover",
                 "toggle_overlay": false,
@@ -338,8 +337,11 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -446,6 +448,7 @@
                     "height": "fit",
                     "custom_height": 100,
                     "background_media": "none",
+                    "background_color": "{{ settings.color_palette.color5 }}",
                     "video_position": "cover",
                     "background_image_position": "cover",
                     "toggle_overlay": false,
@@ -455,13 +458,15 @@
                     "border": "none",
                     "border_width": 1,
                     "border_opacity": 100,
+                    "border_color": "",
                     "border_radius": 8,
+                    "link": "",
                     "open_in_new_tab": false,
+                    "placeholder": "",
                     "padding-block-start": 16,
                     "padding-block-end": 16,
                     "padding-inline-start": 20,
-                    "padding-inline-end": 20,
-                    "background_color": "{{ settings.color_palette.color5 }}"
+                    "padding-inline-end": 20
                   },
                   "blocks": {
                     "call_info_label": {
@@ -531,8 +536,14 @@
                     "link": "/pages/consultations#book-call",
                     "open_in_new_tab": false,
                     "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}",
+                    "link_text_color": "",
                     "width": "fit-content",
-                    "width_mobile": "fit-content"
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
                   },
                   "blocks": {}
                 }
@@ -548,13 +559,24 @@
             "call_photo": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/consultation_free_call.jpg",
+                "image": "shopify://shop_images/consultation_only.jpg",
+                "link": "",
                 "image_ratio": "adapt",
+                "screen_height": 0,
                 "width": "custom",
+                "custom_width": 47,
                 "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 12,
-                "custom_width": 47
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             }
@@ -569,13 +591,11 @@
         "call_row"
       ],
       "custom_css": [
-        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem;} .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%;}}"
-      ]
-    },
-    "booking": {
-      "type": "section",
-      "name": "Book your free call",
+        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}"
+      ],
+      "name": "Free 20-minute call",
       "settings": {
+        "anchor_id": "free-call",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -588,7 +608,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.color4 }}",
+        "background_color": "{{ settings.color_palette.background }}",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,
@@ -601,9 +621,11 @@
         "border_color": "",
         "border_radius": 0,
         "padding-block-start": 100,
-        "padding-block-end": 100,
-        "anchor_id": "book-call"
-      },
+        "padding-block-end": 100
+      }
+    },
+    "booking": {
+      "type": "section",
       "blocks": {
         "book_head": {
           "type": "group",
@@ -624,6 +646,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -633,8 +656,11 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -748,6 +774,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "{{ settings.color_palette.color5 }}",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -757,13 +784,15 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 16,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 48,
             "padding-block-end": 48,
             "padding-inline-start": 24,
-            "padding-inline-end": 24,
-            "background_color": "{{ settings.color_palette.color5 }}"
+            "padding-inline-end": 24
           },
           "blocks": {
             "book_widget": {
@@ -785,15 +814,13 @@
         "book_card"
       ],
       "custom_css": [
-        "@media (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}",
-        ".custom-liquid, .custom-liquid p {text-align: center;}",
+        "@media (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}",
+        ".custom-liquid,.custom-liquid p {text-align: center;}",
         ".custom-liquid a {color: var(--color-brand-raspberry);}"
-      ]
-    },
-    "online": {
-      "type": "section",
-      "name": "Online consultation",
+      ],
+      "name": "Book your free call",
       "settings": {
+        "anchor_id": "book-call",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -806,7 +833,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,
@@ -819,9 +846,11 @@
         "border_color": "",
         "border_radius": 0,
         "padding-block-start": 100,
-        "padding-block-end": 100,
-        "anchor_id": "online-consultation"
-      },
+        "padding-block-end": 100
+      }
+    },
+    "online": {
+      "type": "section",
       "blocks": {
         "online_row": {
           "type": "group",
@@ -842,6 +871,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -851,8 +881,11 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -862,13 +895,24 @@
             "online_photo": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/consultation_online.jpg",
+                "image": "shopify://shop_images/consultation_and_delivery.jpg",
+                "link": "",
                 "image_ratio": "adapt",
+                "screen_height": 0,
                 "width": "custom",
+                "custom_width": 47,
                 "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 12,
-                "custom_width": 47
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -891,6 +935,7 @@
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
+                "background_color": "",
                 "video_position": "cover",
                 "background_image_position": "cover",
                 "toggle_overlay": false,
@@ -900,8 +945,11 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -1008,6 +1056,7 @@
                     "height": "fit",
                     "custom_height": 100,
                     "background_media": "none",
+                    "background_color": "{{ settings.color_palette.color5 }}",
                     "video_position": "cover",
                     "background_image_position": "cover",
                     "toggle_overlay": false,
@@ -1017,13 +1066,15 @@
                     "border": "none",
                     "border_width": 1,
                     "border_opacity": 100,
+                    "border_color": "",
                     "border_radius": 8,
+                    "link": "",
                     "open_in_new_tab": false,
+                    "placeholder": "",
                     "padding-block-start": 16,
                     "padding-block-end": 16,
                     "padding-inline-start": 20,
-                    "padding-inline-end": 20,
-                    "background_color": "{{ settings.color_palette.color5 }}"
+                    "padding-inline-end": 20
                   },
                   "blocks": {
                     "online_info_label": {
@@ -1093,8 +1144,14 @@
                     "link": "shopify://products/online-consultation",
                     "open_in_new_tab": false,
                     "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}",
+                    "link_text_color": "",
                     "width": "fit-content",
-                    "width_mobile": "fit-content"
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
                   },
                   "blocks": {}
                 }
@@ -1118,13 +1175,11 @@
         "online_row"
       ],
       "custom_css": [
-        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column; align-items: stretch; gap: 2rem;} .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%;}}"
-      ]
-    },
-    "full_project": {
-      "type": "section",
-      "name": "Full project",
+        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}"
+      ],
+      "name": "Online consultation",
       "settings": {
+        "anchor_id": "online-consultation",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -1137,7 +1192,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.color4 }}",
+        "background_color": "{{ settings.color_palette.background }}",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,
@@ -1150,9 +1205,11 @@
         "border_color": "",
         "border_radius": 0,
         "padding-block-start": 100,
-        "padding-block-end": 100,
-        "anchor_id": "in-person"
-      },
+        "padding-block-end": 100
+      }
+    },
+    "full_project": {
+      "type": "section",
       "blocks": {
         "project_row": {
           "type": "group",
@@ -1173,6 +1230,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -1182,8 +1240,11 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -1209,6 +1270,7 @@
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
+                "background_color": "",
                 "video_position": "cover",
                 "background_image_position": "cover",
                 "toggle_overlay": false,
@@ -1218,8 +1280,11 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -1326,6 +1391,7 @@
                     "height": "fit",
                     "custom_height": 100,
                     "background_media": "none",
+                    "background_color": "{{ settings.color_palette.color5 }}",
                     "video_position": "cover",
                     "background_image_position": "cover",
                     "toggle_overlay": false,
@@ -1335,13 +1401,15 @@
                     "border": "none",
                     "border_width": 1,
                     "border_opacity": 100,
+                    "border_color": "",
                     "border_radius": 8,
+                    "link": "",
                     "open_in_new_tab": false,
+                    "placeholder": "",
                     "padding-block-start": 16,
                     "padding-block-end": 16,
                     "padding-inline-start": 20,
-                    "padding-inline-end": 20,
-                    "background_color": "{{ settings.color_palette.color5 }}"
+                    "padding-inline-end": 20
                   },
                   "blocks": {
                     "project_info_label": {
@@ -1411,8 +1479,14 @@
                     "link": "/pages/consultations#project-enquiry",
                     "open_in_new_tab": false,
                     "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}",
+                    "link_text_color": "",
                     "width": "fit-content",
-                    "width_mobile": "fit-content"
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
                   },
                   "blocks": {}
                 }
@@ -1428,13 +1502,24 @@
             "project_photo": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/consultation_full_project.jpg",
+                "image": "shopify://shop_images/consultation_and_delivery.jpg",
+                "link": "",
                 "image_ratio": "adapt",
+                "screen_height": 0,
                 "width": "custom",
+                "custom_width": 47,
                 "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 12,
-                "custom_width": 47
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             }
@@ -1449,20 +1534,41 @@
         "project_row"
       ],
       "custom_css": [
-        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem;} .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%;}}"
-      ]
+        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}"
+      ],
+      "name": "Full project",
+      "settings": {
+        "anchor_id": "in-person",
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 40,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.color4 }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
     },
     "enquiry_forms": {
       "type": "enquiry-forms",
-      "settings": {
-        "anchor": "project-enquiry",
-        "eyebrow": "Full project",
-        "heading": "Enquire about a full project",
-        "text": "No payment at this step. Joanne usually responds within 48 hours via text message or email.",
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding_start": 100,
-        "padding_end": 100
-      },
       "blocks": {
         "full_project": {
           "type": "enquiry",
@@ -1470,6 +1576,8 @@
             "heading": "",
             "anchor": "project-form",
             "fields": "project",
+            "choice_label": "",
+            "choices": "",
             "date_label": "Event date",
             "lead_days": 0,
             "button_label": "Send enquiry"
@@ -1478,7 +1586,16 @@
       },
       "block_order": [
         "full_project"
-      ]
+      ],
+      "settings": {
+        "anchor": "project-enquiry",
+        "eyebrow": "Full project",
+        "heading": "Enquire about a full project",
+        "text": "No payment at this step. Joanne usually responds within 48 hours via text message or email.",
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding_start": 100,
+        "padding_end": 100
+      }
     },
     "faq": {
       "type": "section",
@@ -1529,6 +1646,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -1538,8 +1656,11 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -1551,12 +1672,15 @@
               "settings": {
                 "icon": "plus",
                 "dividers": true,
-                "divider_color": "#3A664880",
+                "divider_color": "#3a664880",
                 "row_spacing": 24,
                 "type_preset": "h5",
+                "background_color": "",
+                "text_color": "",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -1830,21 +1954,39 @@
         "faq_heading",
         "faq_list"
       ],
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}"
+      ],
       "name": "Questions answered",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 40,
         "section_width": "page-width",
         "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
         "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}"
-      ]
+      }
     },
     "events": {
       "type": "photo-strip",
