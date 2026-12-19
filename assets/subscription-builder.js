@@ -1,3 +1,5 @@
+import { CartLinesUpdateEvent } from '@shopify/events';
+
 /**
  * Subscription / gift builder. Builds the option steps from the product data printed
  * by snippets/subscription-plan-data.liquid, keeps the preview and summary in sync, and
@@ -321,6 +323,38 @@ class SubscriptionBuilder extends HTMLElement {
     node.hidden = !message;
   }
 
+  /**
+   * Shows the added items in the side cart, like the normal Add to cart does.
+   * Returns false when the store uses a cart page instead, so the caller can redirect.
+   * @param {Array<{ id: number, quantity: number }>} items
+   * @returns {Promise<boolean>}
+   */
+  async #openCartDrawer(items) {
+    if (!document.querySelector('cart-drawer-component')) return false;
+    try {
+      const response = await fetch(`${this.dataset.cartUrl || '/cart'}.js`, {
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin',
+      });
+      if (!response.ok) return false;
+      const ajaxCart = await response.json();
+      this.dispatchEvent(
+        new CartLinesUpdateEvent({
+          action: 'add',
+          context: 'product',
+          lines: items.map((item) => ({ merchandiseId: String(item.id), quantity: item.quantity })),
+          promise: Promise.resolve({
+            cart: CartLinesUpdateEvent.createCartFromAjaxResponse(ajaxCart),
+            detail: { items: ajaxCart.items, source: 'subscription-builder', didError: false },
+          }),
+        })
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async #addToCart() {
     const variant = this.#findVariant();
     const button = this.querySelector('[data-add-to-cart]');
@@ -383,7 +417,12 @@ class SubscriptionBuilder extends HTMLElement {
         body: JSON.stringify({ items }),
       });
       if (!response.ok) throw new Error(String(response.status));
-      window.location.href = this.dataset.cartUrl || '/cart';
+      if (!(await this.#openCartDrawer(items))) {
+        window.location.href = this.dataset.cartUrl || '/cart';
+        return;
+      }
+      button.disabled = false;
+      button.textContent = button.dataset.label || '';
     } catch {
       this.#showError(this.dataset.textError || '');
       button.disabled = false;
