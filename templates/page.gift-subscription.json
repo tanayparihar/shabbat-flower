@@ -162,7 +162,7 @@
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": false,
+        "toggle_overlay": true,
         "overlay_color": "#1c1a1899",
         "overlay_style": "gradient",
         "gradient_direction": "to right",
