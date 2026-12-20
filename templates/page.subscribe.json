@@ -201,7 +201,8 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 90
+        "padding-block-end": 90,
+        "image_1_mobile": "shopify://shop_images/subscribe.webp"
       }
     },
     "club_intro": {

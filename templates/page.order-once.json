@@ -15,7 +15,7 @@
         "hero_heading": {
           "type": "text",
           "settings": {
-            "text": "<h1>For the table<br/>that has a reason<br/>For the person that<br/>deserves it</h1>",
+            "text": "<h1>For the table<br/>that has a reason</h1>",
             "width": "100%",
             "max_width": "none",
             "alignment": "left",
@@ -28,7 +28,7 @@
             "wrap": "pretty",
             "italic": false,
             "max_lines": "0",
-            "text_color": "{{ settings.color_palette.color5 }}",
+            "text_color": "{{ settings.color_palette.color1 }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -55,11 +55,38 @@
             "wrap": "balance",
             "italic": false,
             "max_lines": "0",
-            "text_color": "{{ settings.color_palette.color5 }}",
+            "text_color": "{{ settings.color_palette.foreground }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
-            "padding-block-start": 32,
+            "padding-block-start": 48,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "hero_subheading": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>For the person that deserves it</h2>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "italic": false,
+            "max_lines": "0",
+            "text_color": "{{ settings.color_palette.color1 }}",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
@@ -69,17 +96,19 @@
       },
       "block_order": [
         "hero_heading",
+        "hero_subheading",
         "hero_note"
       ],
       "custom_css": [
         "@media (max-width: 1199px) {.hero__container {padding-block: 0; } .hero__content-wrapper {padding-block: 2.5rem 1.5rem; } [class*=\"_note\"] {padding-block-start: 1rem; } [class*=\"_note\"] > * {font-size: 1.125rem; }}",
         "@media (min-width: 810px) and (max-width: 1199px) {.hero {min-height: 395px; }}",
-        "@media (max-width: 809px) {.hero {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; } [class*=\"_note\"] {padding-block-start: 3rem; } .h1 > * {font-size: min(2.5rem, 10.2vw); }}"
+        "@media (max-width: 809px) {.hero {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; } [class*=\"_note\"] {padding-block-start: 3rem; } .h1 > * {font-size: min(2.5rem, 10.2vw); }}",
+        "@media (min-width: 1200px) {[class*=\"_subheading\"] > * {font-size: 3rem; }}"
       ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/hero_Order_Once_darkened.jpg",
+        "image_1": "shopify://shop_images/Order_Once_hero_darkened.jpg",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
@@ -110,7 +139,8 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 56
+        "padding-block-end": 56,
+        "image_1_mobile": "shopify://shop_images/home.webp"
       }
     },
     "compositions": {
@@ -558,7 +588,7 @@
                 "zone_1_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Beverly Hills (90211, 90212), West Hollywood, Mid-City, Miracle Mile, Pico-Robertson, Beverlywood, Century City and nearby</p>",
+                    "text": "<p>West LA, Beverly Hills, 90035 area, Pico Robertson, Beverlywood.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -686,7 +716,7 @@
                 "zone_2_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Beverly Hills (90210), West LA, Westwood, Culver City, Mar Vista, Laurel Canyon, central Santa Monica and nearby</p>",
+                    "text": "<p>Culver City, Mar Vista, Santa Monica, Century City, Westwood.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -814,7 +844,7 @@
                 "zone_3_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Bel Air, Brentwood, north Santa Monica and Ocean Park</p>",
+                    "text": "<p>Bel Air, Brentwood.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -942,7 +972,7 @@
                 "zone_4_areas": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Studio City, Sherman Oaks, Encino, Valley Village and nearby</p>",
+                    "text": "<p>Studio City, Sherman Oaks, Encino.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -984,7 +1014,7 @@
         "delivery_note": {
           "type": "text",
           "settings": {
-            "text": "<p>Delivery days: Friday and Monday. Please order at least 3 days in advance.</p>",
+            "text": "<p>Delivery days: Friday and Monday. Minimum 3 days notice.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",
@@ -1062,7 +1092,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 28,
+            "gap": 16,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -1084,10 +1114,37 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "oneg_eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>In collaboration with Oneg</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "center",
+                "type_preset": "h6",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "italic": false,
+                "max_lines": "0",
+                "text_color": "{{ settings.color_palette.color3 }}",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "oneg_heading": {
               "type": "text",
               "settings": {
-                "text": "<h2>Complete your Friday table<br/>With Oneg collab</h2>",
+                "text": "<h2>Complete your Friday table</h2>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "center",
@@ -1110,10 +1167,39 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "oneg_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Handmade ritual pieces from Oneg Home, to style your Shabbat table alongside your flowers.<br/>Oneg items ship separately from New York, independent of the flower delivery.</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "center",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "italic": false,
+                "max_lines": "0",
+                "text_color": "{{ settings.color_palette.foreground }}",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
-            "oneg_heading"
+            "oneg_eyebrow",
+            "oneg_heading",
+            "oneg_text"
           ]
         },
         "static-product-card": {
@@ -1121,16 +1207,16 @@
           "static": true,
           "settings": {
             "product_card_gap": 8,
-            "background_color": "",
-            "border": "solid",
-            "border_width": 2,
+            "background_color": "{{ settings.color_palette.color5 }}",
+            "border": "none",
+            "border_width": 1,
             "border_opacity": 100,
-            "border_color": "{{ settings.color_palette.color4 }}",
+            "border_color": "",
             "border_radius": 8,
-            "padding-block-start": 16,
-            "padding-block-end": 16,
-            "padding-inline-start": 16,
-            "padding-inline-end": 16
+            "padding-block-start": 0,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "card_image": {
@@ -1141,7 +1227,7 @@
                 "border_width": 1,
                 "border_opacity": 100,
                 "border_color": "",
-                "border_radius": 8,
+                "border_radius": 12,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -1169,8 +1255,8 @@
                 "corner_radius": 0,
                 "padding-block-start": 12,
                 "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
               },
               "blocks": {}
             },
@@ -1192,21 +1278,21 @@
                 "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
               },
               "blocks": {}
             },
             "card_button": {
               "type": "product-button",
               "settings": {
-                "label": "Add",
+                "label": "Add to order →",
                 "action": "add",
-                "style_class": "button",
+                "style_class": "link",
                 "padding-block-start": 12,
                 "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
               },
               "blocks": {}
             }
@@ -1239,74 +1325,9 @@
         "carousel_contained": false,
         "section_width": "page-width",
         "horizontal_alignment": "center",
-        "gap": 60,
-        "background_color": "{{ settings.color_palette.background }}",
+        "gap": 40,
+        "background_color": "{{ settings.color_palette.color4 }}",
         "padding-block-start": 100,
-        "padding-block-end": 0
-      }
-    },
-    "friday_table_note": {
-      "type": "section",
-      "blocks": {
-        "oneg_note": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Oneg items ship separately from New York, independent of the flower delivery.</p>",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "balance",
-            "italic": false,
-            "max_lines": "0",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "oneg_note"
-      ],
-      "name": "Oneg shipping note",
-      "settings": {
-        "anchor_id": "",
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 0,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 48,
         "padding-block-end": 100
       }
     },
@@ -1337,12 +1358,13 @@
         "label": "Nefesh Jardin",
         "heading": "Personal message on Joanne’s cards",
         "text": "<p>Nefesh Jardin is Joanne’s own creation, inspired by her background and her floristry. Add a personal message on a botanical art card by Joanne to any order.</p>",
-        "link_label": "Visit the Nefesh Jardin shop",
+        "link_label": "Visit the NefeshJardin shop",
         "link": "",
         "layout": "side",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
-        "padding_end": 100
+        "padding_end": 100,
+        "icon": "shopify://shop_images/Nefesh_Jardin_logo.svg"
       }
     },
     "flower_care": {
@@ -2008,7 +2030,6 @@
     "compositions",
     "delivery",
     "friday_table",
-    "friday_table_note",
     "nefesh",
     "flower_care",
     "reviews_RbxxiE",

@@ -28,7 +28,7 @@
             "wrap": "pretty",
             "italic": false,
             "max_lines": "0",
-            "text_color": "{{ settings.color_palette.color1 }}",
+            "text_color": "{{ settings.color_palette.color5 }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -162,7 +162,7 @@
         "image_1": "shopify://shop_images/hero_Consultations.png",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
+        "custom_mobile_media": true,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
         "link": "",
@@ -190,7 +190,8 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 90
+        "padding-block-end": 90,
+        "image_1_mobile": "shopify://shop_images/consultations.webp"
       }
     },
     "intro": {
