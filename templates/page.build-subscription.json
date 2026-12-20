@@ -34,8 +34,8 @@
         "colores": {
           "type": "collection",
           "settings": {
-            "product": "alma",
-            "title": "Alma",
+            "product": "colores-de-temporada",
+            "title": "Colores de Temporada",
             "tagline": "Seasonal colour, chosen by Joanne.",
             "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_1.jpg"
           }
@@ -43,8 +43,8 @@
         "lavan": {
           "type": "collection",
           "settings": {
-            "product": "lev",
-            "title": "Lev",
+            "product": "lavan",
+            "title": "Laven",
             "tagline": "White flowers, arranged with intention.",
             "image": "shopify://shop_images/Lavan_abundant_Centerpiece_1.jpg"
           }
