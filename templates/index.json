@@ -508,7 +508,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Order once",
-                            "link": "shopify://pages/order-once",
+                            "link": "shopify://products/colores-de-temporada",
                             "open_in_new_tab": false,
                             "style_class": "button-secondary",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -786,7 +786,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Order once",
-                            "link": "shopify://pages/order-once",
+                            "link": "shopify://products/lavan",
                             "open_in_new_tab": false,
                             "style_class": "button-secondary",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
