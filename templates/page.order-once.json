@@ -100,10 +100,10 @@
         "hero_note"
       ],
       "custom_css": [
-        "@media (max-width: 1199px) {.hero__container {padding-block: 0; } .hero__content-wrapper {padding-block: 2.5rem 1.5rem; } [class*=\"_note\"] {padding-block-start: 1rem; } [class*=\"_note\"] > * {font-size: 1.125rem; }}",
-        "@media (min-width: 810px) and (max-width: 1199px) {.hero {min-height: 395px; }}",
-        "@media (max-width: 809px) {.hero {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; } [class*=\"_note\"] {padding-block-start: 3rem; } .h1 > * {font-size: min(2.5rem, 10.2vw); }}",
-        "@media (min-width: 1200px) {[class*=\"_subheading\"] > * {font-size: 3rem; }}"
+        "@media (width<=1199px){.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 1.5rem}[class*=_note]{padding-block-start:1rem}[class*=_note]>*{font-size:1.125rem}}",
+        "@media (810px<=width<=1199px){.hero{min-height:395px}}",
+        "@media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*=_note]{padding-block-start:3rem}.h1>*{font-size:min(2.5rem,10.2vw)}}",
+        "@media (width>=1200px){[class*=_subheading]>*{font-size:3rem}}"
       ],
       "name": "t:names.hero",
       "settings": {
