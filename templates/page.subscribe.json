@@ -162,11 +162,6 @@
         "hero_actions",
         "hero_note"
       ],
-      "custom_css": [
-        "@media (max-width: 1199px) {.hero__container {padding-block: 0; } .hero__content-wrapper {padding-block: 2.5rem 2rem; } [class*=\"_subtext\"] > * {font-size: 1.25rem; }}",
-        "@media (min-width: 810px) and (max-width: 1199px) {.hero, .hero__container {min-height: 400px; }}",
-        "@media (max-width: 809px) {.hero, .hero__container {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; } [class*=\"_subtext\"] > * {font-size: 1.125rem; } .h1 > * {font-size: min(2.5rem, 9.2vw); }}"
-      ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -320,11 +315,6 @@
       },
       "block_order": [
         "club_content"
-      ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}",
-        "@media (max-width: 1199px) {[class*=\"_statement\"] > * {font-size: 1.25rem; }}",
-        "@media (max-width: 809px) {[class*=\"_statement\"] > * {font-size: 1.125rem; }}"
       ],
       "name": "What is Shabbat Flowers Club",
       "settings": {
@@ -969,9 +959,6 @@
         "collections_cards",
         "collections_spacer"
       ],
-      "custom_css": [
-        "@media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}"
-      ],
       "name": "Collections",
       "settings": {
         "anchor_id": "",
@@ -1258,10 +1245,6 @@
       "block_order": [
         "gift_image",
         "gift_content"
-      ],
-      "custom_css": [
-        "@media (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem; } .section-content-wrapper > * {width: 100%; --size-style-width: 100%; } [class*=\"_quote\"] > * {font-size: 1.375rem; }}",
-        "@media (max-width: 809px) {[class*=\"_quote\"] > * {font-size: 1.25rem; }}"
       ],
       "name": "Gift subscription",
       "settings": {
@@ -1918,9 +1901,6 @@
         "faq_heading",
         "faq_list"
       ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}"
-      ],
       "name": "Questions answered",
       "settings": {
         "anchor_id": "",
@@ -2088,9 +2068,6 @@
         "cta_button",
         "cta_terms",
         "cta_order"
-      ],
-      "custom_css": [
-        "p a {color: var(--color-brand-raspberry);}"
       ],
       "name": "Closing banner",
       "settings": {

@@ -99,12 +99,6 @@
         "hero_subheading",
         "hero_note"
       ],
-      "custom_css": [
-        "@media (width<=1199px){.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 1.5rem}[class*=_note]{padding-block-start:1rem}[class*=_note]>*{font-size:1.125rem}}",
-        "@media (810px<=width<=1199px){.hero{min-height:395px}}",
-        "@media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*=_note]{padding-block-start:3rem}.h1>*{font-size:min(2.5rem,10.2vw)}}",
-        "@media (width>=1200px){[class*=_subheading]>*{font-size:3rem}}"
-      ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -394,10 +388,6 @@
       },
       "block_order": [
         "grid_link"
-      ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}",
-        "@media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}"
       ],
       "name": "Choose your composition",
       "settings": {
@@ -1044,9 +1034,6 @@
         "delivery_zones",
         "delivery_note"
       ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*=\"_zone_\"]) {flex-wrap: wrap; } [class*=\"_zone_\"].group-block {flex: 1 1 calc(50% - 20px); height: auto; } .group-block-content:has(> [class*=\"_zone_\"]) {align-items: stretch; }}"
-      ],
       "name": "Delivery information",
       "settings": {
         "anchor_id": "",
@@ -1305,10 +1292,6 @@
           ]
         }
       },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}",
-        "@media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}"
-      ],
       "name": "Complete your Friday table",
       "settings": {
         "collection": "collab-with-oneg",
@@ -1896,9 +1879,6 @@
       "block_order": [
         "faq_heading",
         "faq_list"
-      ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}"
       ],
       "name": "Questions answered",
       "settings": {

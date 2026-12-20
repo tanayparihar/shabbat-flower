@@ -1,0 +1,194 @@
+/*
+ * Section-level custom CSS, moved out of the theme editor's custom_css fields
+ * (Shopify limits those to 500 characters). Each block is scoped to one page
+ * template (body class .tpl-*) and one section (id ends in __<section key>).
+ * Uses native CSS nesting, same as the editor does.
+ */
+
+/* index.json */
+.tpl-index [id$="__hero_jVaWmY"] {
+  @media screen and (max-width: 1199px) {.hero, .hero__container {min-height: 70svh; } .text-block.custom > * {font-size: 1.25rem; }}
+  @media screen and (max-width: 809px) {.hero, .hero__container {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; padding-block-start: 0; } .text-block.custom > * {font-size: 1.125rem; } .text-block.h1 > * {font-size: min(2.5rem, 9.2vw); }}
+}
+.tpl-index [id$="__collections"] {
+  @media screen and (max-width: 1199px) {.button, .button-secondary {padding-inline: 0.875rem; }}
+  @media screen and (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}
+}
+.tpl-index [id$="__weekly_message"] {
+  @media screen and (max-width: 1199px) {.text-block > * {font-size: 1.875rem; }}
+  @media screen and (max-width: 809px) {.text-block > * {font-size: 1.5rem; }}
+}
+.tpl-index [id$="__gift_subscription"] {
+  @media screen and (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem; } .section-content-wrapper > * {width: 100%; --size-style-width: 100%; }}
+}
+.tpl-index [id$="__order_once"] {
+  @media screen and (max-width: 1199px) {.resource-list__carousel .resource-list__slide {width: calc((100% - 48px) / 3); }}
+  @media screen and (max-width: 749px) {.resource-list__carousel .resource-list__slide {width: 70%; }}
+}
+.tpl-index [id$="__joanne_story"] {
+  @media screen and (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem; } .section-content-wrapper > * {width: 100%; --size-style-width: 100%; }}
+}
+
+/* page.about.json */
+.tpl-page-about [id$="__about_story"] {
+  p{margin-bottom:0;line-height:1.7}
+  p+p{margin-top:2rem}
+  [class*=_text]>p{line-height:1.3}
+  @media (min-width:750px) and (max-width:1199px){.layout-panel-flex--row{flex-direction:column;align-items:stretch;gap:2.5rem}.image-block{width:30rem;align-self:center}}
+  @media (max-width:1199px){[class*=_content]>div{gap:5rem}[class*=_text]>p{font-size:1.5rem}}
+  @media (max-width:809px){[class*=_content]>div{gap:3.75rem}.custom>*{font-size:1.125rem}[class*=_text]>p{font-size:1.3rem}}
+}
+
+/* page.consultations.json */
+.tpl-page-consultations [id$="__hero"] {
+  @media (width<=809px) {
+    .hero {min-height: 80svh;}
+    .hero__content-wrapper {justify-content: flex-start; padding-block-start: 2.5rem;}
+    .overlay {background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-paper) 94%, transparent) 0%, color-mix(in srgb, var(--color-brand-paper) 80%, transparent) 22%, transparent 90%);}
+    [class*="_hero_heading"] * {color: var(--color-brand-forest);}
+    .hero .button {font-size: 0.8125rem; letter-spacing: 0.08em; padding: 0.75rem 1.25rem; min-height: 0;}
+    [class*="_hero_actions"] {gap: 0.75rem;}
+  }
+}
+.tpl-page-consultations [id$="__intro"] {
+  [class*="__ws_"] {max-width: 47rem; margin-inline: auto;}
+  [class*="__ws_statement"] {max-width: 56rem;}
+  @media (max-width: 1199px) {[class*="__ws_statement"] > * {font-size: 1.75rem; }}
+  @media (max-width: 809px) {[class*="__ws_statement"] > * {font-size: 1.375rem; }}
+}
+.tpl-page-consultations [id$="__free_call"] {
+  @media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}
+}
+.tpl-page-consultations [id$="__booking"] {
+  @media (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}
+  .custom-liquid,.custom-liquid p {text-align: center;}
+  .custom-liquid a {color: var(--color-brand-raspberry);}
+}
+.tpl-page-consultations [id$="__online"] {
+  @media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}
+}
+.tpl-page-consultations [id$="__full_project"] {
+  @media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}
+}
+.tpl-page-consultations [id$="__faq"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}
+}
+
+/* page.gift-subscription.json */
+.tpl-page-gift-subscription [id$="__hero"] {
+  @media (max-width:1199px){.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 2rem}[class*="_subtext"]{padding-block-start:1.5rem}[class*="_subtext"]>*{font-size:1.25rem}}
+  @media (min-width:810px) and (max-width:1199px){.hero{min-height:395px}.hero__content-wrapper{justify-content:center}}
+  @media (max-width:809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*="_subtext"]>*{font-size:1.125rem}.h1>*{font-size:2.5rem}}
+}
+.tpl-page-gift-subscription [id$="__club_intro"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}
+  @media (max-width: 1199px) {[class*="_statement"] > * {font-size: 1.25rem; }}
+  @media (max-width: 809px) {[class*="_statement"] > * {font-size: 1.125rem; }}
+}
+.tpl-page-gift-subscription [id$="__collections"] {
+  @media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}
+}
+.tpl-page-gift-subscription [id$="__friday_table"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
+}
+.tpl-page-gift-subscription [id$="__faq"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}
+}
+
+/* page.order-once.json */
+.tpl-page-order-once [id$="__hero"] {
+  @media (width<=1199px){.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 1.5rem}[class*=_note]{padding-block-start:1rem}[class*=_note]>*{font-size:1.125rem}}
+  @media (810px<=width<=1199px){.hero{min-height:395px}}
+  @media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*=_note]{padding-block-start:3rem}.h1>*{font-size:min(2.5rem,10.2vw)}}
+  @media (width>=1200px){[class*=_subheading]>*{font-size:3rem}}
+}
+.tpl-page-order-once [id$="__compositions"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
+}
+.tpl-page-order-once [id$="__delivery"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*="_zone_"]) {flex-wrap: wrap; } [class*="_zone_"].group-block {flex: 1 1 calc(50% - 20px); height: auto; } .group-block-content:has(> [class*="_zone_"]) {align-items: stretch; }}
+}
+.tpl-page-order-once [id$="__friday_table"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
+}
+.tpl-page-order-once [id$="__faq"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}
+}
+
+/* page.subscribe.json */
+.tpl-page-subscribe [id$="__hero"] {
+  @media (max-width: 1199px) {.hero__container {padding-block: 0; } .hero__content-wrapper {padding-block: 2.5rem 2rem; } [class*="_subtext"] > * {font-size: 1.25rem; }}
+  @media (min-width: 810px) and (max-width: 1199px) {.hero, .hero__container {min-height: 400px; }}
+  @media (max-width: 809px) {.hero, .hero__container {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; } [class*="_subtext"] > * {font-size: 1.125rem; } .h1 > * {font-size: min(2.5rem, 9.2vw); }}
+}
+.tpl-page-subscribe [id$="__club_intro"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}
+  @media (max-width: 1199px) {[class*="_statement"] > * {font-size: 1.25rem; }}
+  @media (max-width: 809px) {[class*="_statement"] > * {font-size: 1.125rem; }}
+}
+.tpl-page-subscribe [id$="__collections"] {
+  @media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}
+}
+.tpl-page-subscribe [id$="__gift_callout"] {
+  @media (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem; } .section-content-wrapper > * {width: 100%; --size-style-width: 100%; } [class*="_quote"] > * {font-size: 1.375rem; }}
+  @media (max-width: 809px) {[class*="_quote"] > * {font-size: 1.25rem; }}
+}
+.tpl-page-subscribe [id$="__faq"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}
+}
+.tpl-page-subscribe [id$="__closing_cta"] {
+  p a {color: var(--color-brand-raspberry);}
+}
+
+/* page.workshops.json */
+.tpl-page-workshops [id$="__hero"] {
+  @media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start;padding-block-start:2.5rem}}
+}
+.tpl-page-workshops [id$="__intro"] {
+  [class*=__ws_] {max-width: 47rem; margin-inline: auto;}
+  [class*=__ws_statement] {max-width: 56rem;}
+  @media (max-width: 1199px) {[class*=__ws_statement] > * {font-size: 1.75rem;}}
+  @media (max-width: 809px) {[class*=__ws_statement] > * {font-size: 1.375rem;}}
+}
+.tpl-page-workshops [id$="__workshops"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column;} .image-block {--size-style-width: 100%; width: 100%;} .group-block-content:has(> .group-block ~ .group-block ~ .group-block) {display: grid; grid-template-columns: 1fr 1fr;}}
+}
+.tpl-page-workshops [id$="__floral_bar"] {
+  [class*=__fb_body] {max-width: 47rem; margin-inline: auto;}
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}
+  @media (min-width: 750px) {.image-block {flex: var(--ratio) 1 0; min-width: 0;}}
+}
+.tpl-page-workshops [id$="__faq"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}
+}
+.tpl-page-workshops [id$="__closing_cta"] {
+  [class*=__end_title] {max-width: 48rem; margin-inline: auto;}
+}
+.tpl-page-workshops [id$="__workshop_details"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column;} .image-block {--size-style-width: 100%; width: 100%;} .group-block-content:has(> .group-block ~ .group-block ~ .group-block) {display: grid; grid-template-columns: 1fr 1fr;}}
+}
+
+/* product.consultation.json */
+.tpl-product-consultation [id$="__main"] {
+  quantity-selector-component,.accelerated-checkout-block,.add-to-cart-icon{display:none}
+  .product-form-buttons{gap:0;text-align:start}
+  .product-form-buttons .add-to-cart-button{flex:0 0 auto;width:auto}
+}
+
+/* product.json */
+.tpl-product [id$="__main"] {
+  quantity-selector-component,.accelerated-checkout-block,.add-to-cart-icon {display: none;}
+  .product-form-buttons .add-to-cart-button {flex: 0 0 auto; width: auto;}
+  .product-form-buttons {gap: 0;}
+  @media (max-width: 749px) {media-gallery {padding: 20px 20px 0; }}
+}
+.tpl-product [id$="__friday_table"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
+}
+.tpl-product [id$="__delivery"] {
+  @media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*="_zone_"]) {flex-wrap: wrap; } [class*="_zone_"].group-block {flex: 1 1 calc(50% - 20px); height: auto; } .group-block-content:has(> [class*="_zone_"]) {align-items: stretch; }}
+}

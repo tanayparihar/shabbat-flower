@@ -501,12 +501,6 @@
           ]
         }
       },
-      "custom_css": [
-        "quantity-selector-component,.accelerated-checkout-block,.add-to-cart-icon {display: none;}",
-        ".product-form-buttons .add-to-cart-button {flex: 0 0 auto; width: auto;}",
-        ".product-form-buttons {gap: 0;}",
-        "@media (max-width: 749px) {media-gallery {padding: 20px 20px 0; }}"
-      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -690,10 +684,6 @@
           ]
         }
       },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}",
-        "@media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}"
-      ],
       "name": "Complete your Friday table",
       "settings": {
         "collection": "oneg",
@@ -1403,9 +1393,6 @@
         "delivery_heading",
         "delivery_zones",
         "delivery_note"
-      ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*=\"_zone_\"]) {flex-wrap: wrap; } [class*=\"_zone_\"].group-block {flex: 1 1 calc(50% - 20px); height: auto; } .group-block-content:has(> [class*=\"_zone_\"]) {align-items: stretch; }}"
       ],
       "name": "Delivery information",
       "settings": {

@@ -154,10 +154,7 @@
         "media_position_y": 50,
         "text_above_media_on_mobile": false,
         "image_1_mobile": "shopify://shop_images/workshop.webp"
-      },
-      "custom_css": [
-        "@media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start;padding-block-start:2.5rem}}"
-      ]
+      }
     },
     "intro": {
       "type": "section",
@@ -249,12 +246,6 @@
       "block_order": [
         "ws_statement",
         "ws_intro"
-      ],
-      "custom_css": [
-        "[class*=__ws_] {max-width: 47rem; margin-inline: auto;}",
-        "[class*=__ws_statement] {max-width: 56rem;}",
-        "@media (max-width: 1199px) {[class*=__ws_statement] > * {font-size: 1.75rem;}}",
-        "@media (max-width: 809px) {[class*=__ws_statement] > * {font-size: 1.375rem;}}"
       ]
     },
     "workshops": {
@@ -443,9 +434,6 @@
       },
       "block_order": [
         "ws_top"
-      ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column;} .image-block {--size-style-width: 100%; width: 100%;} .group-block-content:has(> .group-block ~ .group-block ~ .group-block) {display: grid; grid-template-columns: 1fr 1fr;}}"
       ]
     },
     "floral_bar": {
@@ -1187,11 +1175,6 @@
         "fb_options",
         "fb_details",
         "fb_button"
-      ],
-      "custom_css": [
-        "[class*=__fb_body] {max-width: 47rem; margin-inline: auto;}",
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}",
-        "@media (min-width: 750px) {.image-block {flex: var(--ratio) 1 0; min-width: 0;}}"
       ]
     },
     "enquiry_forms": {
@@ -1681,10 +1664,7 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}"
-      ]
+      }
     },
     "events": {
       "type": "photo-strip",
@@ -1818,9 +1798,6 @@
       "block_order": [
         "end_title",
         "end_button"
-      ],
-      "custom_css": [
-        "[class*=__end_title] {max-width: 48rem; margin-inline: auto;}"
       ]
     },
     "workshop_options": {
@@ -2274,9 +2251,6 @@
       "block_order": [
         "ws_details",
         "ws_button"
-      ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column;} .image-block {--size-style-width: 100%; width: 100%;} .group-block-content:has(> .group-block ~ .group-block ~ .group-block) {display: grid; grid-template-columns: 1fr 1fr;}}"
       ]
     }
   },

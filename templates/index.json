@@ -153,10 +153,6 @@
         "hero_subtext",
         "hero_actions"
       ],
-      "custom_css": [
-        "@media screen and (max-width: 1199px) {.hero, .hero__container {min-height: 70svh; } .text-block.custom > * {font-size: 1.25rem; }}",
-        "@media screen and (max-width: 809px) {.hero, .hero__container {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; padding-block-start: 0; } .text-block.custom > * {font-size: 1.125rem; } .text-block.h1 > * {font-size: min(2.5rem, 9.2vw); }}"
-      ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -845,10 +841,6 @@
         "collections_cards",
         "collections_spacer"
       ],
-      "custom_css": [
-        "@media screen and (max-width: 1199px) {.button, .button-secondary {padding-inline: 0.875rem; }}",
-        "@media screen and (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}"
-      ],
       "name": "Collections",
       "settings": {
         "anchor_id": "",
@@ -966,10 +958,6 @@
       },
       "block_order": [
         "weekly_text"
-      ],
-      "custom_css": [
-        "@media screen and (max-width: 1199px) {.text-block > * {font-size: 1.875rem; }}",
-        "@media screen and (max-width: 809px) {.text-block > * {font-size: 1.5rem; }}"
       ],
       "name": "Weekly message",
       "settings": {
@@ -1168,9 +1156,6 @@
       "block_order": [
         "gift_image",
         "gift_content"
-      ],
-      "custom_css": [
-        "@media screen and (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem; } .section-content-wrapper > * {width: 100%; --size-style-width: 100%; }}"
       ],
       "name": "Gift subscription",
       "settings": {
@@ -1474,10 +1459,6 @@
         "order_quote",
         "order_oneg"
       ],
-      "custom_css": [
-        "@media screen and (max-width: 1199px) {.resource-list__carousel .resource-list__slide {width: calc((100% - 48px) / 3); }}",
-        "@media screen and (max-width: 749px) {.resource-list__carousel .resource-list__slide {width: 70%; }}"
-      ],
       "name": "Order once flowers",
       "settings": {
         "collection": "collab-with-oneg",
@@ -1686,9 +1667,6 @@
       "block_order": [
         "joanne_image",
         "joanne_content"
-      ],
-      "custom_css": [
-        "@media screen and (max-width: 1199px) {.section-content-wrapper {flex-direction: column; align-items: stretch; gap: 3rem; } .section-content-wrapper > * {width: 100%; --size-style-width: 100%; }}"
       ],
       "name": "Joanne story",
       "settings": {

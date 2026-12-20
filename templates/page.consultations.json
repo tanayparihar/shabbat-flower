@@ -153,9 +153,6 @@
         "hero_subtext",
         "hero_actions"
       ],
-      "custom_css": [
-        "@media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start;padding-block-start:2.5rem}}"
-      ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -227,12 +224,6 @@
       },
       "block_order": [
         "ws_statement"
-      ],
-      "custom_css": [
-        "[class*=\"__ws_\"] {max-width: 47rem; margin-inline: auto;}",
-        "[class*=\"__ws_statement\"] {max-width: 56rem;}",
-        "@media (max-width: 1199px) {[class*=\"__ws_statement\"] > * {font-size: 1.75rem; }}",
-        "@media (max-width: 809px) {[class*=\"__ws_statement\"] > * {font-size: 1.375rem; }}"
       ],
       "name": "Introduction",
       "settings": {
@@ -590,9 +581,6 @@
       "block_order": [
         "call_row"
       ],
-      "custom_css": [
-        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}"
-      ],
       "name": "Free 20-minute call",
       "settings": {
         "anchor_id": "free-call",
@@ -837,11 +825,6 @@
       "block_order": [
         "book_head",
         "book_card"
-      ],
-      "custom_css": [
-        "@media (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}",
-        ".custom-liquid,.custom-liquid p {text-align: center;}",
-        ".custom-liquid a {color: var(--color-brand-raspberry);}"
       ],
       "name": "Book your free call",
       "settings": {
@@ -1199,9 +1182,6 @@
       "block_order": [
         "online_row"
       ],
-      "custom_css": [
-        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}"
-      ],
       "name": "Online consultation",
       "settings": {
         "anchor_id": "online-consultation",
@@ -1557,9 +1537,6 @@
       },
       "block_order": [
         "project_row"
-      ],
-      "custom_css": [
-        "@media (max-width: 1199px) {.group-block-content:has(> .image-block) {flex-direction: column-reverse; align-items: stretch; gap: 2rem; } .image-block {--size-style-width: 100%; --size-style-width-mobile: 100%; width: 100%; }}"
       ],
       "name": "Full project",
       "settings": {
@@ -1978,9 +1955,6 @@
       "block_order": [
         "faq_heading",
         "faq_list"
-      ],
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}"
       ],
       "name": "Questions answered",
       "settings": {

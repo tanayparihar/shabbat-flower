@@ -352,12 +352,7 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "custom_css": [
-        "quantity-selector-component,.accelerated-checkout-block,.add-to-cart-icon{display:none}",
-        ".product-form-buttons{gap:0;text-align:start}",
-        ".product-form-buttons .add-to-cart-button{flex:0 0 auto;width:auto}"
-      ]
+      }
     }
   },
   "order": [
