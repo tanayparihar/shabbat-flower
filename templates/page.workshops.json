@@ -140,7 +140,7 @@
         "section_height": "custom",
         "section_height_custom": 85,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
+        "toggle_overlay": false,
         "overlay_color": "#12121266",
         "overlay_style": "gradient",
         "gradient_direction": "to bottom",
@@ -154,8 +154,7 @@
         "text_above_media_on_mobile": true
       },
       "custom_css": [
-        ".overlay.overlay--gradient {background: linear-gradient(90deg,rgb(var(--color-background-rgb)/.95),rgb(var(--color-background-rgb)/.85) 34%,transparent 72%);}",
-        "@media (max-width: 749px), (orientation: portrait) and (max-width: 1100px) {.overlay {display: none;} .hero--text-above-mobile .hero__media-grid {aspect-ratio: 3/2;}}"
+        "@media (max-width: 749px), (orientation: portrait) and (max-width: 1100px) {.hero--text-above-mobile .hero__media-grid {aspect-ratio: 3/2;}}"
       ]
     },
     "intro": {
