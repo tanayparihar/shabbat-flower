@@ -1712,13 +1712,27 @@
           "settings": {
             "image": "shopify://shop_images/workshops_carousel_4.jpg"
           }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/workshops_carousel_5.jpg"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/workshops_carousel_6.jpg"
+          }
         }
       },
       "block_order": [
         "photo_1",
         "photo_2",
         "photo_3",
-        "photo_4"
+        "photo_4",
+        "photo_5",
+        "photo_6"
       ],
       "name": "Recent events",
       "settings": {

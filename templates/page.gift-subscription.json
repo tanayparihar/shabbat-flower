@@ -996,7 +996,7 @@
         "step_delivery": {
           "type": "step",
           "settings": {
-            "icon": "shopify://shop_images/Membership_Benefits_NJ_card_set.svg",
+            "icon": "shopify://shop_images/HIW_step4_arriving.svg",
             "title": "Add a personal message",
             "description": "Pick craft paper or a botanical art card by Joanne."
           }
@@ -1066,7 +1066,7 @@
         "benefit_4"
       ],
       "settings": {
-        "image": "shopify://shop_images/subscriber_benefits_porch.png",
+        "image": "shopify://shop_images/subscription_gift_image.jpg",
         "heading": "What you get as a subscriber",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
@@ -1097,7 +1097,7 @@
       ],
       "name": "Nefesh Jardin cards",
       "settings": {
-        "icon": "shopify://shop_images/Nefesh_Jardin_icon_70947b52-6806-4ebe-882d-5bbc63d2b2c2.svg",
+        "icon": "shopify://shop_images/Nefesh_Jardin_logo.svg",
         "label": "Nefesh Jardin",
         "heading": "What is Nefesh Jardin",
         "text": "<p>Joanne’s own creation, inspired by her background and her floristry.</p>",
@@ -1119,7 +1119,7 @@
             "vertical_on_mobile": false,
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 28,
+            "gap": 16,
             "width": "fill",
             "height": "fit",
             "background_media": "none",
@@ -1156,10 +1156,66 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "oneg_eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>In collaboration with Oneg</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "center",
+                "type_preset": "h6",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "italic": false,
+                "max_lines": "0",
+                "text_color": "{{ settings.color_palette.color3 }}",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "oneg_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Handmade ritual pieces from Oneg Home, to style your Shabbat table alongside your flowers.<br/>Oneg items ship separately from New York, independent of the flower delivery.</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "center",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "italic": false,
+                "max_lines": "0",
+                "text_color": "{{ settings.color_palette.foreground }}",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
-            "oneg_heading"
+            "oneg_eyebrow",
+            "oneg_heading",
+            "oneg_text"
           ]
         },
         "static-product-card": {

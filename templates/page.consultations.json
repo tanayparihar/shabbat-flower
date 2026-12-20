@@ -112,9 +112,9 @@
                 "link": "#book-call",
                 "open_in_new_tab": false,
                 "style_class": "button",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
+                "custom_button_background": "{{ settings.color_palette.color3 }}",
+                "custom_button_text": "{{ settings.color_palette.color5 }}",
+                "custom_button_border": "{{ settings.color_palette.color3 }}",
                 "link_text_color": "",
                 "width": "fit-content",
                 "custom_width": 100,
@@ -129,10 +129,10 @@
                 "label": "See consultation options",
                 "link": "#free-call",
                 "open_in_new_tab": false,
-                "style_class": "button-secondary",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
+                "style_class": "button",
+                "custom_button_background": "{{ settings.color_palette.color3 }}",
+                "custom_button_text": "{{ settings.color_palette.color5 }}",
+                "custom_button_border": "{{ settings.color_palette.color3 }}",
                 "link_text_color": "",
                 "width": "fit-content",
                 "custom_width": 100,
@@ -2039,13 +2039,20 @@
           "settings": {
             "image": "shopify://shop_images/consultations_carousel5.jpg"
           }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Consultations_carousel_4.JPG"
+          }
         }
       },
       "block_order": [
         "photo_1",
         "photo_2",
         "photo_3",
-        "photo_4"
+        "photo_4",
+        "photo_5"
       ],
       "name": "Recent events",
       "settings": {
