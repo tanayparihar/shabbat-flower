@@ -1332,7 +1332,7 @@
         "section_width": "page-width",
         "horizontal_alignment": "center",
         "gap": 60,
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "padding-block-start": 100,
         "padding-block-end": 0
       },
@@ -1999,7 +1999,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,

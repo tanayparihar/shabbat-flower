@@ -1401,7 +1401,7 @@
             "card_image": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -1411,17 +1411,6 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "card_type": {
-              "type": "product-type",
-              "settings": {
-                "text_color": "{{ settings.color_palette.color3 }}",
-                "padding-block-start": 20,
-                "padding-block-end": 0,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20
               },
               "blocks": {}
             },
@@ -1476,7 +1465,6 @@
           },
           "block_order": [
             "card_image",
-            "card_type",
             "card_title",
             "card_price"
           ]
