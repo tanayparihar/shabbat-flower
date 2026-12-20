@@ -109,7 +109,7 @@
               "type": "button",
               "settings": {
                 "label": "Book your free 20-minute call",
-                "link": "/pages/consultations#book-call",
+                "link": "#book-call",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -127,7 +127,7 @@
               "type": "button",
               "settings": {
                 "label": "See consultation options",
-                "link": "/pages/consultations#free-call",
+                "link": "#free-call",
                 "open_in_new_tab": false,
                 "style_class": "button-secondary",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -533,7 +533,7 @@
                   "type": "button",
                   "settings": {
                     "label": "Book your free call",
-                    "link": "/pages/consultations#book-call",
+                    "link": "#book-call",
                     "open_in_new_tab": false,
                     "style_class": "button",
                     "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -1501,7 +1501,7 @@
                   "type": "button",
                   "settings": {
                     "label": "Enquire about a full project",
-                    "link": "/pages/consultations#project-enquiry",
+                    "link": "#project-enquiry",
                     "open_in_new_tab": false,
                     "style_class": "button",
                     "custom_button_background": "{{ settings.color_palette.foreground }}",

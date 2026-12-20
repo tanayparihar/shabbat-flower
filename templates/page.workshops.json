@@ -1,11 +1,11 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
  */{
   "sections": {
     "hero": {
@@ -100,7 +100,7 @@
               "type": "button",
               "settings": {
                 "label": "Plan your workshop or flower bar",
-                "link": "/pages/workshops#plan",
+                "link": "#plan",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "width": "fit-content",
@@ -1171,7 +1171,7 @@
           "type": "button",
           "settings": {
             "label": "Enquire about a floral bar",
-            "link": "/pages/workshops#floral-bar-enquiry",
+            "link": "#floral-bar-enquiry",
             "open_in_new_tab": false,
             "style_class": "button",
             "width": "fit-content",
@@ -1791,7 +1791,7 @@
           "type": "button",
           "settings": {
             "label": "Plan your workshop",
-            "link": "/pages/workshops#plan",
+            "link": "#plan",
             "open_in_new_tab": false,
             "style_class": "button",
             "width": "fit-content",
@@ -2235,7 +2235,7 @@
           "type": "button",
           "settings": {
             "label": "Enquire about a workshop",
-            "link": "/pages/workshops#workshop-enquiry",
+            "link": "#workshop-enquiry",
             "open_in_new_tab": false,
             "style_class": "button",
             "width": "fit-content",
