@@ -608,6 +608,26 @@
     color: var(--color-brand-white);
   }
 
+  /* Long option lists (5 or more values, e.g. colours) do not fit one segmented bar: wrap them as separate pills */
+  .variant-picker--segmented .variant-option--buttons:has(label:nth-of-type(5)):not(:has(.variant-option__icon)) {
+    gap: 0.5rem;
+  }
+
+  .variant-picker--segmented
+    .variant-option--buttons:has(label:nth-of-type(5)):not(:has(.variant-option__icon))
+    .variant-option__button-label {
+    flex: 0 0 auto;
+    padding: 0;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .variant-picker--segmented
+    .variant-option--buttons:has(label:nth-of-type(5)):not(:has(.variant-option__icon))
+    .variant-option__button-label .variant-option__button-label__text {
+    padding: 0.625rem 1.125rem;
+  }
+
   .variant-picker--segmented .variant-option--buttons:has(.variant-option__icon) {
     column-gap: 0.625rem;
   }
