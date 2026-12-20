@@ -34,6 +34,7 @@ class SubscriptionBuilder extends HTMLElement {
     this.addEventListener('input', this.#onInput);
     this.querySelector('[data-add-to-cart]')?.addEventListener('click', () => this.#addToCart());
 
+    this.#selectCollectionFromUrl();
     this.#render();
     if (this.dataset.textZipBlocked) {
       this.zipVerified = false;
@@ -95,6 +96,18 @@ class SubscriptionBuilder extends HTMLElement {
 
   get product() {
     return this.products[this.state.product];
+  }
+
+  /** Pre-selects the collection named in the link, e.g. ?collection=lavan. */
+  #selectCollectionFromUrl() {
+    const handle = new URLSearchParams(window.location.search).get('collection');
+    if (!handle) return;
+    const radio = Array.from(this.querySelectorAll('input[name$="-collection"]')).find(
+      (input) => input instanceof HTMLInputElement && input.dataset.handle === handle
+    );
+    if (!(radio instanceof HTMLInputElement)) return;
+    radio.checked = true;
+    this.state.product = Number(radio.value);
   }
 
   /** @param {Event} event */

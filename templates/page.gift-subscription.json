@@ -433,7 +433,7 @@
                   "type": "image",
                   "settings": {
                     "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_3.jpg",
-                    "link": "/pages/build-gift",
+                    "link": "/pages/build-gift?collection=colores-de-temporada#build-gift",
                     "image_ratio": "adapt",
                     "screen_height": 0,
                     "width": "fill",
@@ -616,7 +616,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Gift subscription",
-                            "link": "/pages/build-gift",
+                            "link": "/pages/build-gift?collection=colores-de-temporada#build-gift",
                             "open_in_new_tab": false,
                             "style_class": "button",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -692,7 +692,7 @@
                   "type": "image",
                   "settings": {
                     "image": "shopify://shop_images/Lavan_abundant_Centerpiece_3.jpg",
-                    "link": "/pages/build-gift",
+                    "link": "/pages/build-gift?collection=lavan#build-gift",
                     "image_ratio": "adapt",
                     "screen_height": 0,
                     "width": "fill",
@@ -875,7 +875,7 @@
                           "type": "button",
                           "settings": {
                             "label": "Gift subscription",
-                            "link": "/pages/build-gift",
+                            "link": "/pages/build-gift?collection=lavan#build-gift",
                             "open_in_new_tab": false,
                             "style_class": "button",
                             "custom_button_background": "{{ settings.color_palette.foreground }}",
