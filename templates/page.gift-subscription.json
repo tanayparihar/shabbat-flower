@@ -1,5 +1,11 @@
 /*
- * Gift Subscription page. Assign this template to the page with the handle "gift-subscription" in Shopify admin.
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
  */
 {
   "sections": {
@@ -128,6 +134,11 @@
         "hero_subtext",
         "hero_actions"
       ],
+      "custom_css": [
+        "@media (max-width:1199px){.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 2rem}[class*=\"_subtext\"]{padding-block-start:1.5rem}[class*=\"_subtext\"]>*{font-size:1.25rem}}",
+        "@media (min-width:810px) and (max-width:1199px){.hero{min-height:395px}.hero__content-wrapper{justify-content:center}}",
+        "@media (max-width:809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*=\"_subtext\"]>*{font-size:1.125rem}.h1>*{font-size:2.5rem}}"
+      ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -136,6 +147,7 @@
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
         "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/subscribe.webp",
         "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
@@ -153,6 +165,7 @@
         "media_position_x": 76,
         "media_position_y": 50,
         "section_height_custom": 85,
+        "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": false,
         "overlay_color": "#1c1a1899",
@@ -161,14 +174,8 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 100,
-        "image_1_mobile": "shopify://shop_images/subscribe.webp"
-      },
-      "custom_css": [
-        "@media (max-width: 1199px) {.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 2rem}[class*=_subtext]{padding-block-start:1.5rem}[class*=_subtext]>*{font-size:1.25rem}}",
-        "@media (min-width: 810px) and (max-width: 1199px) {.hero{min-height:395px}.hero__content-wrapper{justify-content:center}}",
-        "@media (max-width: 809px) {.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*=_subtext]>*{font-size:1.125rem}.h1>*{font-size:2.5rem}}"
-      ]
+        "padding-block-end": 100
+      }
     },
     "club_intro": {
       "type": "section",
@@ -286,8 +293,14 @@
       "block_order": [
         "club_content"
       ],
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}",
+        "@media (max-width: 1199px) {[class*=\"_statement\"] > * {font-size: 1.25rem; }}",
+        "@media (max-width: 809px) {[class*=\"_statement\"] > * {font-size: 1.125rem; }}"
+      ],
       "name": "What is Shabbat Flowers Club",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -314,12 +327,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 0
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}",
-        "@media (max-width: 1199px) {[class*=\"_statement\"] > * {font-size: 1.25rem;}}",
-        "@media (max-width: 809px) {[class*=\"_statement\"] > * {font-size: 1.125rem;}}"
-      ]
+      }
     },
     "collections": {
       "type": "section",
@@ -933,8 +941,12 @@
         "collections_cards",
         "collections_spacer"
       ],
+      "custom_css": [
+        "@media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}"
+      ],
       "name": "Collections",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -961,10 +973,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden;} .text-block.h3 > * {font-size: 1.75rem;}}"
-      ]
+      }
     },
     "how_it_works": {
       "type": "how-it-works",
@@ -1027,6 +1036,7 @@
           "settings": {
             "icon": "shopify://shop_images/Membership_Benefits_Different_arrangement_every_time.svg",
             "title": "Share your gift",
+            "meta": "",
             "text": "Twice a month, your recipient can send their delivery to someone else entirely, so the gift keeps moving, and the joy keeps spreading.",
             "note": "Delivery address needs to be within delivery zones."
           }
@@ -1036,6 +1046,7 @@
           "settings": {
             "icon": "shopify://shop_images/Membership_Benefits_Shop_discount.svg",
             "title": "10% off single orders",
+            "meta": "",
             "text": "10% off every bouquet you order outside your subscription.",
             "note": ""
           }
@@ -1045,6 +1056,7 @@
           "settings": {
             "icon": "shopify://shop_images/Membership_Benefits_TS_TF_workshops_discount.svg",
             "title": "10% off workshops",
+            "meta": "",
             "text": "10% discount on Joanne’s flower workshops and Floral Bars.",
             "note": ""
           }
@@ -1054,6 +1066,7 @@
           "settings": {
             "icon": "shopify://shop_images/Membership_Benefits_NJ_card_set.svg",
             "title": "Welcome card set",
+            "meta": "",
             "text": "Nefesh Jardin editable digital welcome card set.",
             "note": ""
           }
@@ -1068,6 +1081,8 @@
       "settings": {
         "image": "shopify://shop_images/subscription_gift_image.jpg",
         "heading": "What you get as a subscriber",
+        "layout": "rows",
+        "footer_note": "",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
         "padding_end": 100
@@ -1103,6 +1118,7 @@
         "text": "<p>Joanne’s own creation, inspired by her background and her floristry.</p>",
         "link_label": "Visit the Nefesh Jardin shop",
         "link": "",
+        "layout": "side",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
         "padding_end": 100
@@ -1117,46 +1133,33 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": false,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 16,
             "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "height": "fit",
+            "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
             "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {
-            "oneg_heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Complete your Friday table</h2>",
-                "width": "100%",
-                "max_width": "none",
-                "alignment": "center",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "italic": false,
-                "max_lines": "0",
-                "text_color": "{{ settings.color_palette.color1 }}",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "oneg_eyebrow": {
               "type": "text",
               "settings": {
@@ -1174,6 +1177,33 @@
                 "italic": false,
                 "max_lines": "0",
                 "text_color": "{{ settings.color_palette.color3 }}",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "oneg_heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Complete your Friday table</h2>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "center",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "italic": false,
+                "max_lines": "0",
+                "text_color": "{{ settings.color_palette.color1 }}",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -1225,14 +1255,14 @@
             "product_card_gap": 8,
             "background_color": "",
             "border": "solid",
+            "border_width": 2,
+            "border_opacity": 100,
+            "border_color": "{{ settings.color_palette.color4 }}",
             "border_radius": 8,
             "padding-block-start": 16,
             "padding-block-end": 16,
             "padding-inline-start": 16,
-            "padding-inline-end": 16,
-            "border_width": 2,
-            "border_opacity": 100,
-            "border_color": "{{ settings.color_palette.color4 }}"
+            "padding-inline-end": 16
           },
           "blocks": {
             "card_image": {
@@ -1240,6 +1270,9 @@
               "settings": {
                 "image_ratio": "adapt",
                 "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 8,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -1264,6 +1297,7 @@
                 "reserve_two_lines": false,
                 "text_color": "{{ settings.color_palette.foreground }}",
                 "background": false,
+                "background_color": "#00000026",
                 "corner_radius": 0,
                 "padding-block-start": 12,
                 "padding-block-end": 0,
@@ -1276,6 +1310,7 @@
               "type": "price",
               "settings": {
                 "show_sale_price_first": true,
+                "show_from": false,
                 "show_installments": false,
                 "show_tax_info": false,
                 "type_preset": "custom",
@@ -1286,6 +1321,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -1315,9 +1351,13 @@
           ]
         }
       },
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}",
+        "@media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}"
+      ],
       "name": "Complete your Friday table",
       "settings": {
-        "collection": "oneg",
+        "collection": "collab-with-oneg",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 3,
@@ -1335,11 +1375,72 @@
         "background_color": "{{ settings.color_palette.color4 }}",
         "padding-block-start": 100,
         "padding-block-end": 0
+      }
+    },
+    "friday_table_note": {
+      "type": "section",
+      "blocks": {
+        "oneg_note": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Oneg items ship separately from New York, independent of the flower delivery.</p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "balance",
+            "italic": false,
+            "max_lines": "0",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
       },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr));}}",
-        "@media (max-width: 749px) {.resource-list--grid {row-gap: 2rem;}}"
-      ]
+      "block_order": [
+        "oneg_note"
+      ],
+      "name": "Oneg shipping note",
+      "settings": {
+        "anchor_id": "",
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.color4 }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 48,
+        "padding-block-end": 100
+      }
     },
     "flower_care": {
       "type": "flower-care",
@@ -1835,8 +1936,12 @@
         "faq_heading",
         "faq_list"
       ],
+      "custom_css": [
+        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%; }}"
+      ],
       "name": "Questions answered",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -1863,10 +1968,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
-      },
-      "custom_css": [
-        "@media (min-width: 750px) and (max-width: 1199px) {.group-block--width-custom {--size-style-width: 100%; width: 100%;}}"
-      ]
+      }
     },
     "closing_cta": {
       "type": "section",
@@ -1923,6 +2025,7 @@
       ],
       "name": "Closing banner",
       "settings": {
+        "anchor_id": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -1948,70 +2051,6 @@
         "border_color": "",
         "border_radius": 0,
         "padding-block-start": 100,
-        "padding-block-end": 100
-      }
-    },
-    "friday_table_note": {
-      "type": "section",
-      "blocks": {
-        "oneg_note": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Oneg items ship separately from New York, independent of the flower delivery.</p>",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "balance",
-            "italic": false,
-            "max_lines": "0",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "oneg_note"
-      ],
-      "name": "Oneg shipping note",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 0,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "{{ settings.color_palette.color4 }}",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 48,
         "padding-block-end": 100
       }
     }
