@@ -36,8 +36,8 @@
           "settings": {
             "product": "colores-de-temporada",
             "title": "Colores de Temporada",
-            "tagline": "The seasonal collection.",
-            "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_3.jpg"
+            "tagline": "Seasonal colour, chosen by Joanne.",
+            "image": "shopify://shop_images/Colores_De_temporada_abundant_Centerpiece_1.jpg"
           }
         },
         "lavan": {
@@ -45,8 +45,8 @@
           "settings": {
             "product": "lavan",
             "title": "Lavan",
-            "tagline": "The white collection.",
-            "image": "shopify://shop_images/Lavan_abundant_Centerpiece_3.jpg"
+            "tagline": "White flowers, arranged with intention.",
+            "image": "shopify://shop_images/Lavan_abundant_Centerpiece_1.jpg"
           }
         },
         "size_intimate": {
@@ -91,15 +91,15 @@
         "set_1": {
           "type": "card_set",
           "settings": {
-            "title": "Design 1",
-            "image": "shopify://shop_images/welcome_flor_y_Alma_set.png"
+            "title": "Botanical set",
+            "image": "shopify://shop_images/Golden_bloom_Mazal_tov.jpg"
           }
         },
         "set_2": {
           "type": "card_set",
           "settings": {
-            "title": "Design 2",
-            "image": "shopify://shop_images/welcome_golden_Bloom_set.png"
+            "title": "Floral set",
+            "image": "shopify://shop_images/Flor_y_alma_Mazal_Tov.jpg"
           }
         },
         "pref_1": {
