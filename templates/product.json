@@ -330,7 +330,7 @@
                 "icon_3": "shopify://shop_images/Size_Statement.png",
                 "note_value": "Wrapped Bouquet",
                 "note_text": "A flower food packet is included with every wrapped bouquet.",
-                "default_value": "Statement",
+                "default_value": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
