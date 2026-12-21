@@ -1078,7 +1078,7 @@
             "fb_setup": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/floral_bar.jpg",
+                "image": "shopify://shop_images/floral_bar_b3d182aa-1556-4fc4-b3ac-3280840ef9b8.jpg",
                 "link": "",
                 "image_ratio": "adapt",
                 "screen_height": 0,
@@ -1102,7 +1102,7 @@
             "fb_results": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/floral_bar_results.jpg",
+                "image": "shopify://shop_images/floral_bar_results_ccb73649-c604-44ce-8ae1-5ce6d7bdd113.jpg",
                 "link": "",
                 "image_ratio": "adapt",
                 "screen_height": 0,
