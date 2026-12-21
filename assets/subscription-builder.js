@@ -10,6 +10,8 @@ class SubscriptionBuilder extends HTMLElement {
   icons = {};
   /** @type {{ product: number, options: Record<string, string>, plan: string }} */
   state = { product: 0, options: {}, plan: '' };
+  #galleryKey = '';
+  #galleryIndex = 0;
   /** True while the ZIP checker reports an area we do not deliver to. */
   zipBlocked = false;
   /** False until the ZIP checker has confirmed a served ZIP (only used when the checker is required). */
@@ -172,6 +174,60 @@ class SubscriptionBuilder extends HTMLElement {
     }
   }
 
+  /**
+   * Shows the variant's photos from its gallery metafield: the chosen one large, the rest as
+   * thumbnails. Falls back to the variant image, then the product image.
+   */
+  #renderPreview(product, variant) {
+    const gallery = variant?.gallery || [];
+    const key = `${product.id}|${variant?.id}|${gallery.join(',')}`;
+    if (key !== this.#galleryKey) {
+      this.#galleryKey = key;
+      this.#galleryIndex = 0;
+    }
+
+    const image = gallery[this.#galleryIndex] || variant?.image || product.image || product.cardImage;
+    const preview = this.querySelector('[data-preview-image]');
+    if (preview instanceof HTMLImageElement && image && preview.src !== image) {
+      preview.src = image;
+      preview.alt = product.title;
+    }
+
+    const thumbs = this.querySelector('[data-preview-thumbs]');
+    if (!(thumbs instanceof HTMLElement)) return;
+    thumbs.hidden = gallery.length < 2;
+    if (gallery.length < 2) {
+      thumbs.replaceChildren();
+      return;
+    }
+
+    if (thumbs.dataset.key !== key) {
+      thumbs.dataset.key = key;
+      thumbs.replaceChildren(
+        ...gallery.map((url, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'sb__thumb';
+          button.dataset.index = String(index);
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = '';
+          img.loading = 'lazy';
+          button.append(img);
+          button.addEventListener('click', () => {
+            this.#galleryIndex = index;
+            this.#renderPreview(product, variant);
+          });
+          return button;
+        })
+      );
+    }
+
+    thumbs.querySelectorAll('.sb__thumb').forEach((button) => {
+      button.setAttribute('aria-current', String(Number(button.dataset.index) === this.#galleryIndex));
+    });
+  }
+
   #render() {
     this.#normalise();
     const product = this.product;
@@ -181,12 +237,7 @@ class SubscriptionBuilder extends HTMLElement {
     this.#renderFrequency();
 
     const variant = this.#findVariant();
-    const image = variant?.image || product.image || product.cardImage;
-    const preview = this.querySelector('[data-preview-image]');
-    if (preview instanceof HTMLImageElement && image && preview.src !== image) {
-      preview.src = image;
-      preview.alt = product.title;
-    }
+    this.#renderPreview(product, variant);
 
     const set = (selector, text) => {
       const node = this.querySelector(selector);

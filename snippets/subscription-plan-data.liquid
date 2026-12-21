@@ -6,14 +6,16 @@
   Accepts:
   - blocks {array}: the Collection blocks of the subscription builder
   - plan_group_name {string}: optional selling plan group name; empty uses plans from all groups
+  - gallery_metafield {string}: optional variant metafield "namespace.key" (File list) with the variant's photos
 
   Usage:
-  {% render 'subscription-plan-data', blocks: collection_blocks, plan_group_name: '' %}
+  {% render 'subscription-plan-data', blocks: collection_blocks, plan_group_name: '', gallery_metafield: 'custom.gallery' %}
 {% endcomment %}
 
 <script type="application/json" data-builder-data>
   [
     {%- assign comma = false -%}
+    {%- assign gallery_key_parts = gallery_metafield | split: '.' -%}
     {%- for block in blocks -%}
       {%- if block.settings.product == blank -%}{%- continue -%}{%- endif -%}
       {%- if comma %},{% endif -%}
@@ -76,6 +78,16 @@
               "available": {{ variant.available | json }},
               "price": {{ variant.price | money | json }},
               "image": {{ variant_url | json }},
+              "gallery": [
+                {%- if gallery_key_parts.size == 2 -%}
+                  {%- assign variant_gallery = variant.metafields[gallery_key_parts[0]][gallery_key_parts[1]].value -%}
+                  {%- for gallery_media in variant_gallery -%}
+                    {%- if gallery_media.preview_image -%}
+                      {{ gallery_media.preview_image | image_url: width: 1200 | json }}{% unless forloop.last %},{% endunless %}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              ],
               "planPrices": {
                 {%- assign first_price = true -%}
                 {%- for allocation in variant.selling_plan_allocations -%}

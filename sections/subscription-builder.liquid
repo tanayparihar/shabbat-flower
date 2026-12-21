@@ -104,6 +104,7 @@
               <p class="sb__preview-detail" data-preview-detail></p>
             </div>
           </div>
+          <div class="sb__thumbs" data-preview-thumbs hidden></div>
         </div>
 
         <div class="sb__form">
@@ -370,7 +371,7 @@
         </div>
       </div>
 
-      {% render 'subscription-plan-data', blocks: collection_blocks, plan_group_name: section_settings.plan_group_name %}
+      {% render 'subscription-plan-data', blocks: collection_blocks, plan_group_name: section_settings.plan_group_name, gallery_metafield: 'custom.gallery' %}
     </subscription-builder>
   </div>
 {%- endif -%}
@@ -415,6 +416,32 @@
 
   /* The photo keeps its own shape: never cropped */
   .sb__preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .sb__thumbs {
+    display: flex;
+    gap: 0.75rem;
+    margin-block-start: 0.75rem;
+  }
+
+  .sb__thumb {
+    flex: 0 0 5rem;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    background-color: var(--color-brand-placeholder, #e9e5df);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .sb__thumb[aria-current='true'] {
+    border-color: var(--color-brand-forest);
+  }
+
+  .sb__thumb img {
     display: block;
     width: 100%;
     height: auto;
