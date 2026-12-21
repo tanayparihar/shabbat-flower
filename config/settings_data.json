@@ -87,6 +87,7 @@
     "button_padding_block": 12,
     "button_padding_inline": 20,
     "cart_type": "drawer",
+    "auto_open_cart_drawer": true,
     "cart_price_font": "subheading",
     "show_cart_note": false,
     "show_add_discount_code": true,
