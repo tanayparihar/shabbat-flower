@@ -35,6 +35,7 @@
             "video_loop": false,
             "hide_variants": false,
             "group_by_variant": true,
+            "variant_gallery_metafield": "custom.gallery",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,

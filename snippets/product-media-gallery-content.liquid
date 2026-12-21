@@ -163,6 +163,15 @@
     assign sorted_media = variant_set
   endif
 
+  # Variant gallery metafield (File list on the variant, "namespace.key"): shows only that variant's photos.
+  if block_settings.variant_gallery_metafield != blank
+    assign gallery_key_parts = block_settings.variant_gallery_metafield | split: '.'
+    assign variant_gallery = selected_product.selected_or_first_available_variant.metafields[gallery_key_parts[0]][gallery_key_parts[1]].value
+    if variant_gallery != blank and variant_gallery.size > 0
+      assign sorted_media = variant_gallery
+    endif
+  endif
+
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
