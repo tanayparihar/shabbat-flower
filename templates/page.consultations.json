@@ -55,7 +55,7 @@
             "wrap": "balance",
             "italic": false,
             "max_lines": "0",
-            "text_color": "",
+            "text_color": "{{ settings.color_palette.color5 }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -161,6 +161,7 @@
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
         "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/consultations.webp",
         "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
@@ -180,15 +181,14 @@
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "rgba(0,0,0,0.35)",
+        "toggle_overlay": false,
+        "overlay_color": "#00000059",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 90,
-        "image_1_mobile": "shopify://shop_images/consultations.webp"
+        "padding-block-end": 90
       }
     },
     "intro": {
@@ -2017,7 +2017,7 @@
         "photo_5": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Consultations_carousel_4.JPG"
+            "image": "shopify://shop_images/Consultations_carousel_4.jpg"
           }
         }
       },
