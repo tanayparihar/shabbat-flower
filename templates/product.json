@@ -688,7 +688,7 @@
       },
       "name": "Complete your Friday table",
       "settings": {
-        "collection": "oneg",
+        "collection": "collab-with-oneg",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 3,
