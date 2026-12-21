@@ -93,6 +93,9 @@
   @media (max-width: 809px) {.text-block--clamp > * {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--line-clamp); overflow: hidden; } .text-block.h3 > * {font-size: 1.75rem; }}
 }
 .tpl-page-gift-subscription [id$="__friday_table"] {
+  /* Every photo sits in the same 3:2 box and is shown whole (contain), never cropped, so cards match */
+  .card-gallery {--gallery-aspect-ratio: 3 / 2 !important; background-color: color-mix(in srgb, var(--color-brand-warm-dark) 6%, var(--color-brand-white));}
+  .card-gallery .product-media-container {--product-media-fit: contain !important;}
   @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
   @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
 }
@@ -110,6 +113,8 @@
   @media (max-width: 809px) {.overlay {background: color-mix(in srgb, var(--color-brand-warm-dark) 50%, transparent);} [class*="_hero_heading"] *, [class*="_hero_subheading"] *, [class*="_hero_note"] * {color: var(--color-brand-white);}}
 }
 .tpl-page-order-once [id$="__compositions"] {
+  /* Same description length on every card: two lines, longer text is cut with an ellipsis */
+  .product-summary {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;}
   @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
   @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
 }
@@ -117,6 +122,9 @@
   @media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*="_zone_"]) {flex-wrap: wrap; } [class*="_zone_"].group-block {flex: 1 1 calc(50% - 20px); height: auto; } .group-block-content:has(> [class*="_zone_"]) {align-items: stretch; }}
 }
 .tpl-page-order-once [id$="__friday_table"] {
+  /* Every photo sits in the same 3:2 box and is shown whole (contain), never cropped, so cards match */
+  .card-gallery {--gallery-aspect-ratio: 3 / 2 !important; background-color: color-mix(in srgb, var(--color-brand-warm-dark) 6%, var(--color-brand-white));}
+  .card-gallery .product-media-container {--product-media-fit: contain !important;}
   @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
   @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
 }
@@ -195,6 +203,9 @@
   @media (max-width: 749px) {media-gallery {padding: 20px 20px 0; }}
 }
 .tpl-product [id$="__friday_table"] {
+  /* Every photo sits in the same 3:2 box and is shown whole (contain), never cropped, so cards match */
+  .card-gallery {--gallery-aspect-ratio: 3 / 2 !important; background-color: color-mix(in srgb, var(--color-brand-warm-dark) 6%, var(--color-brand-white));}
+  .card-gallery .product-media-container {--product-media-fit: contain !important;}
   @media (min-width: 750px) and (max-width: 1199px) {.resource-list--grid {grid-template-columns: repeat(2, minmax(0, 1fr)); }}
   @media (max-width: 749px) {.resource-list--grid {row-gap: 2rem; }}
 }

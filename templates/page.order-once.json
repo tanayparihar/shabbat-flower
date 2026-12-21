@@ -1273,7 +1273,7 @@
             "card_button": {
               "type": "product-button",
               "settings": {
-                "label": "Add to order →",
+                "label": "Add to order",
                 "action": "add",
                 "style_class": "link",
                 "padding-block-start": 12,
