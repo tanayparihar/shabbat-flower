@@ -257,6 +257,11 @@
   {%- endif -%}
 </span>
 
+<script
+  src="{{ 'remove-subscription-widget.js' | asset_url }}"
+  type="module"
+></script>
+
 {% if block_settings.show_pickup_availability or block_settings.show_physical_stores %}
   <script
     src="{{ 'local-pickup.js' | asset_url }}"

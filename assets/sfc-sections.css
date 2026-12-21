@@ -212,3 +212,6 @@
 .tpl-product [id$="__delivery"] {
   @media (min-width: 750px) and (max-width: 1199px) {.group-block-content:has(> [class*="_zone_"]) {flex-wrap: wrap; } [class*="_zone_"].group-block {flex: 1 1 calc(50% - 20px); height: auto; } .group-block-content:has(> [class*="_zone_"]) {align-items: stretch; }}
 }
+
+/* Recharge product-page widget: removed by assets/remove-subscription-widget.js, hidden meanwhile so it never flashes */
+.tpl-product .rc-container-wrapper, .tpl-product .rc_container_wrapper {display: none;}
