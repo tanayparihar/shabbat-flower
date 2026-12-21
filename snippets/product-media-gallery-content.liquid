@@ -167,8 +167,11 @@
   if block_settings.variant_gallery_metafield != blank
     assign gallery_key_parts = block_settings.variant_gallery_metafield | split: '.'
     assign variant_gallery = selected_product.selected_or_first_available_variant.metafields[gallery_key_parts[0]][gallery_key_parts[1]].value
+    assign own_variant_media = selected_product.selected_or_first_available_variant.featured_media
     if variant_gallery != blank and variant_gallery.size > 0
       assign sorted_media = variant_gallery
+    elsif own_variant_media != blank
+      assign sorted_media = selected_product.media | where: 'id', own_variant_media.id
     endif
   endif
 
