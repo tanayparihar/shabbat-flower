@@ -48,7 +48,7 @@
     .hero__content-wrapper {justify-content: flex-start; padding-block-start: 2.5rem;}
     .overlay {background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-paper) 94%, transparent) 0%, color-mix(in srgb, var(--color-brand-paper) 80%, transparent) 22%, transparent 90%);}
     [class*="_hero_heading"] * {color: var(--color-brand-forest);}
-    [class*="_hero_subtext"] * {color: var(--color-brand-ink);}
+    [class*="_hero_subtext"], [class*="_hero_subtext"] * {--color: var(--color-brand-ink) !important; color: var(--color-brand-ink) !important;}
     .hero .button {font-size: 0.8125rem; letter-spacing: 0.08em; padding: 0.75rem 1.25rem; min-height: 0;}
     [class*="_hero_actions"] {gap: 0.75rem;}
   }
