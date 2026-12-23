@@ -519,6 +519,7 @@
         "anchor_id": "workshop-types",
         "columns": "4",
         "phone_columns": "1",
+        "equal_images": true,
         "dialog_title": "",
         "dialog_text": "",
         "dialog_close_label": "Close",

@@ -46,7 +46,7 @@
   {% endif %}
 
   <service-cards
-    class="service-cards__grid"
+    class="service-cards__grid{% if section_settings.equal_images %} service-cards__grid--equal-images{% endif %}"
     data-booking-hash="book-call"
   >
     {% for block in card_blocks %}
@@ -156,6 +156,13 @@
     overflow: hidden;
     border-radius: var(--brand-radius-lg);
     background-color: var(--color-brand-white);
+  }
+
+  .service-cards__grid--equal-images .service-card__media {
+    display: flex;
+    align-items: center;
+    aspect-ratio: 3 / 4;
+    background-color: var(--color-brand-placeholder);
   }
 
   .service-card__media img {
@@ -351,6 +358,12 @@
         }
       ],
       "default": "3"
+    },
+    {
+      "type": "checkbox",
+      "id": "equal_images",
+      "label": "Same-size image boxes (photos are never cropped)",
+      "default": false
     },
     {
       "type": "select",

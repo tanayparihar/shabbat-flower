@@ -242,3 +242,5 @@
 
 /* Home studio gallery: every photo in the same portrait box, flowers kept in the centre of the crop */
 .tpl-index [id$="__studio_photos"] .photo-strip__photo > img {aspect-ratio: 4 / 5; object-fit: cover; object-position: center;}
+
+.tpl-page-workshops [id$="__workshop_details"] .how-it-works__icon:not(:has(img)) {height: 0; padding: 0;}
