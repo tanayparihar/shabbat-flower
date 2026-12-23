@@ -197,8 +197,8 @@
 
   .benefit-list--columns .benefit-list__items {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1rem;
     width: 100%;
   }
 
@@ -224,6 +224,16 @@
     flex: none;
     align-items: center;
     gap: 0.625rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .benefit-list--columns .benefit-list__item {
+      gap: 1rem;
+    }
+
+    .benefit-list--columns .benefit-list__body {
+      font-size: 0.875rem;
+    }
   }
 
   .benefit-list--columns .benefit-list__body > * {
