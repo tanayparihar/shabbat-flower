@@ -142,7 +142,6 @@
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
         "media_type_1_mobile": "image",
-        "image_1_mobile": "shopify://shop_images/subscribe.webp",
         "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
@@ -1009,7 +1008,7 @@
         "heading": "How it works",
         "button_label": "Gift subscription",
         "button_link": "/pages/build-gift",
-        "note": "Receiver can skip or pause any time.\nBuyer can cancel an ongoing subscription after the first 4 deliveries.",
+        "note": "Receiver can skip or pause any time.",
         "background_color": "{{ settings.color_palette.color4 }}",
         "padding_start": 100,
         "padding_end": 100

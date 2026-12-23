@@ -79,11 +79,12 @@
           class="photo-strip__photo"
           {{ block.shopify_attributes }}
         >
+          {% assign photo_alt = block.settings.alt | default: block.settings.image.alt | escape %}
           {% if block.settings.image != blank %}
             {{
               block.settings.image
               | image_url: width: 1120
-              | image_tag: widths: '280, 420, 560, 840, 1120', sizes: '(min-width: 750px) 280px, 70vw', loading: 'lazy'
+              | image_tag: widths: '280, 420, 560, 840, 1120', sizes: '(min-width: 750px) 280px, 70vw', loading: 'lazy', alt: photo_alt
             }}
           {% else %}
             {{ 'image' | placeholder_svg_tag: 'photo-strip__placeholder' }}
@@ -262,6 +263,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:settings.image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text",
+          "info": "Describe the photo for screen readers and search. Empty uses the alt text saved on the file."
         }
       ]
     }

@@ -161,7 +161,6 @@
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
         "media_type_1_mobile": "image",
-        "image_1_mobile": "shopify://shop_images/consultations.webp",
         "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
@@ -181,7 +180,7 @@
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": false,
+        "toggle_overlay": true,
         "overlay_color": "#00000059",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
@@ -1115,7 +1114,7 @@
                     "online_info_text": {
                       "type": "text",
                       "settings": {
-                        "text": "<p><strong>Online consultation, $75 per hour.</strong></p>",
+                        "text": "<p><strong>Online consultation, $75 per hour.</strong> The fee counts toward a floral service booked within 30 days.</p>",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",
@@ -1447,7 +1446,7 @@
                     "project_info_text": {
                       "type": "text",
                       "settings": {
-                        "text": "<p><strong>Private consultation starts at $120 per hour, plus a travel fee for longer distances. Prices do not include flower arrangements.</strong></p>",
+                        "text": "<p><strong>Private consultation starts at $120 per hour, plus a travel fee for longer distances. Prices do not include flower arrangements.</strong> The fee counts toward a floral service booked within 30 days.</p>",
                         "width": "100%",
                         "max_width": "none",
                         "alignment": "left",

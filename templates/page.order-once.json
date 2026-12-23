@@ -126,15 +126,14 @@
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
+        "toggle_overlay": false,
         "overlay_color": "#1c1a184f",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 56,
-        "image_1_mobile": "shopify://shop_images/home.webp"
+        "padding-block-end": 56
       }
     },
     "compositions": {
@@ -143,7 +142,7 @@
         "grid_link": {
           "type": "text",
           "settings": {
-            "text": "<p><a href=\"/pages/contact\">For events or bigger, custom orders please visit The Stem and The Flower consultation page. →</a></p>",
+            "text": "<p><a href=\"shopify://pages/consultations\">For events or bigger custom orders, see Consultations. →</a></p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",

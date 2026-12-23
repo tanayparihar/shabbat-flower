@@ -84,7 +84,7 @@
           "settings": {
             "title": "NefeshJardin card",
             "price_label": "Add-on",
-            "image": "shopify://shop_images/Nefesh_Jardin_cards_fanned_x2cards_Flor_y_Alma.png",
+            "image": "shopify://shop_images/Flor_y_alma_Mazal_Tov.jpg",
             "product": "nefeshjardin-card"
           }
         },
@@ -92,14 +92,14 @@
           "type": "card_set",
           "settings": {
             "title": "Botanical set",
-            "image": "shopify://shop_images/Golden_bloom_Mazal_tov.jpg"
+            "image": "shopify://shop_images/welcome_golden_Bloom_set.png"
           }
         },
         "set_2": {
           "type": "card_set",
           "settings": {
             "title": "Floral set",
-            "image": "shopify://shop_images/Flor_y_alma_Mazal_Tov.jpg"
+            "image": "shopify://shop_images/welcome_flor_y_Alma_set.png"
           }
         },
         "pref_1": {
@@ -180,7 +180,7 @@
         "cutoff_day": "2",
         "delivery_day": "5",
         "button_label": "Add to cart",
-        "fine_print": "Receiver can skip or pause any time. Buyer can cancel ongoing gifts after first 4 deliveries.",
+        "fine_print": "Receiver can skip or pause any time.",
         "text_unavailable": "This combination is not available.",
         "text_sold_out": "This combination is sold out.",
         "text_no_plans": "Subscription plans are not set up for this product yet.",

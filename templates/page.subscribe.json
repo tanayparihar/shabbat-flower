@@ -170,7 +170,6 @@
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
         "media_type_1_mobile": "image",
-        "image_1_mobile": "shopify://shop_images/subscribe.webp",
         "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
@@ -190,7 +189,7 @@
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": false,
+        "toggle_overlay": true,
         "overlay_color": "#1c1a1899",
         "overlay_style": "gradient",
         "gradient_direction": "to right",
@@ -1363,7 +1362,7 @@
         "benefit_4"
       ],
       "settings": {
-        "image": "shopify://shop_images/subscription_gift_image.jpg",
+        "image": "shopify://shop_images/Benefits_Share_subscription_door_step.png",
         "heading": "What you get as a subscriber.",
         "layout": "columns",
         "footer_note": "Delivery address needs to be within delivery zones.",

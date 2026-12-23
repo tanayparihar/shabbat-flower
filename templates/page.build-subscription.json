@@ -74,14 +74,14 @@
           "type": "card_set",
           "settings": {
             "title": "Botanical set",
-            "image": "shopify://shop_images/Golden_bloom_Mazal_tov.jpg"
+            "image": "shopify://shop_images/welcome_golden_Bloom_set.png"
           }
         },
         "set_2": {
           "type": "card_set",
           "settings": {
             "title": "Floral set",
-            "image": "shopify://shop_images/Flor_y_alma_Mazal_Tov.jpg"
+            "image": "shopify://shop_images/welcome_flor_y_Alma_set.png"
           }
         },
         "pref_1": {
