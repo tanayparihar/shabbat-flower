@@ -25,7 +25,7 @@
 
 <div class="section-background {{ custom_class }}"></div>
 <div
-  class="section section--page-width enquiry {{ custom_class }}"
+  class="section section--page-width enquiry{% if section_settings.popup %} enquiry--popup{% endif %} {{ custom_class }}"
   style="
     --enquiry-padding-start: {{ section_settings.padding_start }}px;
     --enquiry-padding-end: {{ section_settings.padding_end }}px;
@@ -37,6 +37,7 @@
       id="{{ section_settings.anchor | handleize }}"
     {% endif %}
   >
+    {% unless section_settings.popup %}
     <div class="enquiry__intro">
       {% if section_settings.eyebrow != blank %}
         <p class="enquiry__eyebrow">{{ section_settings.eyebrow | escape }}</p>
@@ -49,6 +50,7 @@
       {% endif %}
     </div>
 
+    {% endunless %}
     <div class="enquiry__cards">
       {% for block in section.blocks %}
         {% liquid
@@ -60,9 +62,27 @@
           assign choices = block_settings.choices | newline_to_br | strip_newlines | split: '<br />'
         %}
 
+        {% if section_settings.popup %}
+          <dialog
+            class="enquiry__dialog"
+            id="{{ form_id }}"
+            data-enquiry-dialog
+            aria-label="{{ block_settings.heading | escape }}"
+          >
+            <button
+              type="button"
+              class="enquiry__dialog-close button-unstyled"
+              data-close-enquiry
+              aria-label="{{ section_settings.close_label | escape }}"
+            >
+              &times;
+            </button>
+        {% endif %}
         <enquiry-form
           class="enquiry__card"
-          id="{{ form_id }}"
+          {% unless section_settings.popup %}
+            id="{{ form_id }}"
+          {% endunless %}
           data-lead-days="{{ block_settings.lead_days }}"
           {{ block.shopify_attributes }}
         >
@@ -268,12 +288,49 @@
             <button type="submit" class="button enquiry__submit">{{ block_settings.button_label | escape }}</button>
           {%- endform -%}
         </enquiry-form>
+        {% if section_settings.popup %}
+          </dialog>
+        {% endif %}
       {% endfor %}
     </div>
   </div>
 </div>
 
 {% stylesheet %}
+  .enquiry--popup,
+  .enquiry--popup .enquiry__content {
+    padding: 0;
+    gap: 0;
+  }
+
+  .enquiry--popup .enquiry__cards {
+    display: block;
+  }
+
+  .enquiry__dialog {
+    width: min(100% - 2.5rem, 46rem);
+    max-height: calc(100dvh - 2.5rem);
+    padding: 1.5rem;
+    border: 0;
+    border-radius: var(--brand-radius-lg);
+    background-color: var(--color-brand-paper);
+    overflow: auto;
+  }
+
+  .enquiry__dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+
+  .enquiry__dialog-close {
+    position: sticky;
+    top: 0;
+    display: block;
+    margin-inline-start: auto;
+    padding: 0 0.5rem;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
   .enquiry__content {
     display: flex;
     flex-direction: column;
@@ -499,6 +556,20 @@
       "type": "text",
       "id": "anchor",
       "label": "t:settings.anchor_id"
+    },
+    {
+      "type": "checkbox",
+      "id": "popup",
+      "label": "Open each form in a window",
+      "default": false,
+      "info": "Buttons and links to a form open it in a window on the page instead of scrolling to it. The heading, label and text of this section are not shown."
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button label",
+      "default": "Close",
+      "visible_if": "{{ section.settings.popup }}"
     },
     {
       "type": "text",

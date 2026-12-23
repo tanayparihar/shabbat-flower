@@ -48,6 +48,7 @@
     .hero__content-wrapper {justify-content: flex-start; padding-block-start: 2.5rem;}
     .overlay {background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-paper) 94%, transparent) 0%, color-mix(in srgb, var(--color-brand-paper) 80%, transparent) 22%, transparent 90%);}
     [class*="_hero_heading"] * {color: var(--color-brand-forest);}
+    [class*="_hero_subtext"] * {color: var(--color-brand-ink);}
     .hero .button {font-size: 0.8125rem; letter-spacing: 0.08em; padding: 0.75rem 1.25rem; min-height: 0;}
     [class*="_hero_actions"] {gap: 0.75rem;}
   }
@@ -80,7 +81,7 @@
 .tpl-page-gift-subscription [id$="__hero"] {
   @media (max-width:1199px){.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 2rem}[class*="_subtext"]{padding-block-start:1.5rem}[class*="_subtext"]>*{font-size:1.25rem}}
   @media (min-width:810px) and (max-width:1199px){.hero{min-height:395px}.hero__content-wrapper{justify-content:center}}
-  @media (max-width:809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*="_subtext"]>*{font-size:1.125rem}.h1>*{font-size:2.5rem}}
+  @media (max-width:809px){.hero{min-height:80svh}[class*="_subtext"]>*{font-size:1.125rem}.h1>*{font-size:2.5rem}}
   @media (min-width: 810px) {.overlay {display: none;}}
   @media (max-width: 809px) {.overlay {background: color-mix(in srgb, var(--color-brand-warm-dark) 50%, transparent);}}
 }
@@ -107,7 +108,7 @@
 .tpl-page-order-once [id$="__hero"] {
   @media (width<=1199px){.hero__container{padding-block:0}.hero__content-wrapper{padding-block:2.5rem 1.5rem}[class*=_note]{padding-block-start:1rem}[class*=_note]>*{font-size:1.125rem}}
   @media (810px<=width<=1199px){.hero{min-height:395px}}
-  @media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start}[class*=_note]{padding-block-start:3rem}.h1>*{font-size:min(2.5rem,10.2vw)}}
+  @media (width<=809px){.hero{min-height:80svh}[class*=_note]{padding-block-start:3rem}.h1>*{font-size:min(2.5rem,10.2vw)}}
   @media (width>=1200px){[class*=_subheading]>*{font-size:3rem}}
   @media (min-width: 810px) {.overlay {display: none;}}
   .overlay {display: none;} /* no dark overlay: it takes the colour out of the flowers */
@@ -136,7 +137,7 @@
 .tpl-page-subscribe [id$="__hero"] {
   @media (max-width: 1199px) {.hero__container {padding-block: 0; } .hero__content-wrapper {padding-block: 2.5rem 2rem; } [class*="_subtext"] > * {font-size: 1.25rem; }}
   @media (min-width: 810px) and (max-width: 1199px) {.hero, .hero__container {min-height: 400px; }}
-  @media (max-width: 809px) {.hero, .hero__container {min-height: 80svh; } .hero__content-wrapper {justify-content: flex-start; } [class*="_subtext"] > * {font-size: 1.125rem; } .h1 > * {font-size: min(2.5rem, 9.2vw); }}
+  @media (max-width: 809px) {.hero, .hero__container {min-height: 80svh; } [class*="_subtext"] > * {font-size: 1.125rem; } .h1 > * {font-size: min(2.5rem, 9.2vw); }}
   @media (min-width: 810px) {.overlay {display: none;}}
   @media (max-width: 809px) {.overlay {background: color-mix(in srgb, var(--color-brand-warm-dark) 50%, transparent);}}
 }
@@ -162,7 +163,7 @@
 /* page.workshops.json */
 .tpl-page-workshops [id$="__hero"] {
   @media (width<=809px){.hero{min-height:80svh}.hero__content-wrapper{justify-content:flex-start;padding-block-start:2.5rem}}
-  @media (max-width: 809px) {.overlay {background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-paper) 94%, transparent) 0%, color-mix(in srgb, var(--color-brand-paper) 80%, transparent) 60%, color-mix(in srgb, var(--color-brand-paper) 35%, transparent) 100%);}}
+  @media (max-width: 809px) {.overlay {background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-paper) 94%, transparent) 0%, color-mix(in srgb, var(--color-brand-paper) 70%, transparent) 60%, color-mix(in srgb, var(--color-brand-paper) 15%, transparent) 100%);}}
 }
 .tpl-page-workshops [id$="__intro"] {
   [class*=__ws_] {max-width: 47rem; margin-inline: auto;}
@@ -219,22 +220,19 @@
 /* Phone heroes: flowers high in the photo, text below them. The desktop photo is used on phone too. */
 .tpl-page-subscribe [id$="__hero"] {
   @media (max-width: 809px) {
-    .hero__content-wrapper {justify-content: flex-end; padding-block: 0 2rem;}
-    .hero__media {object-position: 85% 50%;}
-    .overlay {background: linear-gradient(to top, color-mix(in srgb, var(--color-brand-warm-dark) 72%, transparent) 0%, color-mix(in srgb, var(--color-brand-warm-dark) 45%, transparent) 38%, transparent 64%);}
+    .hero__content-wrapper {padding-block: 0 2rem;}
+    .overlay {background: linear-gradient(to top, color-mix(in srgb, var(--color-brand-warm-dark) var(--hero-phone-scrim, 72%), transparent) 0%, color-mix(in srgb, var(--color-brand-warm-dark) calc(var(--hero-phone-scrim, 72%) * 0.62), transparent) 38%, transparent 64%);}
   }
 }
 .tpl-page-gift-subscription [id$="__hero"] {
   @media (max-width: 809px) {
-    .hero__content-wrapper {justify-content: flex-end; padding-block: 0 2rem;}
-    .hero__media {object-position: 90% 50%;}
-    .overlay {background: linear-gradient(to top, color-mix(in srgb, var(--color-brand-warm-dark) 72%, transparent) 0%, color-mix(in srgb, var(--color-brand-warm-dark) 45%, transparent) 38%, transparent 64%);}
+    .hero__content-wrapper {padding-block: 0 2rem;}
+    .overlay {background: linear-gradient(to top, color-mix(in srgb, var(--color-brand-warm-dark) var(--hero-phone-scrim, 72%), transparent) 0%, color-mix(in srgb, var(--color-brand-warm-dark) calc(var(--hero-phone-scrim, 72%) * 0.62), transparent) 38%, transparent 64%);}
   }
 }
 .tpl-page-order-once [id$="__hero"] {
   @media (max-width: 809px) {
-    .hero__content-wrapper {justify-content: flex-end; padding-block: 0 2rem;}
-    .hero__media {object-position: 70% 50%;}
+    .hero__content-wrapper {padding-block: 0 2rem;}
   }
 }
 /* The phone scrim of these heroes is not wanted on larger screens */

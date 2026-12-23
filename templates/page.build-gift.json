@@ -82,7 +82,7 @@
         "card_nefesh": {
           "type": "gift_card",
           "settings": {
-            "title": "NefeshJardin card",
+            "title": "Nefesh Jardin card",
             "price_label": "Add-on",
             "image": "shopify://shop_images/Flor_y_alma_Mazal_Tov.jpg",
             "product": "nefeshjardin-card"

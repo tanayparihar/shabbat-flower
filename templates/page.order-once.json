@@ -133,7 +133,12 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 56
+        "padding-block-end": 56,
+        "phone_custom_focal": true,
+        "phone_focal_x": 70,
+        "phone_focal_y": 50,
+        "phone_text_position": "bottom",
+        "phone_overlay_strength": 0
       }
     },
     "compositions": {
@@ -1026,12 +1031,60 @@
             "padding-inline-end": 0
           },
           "blocks": {}
+        },
+        "delivery_zip_note": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We deliver across select areas in Los Angeles. Check your area here.</p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "center",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.9375rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "italic": false,
+            "max_lines": "0",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "smart_zipcode_tracker_star_rating_zip1": {
+          "type": "shopify://apps/smart-zipcode-tracker/blocks/star_rating/6c1cea7c-ccbe-4a71-a72d-e732de2b5839",
+          "settings": {
+            "widget_position": "Customized",
+            "palceholder_text": "Enter Your Zipcode",
+            "only_for_text": "DELIVERY OPTIONS",
+            "show_delivery_icons": true,
+            "icons_select": "🚚",
+            "button_for_extention": "Check",
+            "succes_massege": "We deliver to your zipcode.",
+            "failure_massage": "Unfortunately we do not ship to your zipcode.",
+            "request_button": "Request Zipcode",
+            "request_add_zipcode": "Add Zipcode",
+            "request_name": "Name",
+            "request_zipcode": "Zipcode",
+            "request_submit": "Submit",
+            "service_check": "Check whether we deliver/service in your area"
+          }
         }
       },
       "block_order": [
         "delivery_heading",
         "delivery_zones",
-        "delivery_note"
+        "delivery_note",
+        "delivery_zip_note",
+        "smart_zipcode_tracker_star_rating_zip1"
       ],
       "name": "Delivery information",
       "settings": {

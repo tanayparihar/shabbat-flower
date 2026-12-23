@@ -406,35 +406,10 @@
                 "ws_title",
                 "ws_body"
               ]
-            },
-            "ws_photo": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/workshop.jpg",
-                "link": "",
-                "image_ratio": "adapt",
-                "screen_height": 0,
-                "width": "custom",
-                "custom_width": 47,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 12,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
             }
           },
           "block_order": [
-            "ws_copy",
-            "ws_photo"
+            "ws_copy"
           ]
         }
       },
@@ -472,463 +447,130 @@
         "padding-block-end": 100
       }
     },
-    "workshop_options": {
-      "type": "benefit-list",
+    "workshop_cards": {
+      "type": "service-cards",
       "blocks": {
-        "bouquet": {
-          "type": "benefit",
+        "card_bouquet": {
+          "type": "card",
           "settings": {
+            "image": "shopify://shop_images/workshops_carousel_2.jpg",
+            "eyebrow": "",
             "title": "Handtied Bouquet",
-            "meta": "$100 per person",
             "text": "A classic, giftable skill, gathering and wrapping a bouquet by hand. Simple market-wrap technique, wrapping paper only, no vases included.",
-            "note": ""
+            "price": "$100 per person",
+            "note": "",
+            "button_label": "Enquire about this workshop",
+            "opens_booking": false,
+            "button_link": "#workshop-enquiry"
           }
         },
-        "succulent": {
-          "type": "benefit",
+        "card_succulent": {
+          "type": "card",
           "settings": {
+            "image": "shopify://shop_images/secculents.jpg",
+            "eyebrow": "",
             "title": "Succulent Planting",
-            "meta": "$75 per person",
             "text": "Relaxed and welcoming to all ages and skill levels, good for a casual, hands-in-the-dirt kind of gathering.",
-            "note": ""
+            "price": "$75 per person",
+            "note": "",
+            "button_label": "Enquire about this workshop",
+            "opens_booking": false,
+            "button_link": "#workshop-enquiry"
           }
         },
-        "centrepiece": {
-          "type": "benefit",
+        "card_centrepiece": {
+          "type": "card",
           "settings": {
+            "image": "shopify://shop_images/workshops_carousel_3.jpg",
+            "eyebrow": "",
             "title": "Centrepiece",
-            "meta": "$120 per person",
             "text": "Building a full arrangement in a vessel, best for a group that wants to get into the design side of things.",
-            "note": ""
+            "price": "$120 per person",
+            "note": "",
+            "button_label": "Enquire about this workshop",
+            "opens_booking": false,
+            "button_link": "#workshop-enquiry"
           }
         },
-        "byo": {
-          "type": "benefit",
+        "card_byo": {
+          "type": "card",
           "settings": {
+            "image": "shopify://shop_images/workshops_carousel_1.jpg",
+            "eyebrow": "",
             "title": "BYO Workshop",
-            "meta": "$350 per 2 hours",
             "text": "Your group supplies the flowers, Joanne tells you what and how much to buy beforehand, then leads the session.",
-            "note": ""
+            "price": "$350 per 2 hours",
+            "note": "",
+            "button_label": "Enquire about this workshop",
+            "opens_booking": false,
+            "button_link": "#workshop-enquiry"
           }
         }
       },
       "block_order": [
-        "bouquet",
-        "succulent",
-        "centrepiece",
-        "byo"
+        "card_bouquet",
+        "card_succulent",
+        "card_centrepiece",
+        "card_byo"
       ],
+      "name": "Workshops",
       "settings": {
         "heading": "",
-        "layout": "columns",
-        "footer_note": "",
+        "anchor_id": "workshop-types",
+        "columns": "4",
+        "phone_columns": "1",
+        "dialog_title": "",
+        "dialog_text": "",
+        "dialog_close_label": "Close",
+        "no_calendar_text": "",
         "background_color": "{{ settings.color_palette.color4 }}",
         "padding_start": 100,
         "padding_end": 100
       }
     },
     "workshop_details": {
-      "type": "section",
+      "type": "how-it-works",
       "blocks": {
-        "ws_details": {
-          "type": "group",
-          "name": "Details",
+        "step_1": {
+          "type": "step",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 40,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "ws_sessions": {
-              "type": "group",
-              "name": "Sessions and booking",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "gap": 16,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color5 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 8,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 20,
-                "padding-block-end": 20,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20
-              },
-              "blocks": {
-                "sessions_label": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Sessions & booking</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color3 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "sessions_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Sessions run 1 to 2 hours depending on size, complexity, and level. Booked by request, at least 2 weeks ahead, a 50% deposit in advance to hold the date. Cancellations need at least 10 days notice.</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "sessions_label",
-                "sessions_text"
-              ]
-            },
-            "ws_size": {
-              "type": "group",
-              "name": "Group size",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "gap": 16,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color5 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 8,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 20,
-                "padding-block-end": 20,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20
-              },
-              "blocks": {
-                "size_label": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Group size</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color3 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "size_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Minimum 10, maximum 20 guests, pricing may vary outside that range.</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "size_label",
-                "size_text"
-              ]
-            },
-            "ws_ask": {
-              "type": "group",
-              "name": "What we ask from you",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "gap": 16,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color5 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 8,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 20,
-                "padding-block-end": 20,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20
-              },
-              "blocks": {
-                "ask_label": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>What we’d ask from you</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color3 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "ask_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Tables and chairs, water access, trash cans, good lighting, a clean workspace. Indoors or outdoors, shaded. You’re welcome to bring your own food and drink for the group.</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "ask_label",
-                "ask_text"
-              ]
-            }
-          },
-          "block_order": [
-            "ws_sessions",
-            "ws_size",
-            "ws_ask"
-          ]
+            "icon": "",
+            "title": "Sessions & booking",
+            "description": "Sessions run 1 to 2 hours depending on size, complexity, and level. Booked by request, at least 2 weeks ahead, a 50% deposit in advance to hold the date. Cancellations need at least 10 days notice."
+          }
         },
-        "ws_button": {
-          "type": "button",
+        "step_2": {
+          "type": "step",
           "settings": {
-            "label": "Enquire about a workshop",
-            "link": "#workshop-enquiry",
-            "open_in_new_tab": false,
-            "style_class": "button",
-            "custom_button_background": "{{ settings.color_palette.foreground }}",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "link_text_color": "",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "icon": "",
+            "title": "Group size",
+            "description": "Minimum 10, maximum 20 guests, pricing may vary outside that range."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "icon": "",
+            "title": "What we’d ask from you",
+            "description": "Tables and chairs, water access, trash cans, good lighting, a clean workspace. Indoors or outdoors, shaded. You’re welcome to bring your own food and drink for the group."
+          }
         }
       },
       "block_order": [
-        "ws_details",
-        "ws_button"
+        "step_1",
+        "step_2",
+        "step_3"
       ],
-      "name": "Workshops",
+      "name": "Workshop details",
       "settings": {
-        "anchor_id": "",
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 64,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
+        "eyebrow": "Before you book",
+        "heading": "How a workshop works",
+        "button_label": "Enquire about a workshop",
+        "button_link": "#workshop-enquiry",
+        "note": "",
         "background_color": "{{ settings.color_palette.background }}",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 100,
-        "padding-block-end": 100
+        "padding_start": 100,
+        "padding_end": 100
       }
     },
     "floral_bar": {
@@ -1774,7 +1416,9 @@
         "text": "No live checkout: final price depends on confirmed headcount. Joanne reviews your request, confirms the date, and replies with a full quote by email.",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
-        "padding_end": 100
+        "padding_end": 100,
+        "popup": true,
+        "close_label": "Close"
       }
     },
     "faq": {
@@ -2388,7 +2032,7 @@
     "hero",
     "intro",
     "workshops",
-    "workshop_options",
+    "workshop_cards",
     "workshop_details",
     "floral_bar",
     "enquiry_forms",

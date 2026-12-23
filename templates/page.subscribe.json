@@ -196,7 +196,12 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 90
+        "padding-block-end": 90,
+        "phone_custom_focal": true,
+        "phone_focal_x": 85,
+        "phone_focal_y": 50,
+        "phone_text_position": "bottom",
+        "phone_overlay_strength": 72
       }
     },
     "club_intro": {
@@ -303,12 +308,32 @@
                 "custom_liquid": ""
               },
               "blocks": {}
+            },
+            "smart_zipcode_tracker_star_rating_zip1": {
+              "type": "shopify://apps/smart-zipcode-tracker/blocks/star_rating/6c1cea7c-ccbe-4a71-a72d-e732de2b5839",
+              "settings": {
+                "widget_position": "Customized",
+                "palceholder_text": "Enter Your Zipcode",
+                "only_for_text": "DELIVERY OPTIONS",
+                "show_delivery_icons": true,
+                "icons_select": "🚚",
+                "button_for_extention": "Check",
+                "succes_massege": "We deliver to your zipcode.",
+                "failure_massage": "Unfortunately we do not ship to your zipcode.",
+                "request_button": "Request Zipcode",
+                "request_add_zipcode": "Add Zipcode",
+                "request_name": "Name",
+                "request_zipcode": "Zipcode",
+                "request_submit": "Submit",
+                "service_check": "Check whether we deliver/service in your area"
+              }
             }
           },
           "block_order": [
             "club_statement",
             "zip_note",
-            "zip_checker"
+            "zip_checker",
+            "smart_zipcode_tracker_star_rating_zip1"
           ]
         }
       },
@@ -1282,15 +1307,15 @@
         "add_on": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/welcome_flor_y_Alma_set.png",
-            "caption": ""
+            "image": "shopify://shop_images/x2_add_on_cards.png",
+            "caption": "Add on cards"
           }
         },
         "welcome": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/welcome_golden_Bloom_set.png",
-            "caption": ""
+            "image": "shopify://shop_images/free_card_sets.png",
+            "caption": "Welcome cards"
           }
         }
       },
@@ -1300,12 +1325,13 @@
       ],
       "name": "Nefesh Jardin cards",
       "settings": {
-        "label": "",
-        "heading": "What is NefeshJardin?",
+        "icon": "shopify://shop_images/Nefesh_Jardin_logo.svg",
+        "label": "Nefesh Jardin",
+        "heading": "What is Nefesh Jardin",
         "text": "<p>Joanne’s own creation, inspired by her background and her floristry.</p>",
         "link_label": "Visit the NefeshJardin shop",
         "link": "",
-        "layout": "centered",
+        "layout": "side",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
         "padding_end": 100
@@ -1350,7 +1376,7 @@
             "icon": "shopify://shop_images/Membership_Benefits_NJ_card_set.svg",
             "title": "Welcome card set",
             "meta": "",
-            "text": "NefeshJardin editable digital welcome card set.",
+            "text": "Nefesh Jardin editable digital welcome card set.",
             "note": ""
           }
         }

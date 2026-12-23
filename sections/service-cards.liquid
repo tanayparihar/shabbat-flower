@@ -1,0 +1,443 @@
+{% comment %}
+  Section contract.
+  Service cards side by side, each with a photo, eyebrow, title, text, price, a note and a button.
+  A button either links somewhere or opens a booking calendar in a dialog. The calendar is an
+  app block added to this section (any booking app); when none is added, the "no calendar" text
+  is shown instead. Any link to #book-call on the page (for example a hero button) opens the same calendar. Photos keep their own shape and are never cropped. Reusable on any page.
+
+  @example
+  <!-- Add "Service cards" in the theme editor, then add one Card block per service
+       and, optionally, one app block for the booking calendar -->
+{% endcomment %}
+
+{% liquid
+  assign section_settings = section.settings
+  assign custom_class = ''
+  if section_settings.background_color != blank
+    assign custom_class = 'color-custom-' | append: section.id
+    render 'contrast-override', background_color: section_settings.background_color, section_id: section.id
+  endif
+
+  assign card_blocks = section.blocks | where: 'type', 'card'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+%}
+
+<script
+  src="{{ 'service-cards.js' | asset_url }}"
+  type="module"
+></script>
+
+<div class="section-background {{ custom_class }}"></div>
+<div
+  class="section section--page-width service-cards {{ custom_class }}"
+  style="
+    --service-padding-start: {{ section_settings.padding_start }}px;
+    --service-padding-end: {{ section_settings.padding_end }}px;
+    --service-columns: {{ section_settings.columns }};
+    --service-columns-tablet: {% if section_settings.columns == '4' %}2{% else %}{{ section_settings.columns }}{% endif %};
+    --service-columns-phone: {{ section_settings.phone_columns }};
+  "
+  {% if section_settings.anchor_id != blank %}
+    id="{{ section_settings.anchor_id | handleize }}"
+  {% endif %}
+>
+  {% if section_settings.heading != blank %}
+    <h2 class="service-cards__heading">{{ section_settings.heading | escape }}</h2>
+  {% endif %}
+
+  <service-cards
+    class="service-cards__grid"
+    data-booking-hash="book-call"
+  >
+    {% for block in card_blocks %}
+      <article
+        class="service-card"
+        {{ block.shopify_attributes }}
+      >
+        {% if block.settings.image != blank %}
+          <div class="service-card__media">
+            {{
+              block.settings.image
+              | image_url: width: 900
+              | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 30vw, 100vw', loading: 'lazy', alt: block.settings.image.alt
+            }}
+          </div>
+        {% endif %}
+        <div class="service-card__body">
+          {% if block.settings.eyebrow != blank %}
+            <p class="service-card__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+          {% endif %}
+          {% if block.settings.title != blank %}
+            <h3 class="service-card__title">{{ block.settings.title | escape }}</h3>
+          {% endif %}
+          {% if block.settings.text != blank %}
+            <p class="service-card__text">{{ block.settings.text | escape | newline_to_br }}</p>
+          {% endif %}
+          {% if block.settings.price != blank %}
+            <p class="service-card__price">{{ block.settings.price | escape }}</p>
+          {% endif %}
+          {% if block.settings.note != blank %}
+            <p class="service-card__note">{{ block.settings.note | escape | newline_to_br }}</p>
+          {% endif %}
+          {% if block.settings.button_label != blank %}
+            {% if block.settings.opens_booking %}
+              <button
+                type="button"
+                class="button service-card__button"
+                data-open-booking
+              >
+                {{- block.settings.button_label | escape -}}
+              </button>
+            {% else %}
+              <a
+                class="button service-card__button"
+                {% if block.settings.button_link != blank %}
+                  href="{{ block.settings.button_link }}"
+                {% endif %}
+              >
+                {{- block.settings.button_label | escape -}}
+              </a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+
+    <dialog
+      class="service-cards__dialog"
+      data-booking-dialog
+      aria-label="{{ section_settings.dialog_title | escape }}"
+    >
+      <div class="service-cards__dialog-head">
+        <h3 class="service-cards__dialog-title">{{ section_settings.dialog_title | escape }}</h3>
+        <button
+          type="button"
+          class="service-cards__dialog-close button-unstyled"
+          data-close-booking
+          aria-label="{{ section_settings.dialog_close_label | escape }}"
+        >
+          &times;
+        </button>
+      </div>
+      {% if section_settings.dialog_text != blank %}
+        <p class="service-cards__dialog-text">{{ section_settings.dialog_text | escape }}</p>
+      {% endif %}
+      {% if app_blocks.size > 0 %}
+        {% for block in app_blocks %}
+          {% render block %}
+        {% endfor %}
+      {% else %}
+        <p class="service-cards__dialog-text">{{ section_settings.no_calendar_text | escape }}</p>
+      {% endif %}
+    </dialog>
+  </service-cards>
+</div>
+
+{% stylesheet %}
+  .service-cards {
+    padding-block: var(--service-padding-start) var(--service-padding-end);
+  }
+
+  .service-cards__heading {
+    margin: 0 0 2.5rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .service-cards__grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(var(--service-columns-phone, 1), minmax(0, 1fr));
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--brand-radius-lg);
+    background-color: var(--color-brand-white);
+  }
+
+  .service-card__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .service-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .service-card__body > * {
+    margin: 0;
+  }
+
+  .service-card__eyebrow {
+    color: var(--color-brand-berry);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .service-card__title {
+    color: var(--color-brand-forest);
+    font-family: var(--font-heading--family);
+    font-size: var(--font-size--h3, 1.75rem);
+    font-weight: 500;
+  }
+
+  .service-card__price {
+    color: var(--color-brand-forest);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .service-card__note {
+    font-size: 0.9375rem;
+    opacity: 0.8;
+  }
+
+  .service-card__button {
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+
+  .service-card__text {
+    flex: 1;
+  }
+
+  .service-cards__dialog {
+    width: min(100% - 2.5rem, 46rem);
+    max-height: calc(100dvh - 2.5rem);
+    padding: 1.5rem;
+    border: 0;
+    border-radius: var(--brand-radius-lg);
+    background-color: var(--color-brand-paper);
+    overflow: auto;
+  }
+
+  .service-cards__dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+
+  .service-cards__dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .service-cards__dialog-title {
+    margin: 0;
+  }
+
+  .service-cards__dialog-close {
+    padding: 0 0.5rem;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .service-cards__dialog-text {
+    margin-block: 0.75rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .service-cards__grid {
+      grid-template-columns: repeat(var(--service-columns-tablet, 3), minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .service-cards__grid {
+      grid-template-columns: repeat(var(--service-columns, 3), minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Service cards",
+  "class": "section-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Label above the title"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "type": "textarea",
+          "id": "note",
+          "label": "Note under the price"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "checkbox",
+          "id": "opens_booking",
+          "label": "Button opens the booking calendar",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link",
+          "info": "Used when the button does not open the calendar."
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Cards per row on desktop",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "phone_columns",
+      "label": "Cards per row on phone",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor",
+      "info": "Buttons elsewhere can link here, e.g. consultations."
+    },
+    {
+      "type": "header",
+      "content": "Booking calendar window"
+    },
+    {
+      "type": "text",
+      "id": "dialog_title",
+      "label": "Title",
+      "default": "Book your free call"
+    },
+    {
+      "type": "text",
+      "id": "dialog_text",
+      "label": "Text above the calendar"
+    },
+    {
+      "type": "text",
+      "id": "dialog_close_label",
+      "label": "Close button label",
+      "default": "Close"
+    },
+    {
+      "type": "text",
+      "id": "no_calendar_text",
+      "label": "Text when no calendar app block is added",
+      "default": "Online booking is coming soon. Please get in touch to arrange your call."
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "{{ settings.color_palette.color4 }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service cards",
+      "category": "t:categories.text",
+      "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }]
+    }
+  ]
+}
+{% endschema %}

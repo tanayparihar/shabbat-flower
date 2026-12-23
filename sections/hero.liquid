@@ -461,13 +461,17 @@
 
 <div
   id="Hero-{{ section.id }}"
-  class="hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}{% if section.settings.text_above_media_on_mobile %} hero--text-above-mobile{% endif %}"
+  class="hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}{% if section.settings.text_above_media_on_mobile %} hero--text-above-mobile{% endif %}{% if section.settings.phone_text_position != 'auto' %} hero--phone-text-{{ section.settings.phone_text_position }}{% endif %}"
   style="
     --hero-border-style: {{ section.settings.border }};
     --hero-border-width: {{ section.settings.border_width }}px;
     --hero-border-opacity: {{ section.settings.border_opacity }}%;
     --blur-opacity: {{ section.settings.reflection_opacity | divided_by: 100.0 }};
     --hero-media-position: {{ section.settings.media_position_x }}% {{ section.settings.media_position_y }}%;
+    {% if section.settings.phone_custom_focal %}--hero-media-position-phone: {{ section.settings.phone_focal_x }}% {{ section.settings.phone_focal_y }}%;{% endif %}
+    --hero-phone-scrim: {{ section.settings.phone_overlay_strength }}%;
+    --hero-media-zoom: {{ section.settings.media_zoom | divided_by: 100.0 }};
+    --hero-media-zoom-phone: {{ section.settings.phone_media_zoom | divided_by: 100.0 }};
     {% if section.settings.section_height == 'custom' %}
       --hero-min-height: {{ section.settings.section_height_custom }}svh;
     {% elsif section.settings.section_height == "full-screen" %}
@@ -645,6 +649,32 @@
     position: relative;
   }
 
+  /* Zoom: enlarges the photo around its focal point; the frame stays the same size */
+  .hero__media {
+    transform: scale(var(--hero-media-zoom, 1));
+    transform-origin: var(--hero-media-position, center center);
+  }
+
+  /* Phone-only settings: image focal point and where the text sits */
+  @media screen and (max-width: 809px) {
+    .hero__media {
+      object-position: var(--hero-media-position-phone, var(--hero-media-position, center center));
+      transform: scale(var(--hero-media-zoom-phone, 1));
+      transform-origin: var(--hero-media-position-phone, var(--hero-media-position, center center));
+    }
+
+    .hero--phone-text-top:not(.hero--text-above-mobile) .hero__content-wrapper {
+      justify-content: flex-start;
+    }
+
+    .hero--phone-text-center:not(.hero--text-above-mobile) .hero__content-wrapper {
+      justify-content: center;
+    }
+
+    .hero--phone-text-bottom:not(.hero--text-above-mobile) .hero__content-wrapper {
+      justify-content: flex-end;
+    }
+  }
   .hero__media {
     height: 100%;
     width: 100%;
@@ -1223,6 +1253,90 @@
       "max": 100,
       "step": 1,
       "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "media_zoom",
+      "label": "Photo zoom",
+      "info": "Enlarges the photo around its focal point, for example so the flowers look bigger. 100% is the original.",
+      "min": 100,
+      "max": 200,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "phone_media_zoom",
+      "label": "Phone: photo zoom",
+      "min": 100,
+      "max": 200,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "phone_custom_focal",
+      "label": "Phone: use a separate focal point",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "phone_focal_x",
+      "label": "Phone focal point, left to right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%",
+      "visible_if": "{{ section.settings.phone_custom_focal }}"
+    },
+    {
+      "type": "range",
+      "id": "phone_focal_y",
+      "label": "Phone focal point, top to bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%",
+      "visible_if": "{{ section.settings.phone_custom_focal }}"
+    },
+    {
+      "type": "select",
+      "id": "phone_text_position",
+      "label": "Phone: text position",
+      "options": [
+        {
+          "value": "auto",
+          "label": "As designed"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "phone_overlay_strength",
+      "label": "Phone: overlay strength",
+      "info": "Darkness of the fade behind the text on phones, where the page uses one. 0 removes it.",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "default": 60,
       "unit": "%"
     },
     {
