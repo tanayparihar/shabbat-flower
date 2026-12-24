@@ -147,31 +147,15 @@
       "type": "product-list",
       "blocks": {
         "grid_link": {
-          "type": "text",
+          "type": "button",
           "settings": {
-            "text": "<p><a href=\"shopify://pages/consultations\">For events or bigger custom orders, see Consultations. →</a></p>",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "center",
-            "type_preset": "h6",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "italic": false,
-            "max_lines": "0",
-            "text_color": "{{ settings.color_palette.color7 }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 20,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "label": "For events or bigger custom orders, see Consultations. →",
+            "link": "shopify://pages/consultations",
+            "open_in_new_tab": false,
+            "style_class": "button-unstyled",
+            "width": "fit-content",
+            "width_mobile": "fit-content"
+          }
         },
         "static-header": {
           "type": "_product-list-content",
