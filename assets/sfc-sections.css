@@ -287,3 +287,16 @@
     [class*="_card_button"] :is(button, a) {font-size: 0.75rem; letter-spacing: 0.04em; line-height: 1.2; padding: 0; width: 100%; justify-content: space-between; opacity: 1;}
   }
 }
+
+/* Phone: compact Order Once composition cards, single-line button (M1) */
+@media (max-width: 749px) {
+  [id$="__compositions"] .resource-list--grid {
+    column-gap: 0.625rem; row-gap: 1rem;
+    [class*="_card_type"], [class*="_card_title"], [class*="_card_summary"], [class*="_card_price"], [class*="_card_button"] {padding-inline: 0.625rem !important;}
+    [class*="_card_type"] > *, [class*="_card_type"] {font-size: 0.75rem; letter-spacing: 0.08em;}
+    [class*="_card_title"] > * {font-size: 1rem !important; line-height: 1.2;}
+    [class*="_card_summary"] > *, [class*="_card_price"] > * {font-size: 0.8125rem !important; line-height: 1.3;}
+    [class*="_card_button"] {padding-block-end: 0.625rem !important;}
+    [class*="_card_button"] :is(button, a) {font-size: 0.75rem !important; letter-spacing: 0.04em !important; padding: 0.625rem 0.5rem !important; width: 100%; white-space: nowrap; min-height: 0 !important;}
+  }
+}
