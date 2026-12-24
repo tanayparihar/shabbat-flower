@@ -1843,13 +1843,6 @@
             "image": "shopify://shop_images/made_by_hand_sent_with_love_6.webp",
             "alt": ""
           }
-        },
-        "photo_7": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/home_page_gallery_cafe_flowers.jpg",
-            "alt": ""
-          }
         }
       },
       "block_order": [
@@ -1858,8 +1851,7 @@
         "photo_3",
         "photo_4",
         "photo_5",
-        "photo_6",
-        "photo_7"
+        "photo_6"
       ],
       "name": "Studio photos",
       "settings": {
