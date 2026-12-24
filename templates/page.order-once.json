@@ -39,33 +39,6 @@
           },
           "blocks": {}
         },
-        "hero_note": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Order at least 3 days ahead. We deliver Fridays and Mondays.</p>",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "left",
-            "type_preset": "custom",
-            "font": "var(--font-body--family)",
-            "font_size": "1.375rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "balance",
-            "italic": false,
-            "max_lines": "0",
-            "text_color": "{{ settings.color_palette.foreground }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 48,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
         "hero_subheading": {
           "type": "text",
           "settings": {
@@ -87,6 +60,33 @@
             "background_color": "#00000026",
             "corner_radius": 0,
             "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "hero_note": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Order at least 3 days ahead. We deliver Fridays and Mondays.</p>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.375rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "balance",
+            "italic": false,
+            "max_lines": "0",
+            "text_color": "{{ settings.color_palette.foreground }}",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 48,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
@@ -121,8 +121,15 @@
         "section_width": "page-width",
         "section_height": "custom",
         "text_above_media_on_mobile": false,
-        "media_position_x": 75,
-        "media_position_y": 50,
+        "media_position_x": 60,
+        "media_position_y": 15,
+        "media_zoom": 130,
+        "phone_media_zoom": 100,
+        "phone_custom_focal": true,
+        "phone_focal_x": 70,
+        "phone_focal_y": 50,
+        "phone_text_position": "bottom",
+        "phone_overlay_strength": 0,
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
@@ -133,12 +140,7 @@
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 90,
-        "padding-block-end": 56,
-        "phone_custom_focal": true,
-        "phone_focal_x": 70,
-        "phone_focal_y": 50,
-        "phone_text_position": "bottom",
-        "phone_overlay_strength": 0
+        "padding-block-end": 56
       }
     },
     "compositions": {
@@ -1390,6 +1392,7 @@
       ],
       "name": "Nefesh Jardin cards",
       "settings": {
+        "icon": "shopify://shop_images/Nefesh_Jardin_logo.svg",
         "label": "Nefesh Jardin",
         "heading": "Personal message on Joanne’s cards",
         "text": "<p>Nefesh Jardin is Joanne’s own creation, inspired by her background and her floristry. Add a personal message on a botanical art card by Joanne to any order.</p>",
@@ -1398,8 +1401,7 @@
         "layout": "side",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
-        "padding_end": 100,
-        "icon": "shopify://shop_images/Nefesh_Jardin_logo.svg"
+        "padding_end": 100
       }
     },
     "flower_care": {
