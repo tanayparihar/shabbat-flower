@@ -235,7 +235,13 @@
 
     .photo-strip__track {
       flex: 1;
+      align-items: center;
       min-height: 26.875rem;
+    }
+
+    /* Zig-zag around the heading line: odd photos up, even photos down */
+    .photo-strip__photo:nth-child(odd) {
+      margin-block-end: 3.125rem;
     }
   }
 
