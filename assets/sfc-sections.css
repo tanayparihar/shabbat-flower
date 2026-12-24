@@ -281,7 +281,7 @@
 @media (max-width: 749px) {
   [id$="__compositions"] .resource-list--grid,
   [id$="__friday_table"] .resource-list--grid {
-    column-gap: 0.625rem; row-gap: 1rem;
+    column-gap: 0.75rem !important; row-gap: 0.75rem !important;
     .product-type, .product-summary, .product-button, .text-block {
       --padding-inline-start: 0.75rem !important; --padding-inline-end: 0.75rem !important; padding-inline: 0.75rem !important;
     }
