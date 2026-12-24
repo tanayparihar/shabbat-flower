@@ -1819,24 +1819,28 @@
         "photo_3": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/made_by_hand_sent_with_love_3.webp",
             "alt": ""
           }
         },
         "photo_4": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/made_by_hand_sent_with_love_4.webp",
             "alt": ""
           }
         },
         "photo_5": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/made_by_hand_sent_with_love_5.webp",
             "alt": ""
           }
         },
         "photo_6": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/made_by_hand_sent_with_love_6.webp",
             "alt": ""
           }
         },
