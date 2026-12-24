@@ -178,6 +178,13 @@
         "text_above_media_on_mobile": false,
         "media_position_x": 73,
         "media_position_y": 68,
+        "media_zoom": 100,
+        "phone_media_zoom": 100,
+        "phone_custom_focal": false,
+        "phone_focal_x": 50,
+        "phone_focal_y": 50,
+        "phone_text_position": "auto",
+        "phone_overlay_strength": 60,
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
@@ -1798,43 +1805,46 @@
         "photo_1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/made_by_hand_sent_with_love_1.jpg"
+            "image": "shopify://shop_images/made_by_hand_sent_with_love_1.webp",
+            "alt": ""
           }
         },
         "photo_2": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/made_by_hand_sent_with_love_2.jpg"
+            "image": "shopify://shop_images/made_by_hand_sent_with_love_2.webp",
+            "alt": ""
           }
         },
         "photo_3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/made_by_hand_sent_with_love_3.jpg"
+            "alt": ""
           }
         },
         "photo_4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/made_by_hand_sent_with_love_4.jpg"
+            "alt": ""
           }
         },
         "photo_5": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/made_by_hand_sent_with_love_5.jpg"
+            "alt": ""
           }
         },
         "photo_6": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/made_by_hand_sent_with_love_6.jpg"
+            "alt": ""
           }
         },
         "photo_7": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/home_page_gallery_cafe_flowers.jpg"
+            "image": "shopify://shop_images/home_page_gallery_cafe_flowers.jpg",
+            "alt": ""
           }
         }
       },
