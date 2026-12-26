@@ -29,7 +29,7 @@
 
 <div class="section-background {{ custom_class }}"></div>
 <div
-  class="section section--page-width service-cards {{ custom_class }}"
+  class="section section--page-width service-cards{% if section_settings.price_style == 'label' %} service-cards--price-label{% endif %} {{ custom_class }}"
   style="
     --service-padding-start: {{ section_settings.padding_start }}px;
     --service-padding-end: {{ section_settings.padding_end }}px;
@@ -70,11 +70,18 @@
           {% if block.settings.title != blank %}
             <h3 class="service-card__title">{{ block.settings.title | escape }}</h3>
           {% endif %}
+          {% if section_settings.price_style == 'label' %}
+            {% if block.settings.price != blank %}
+              <p class="service-card__price">{{ block.settings.price | escape }}</p>
+            {% endif %}
+          {% endif %}
           {% if block.settings.text != blank %}
             <p class="service-card__text">{{ block.settings.text | escape | newline_to_br }}</p>
           {% endif %}
-          {% if block.settings.price != blank %}
-            <p class="service-card__price">{{ block.settings.price | escape }}</p>
+          {% if section_settings.price_style != 'label' %}
+            {% if block.settings.price != blank %}
+              <p class="service-card__price">{{ block.settings.price | escape }}</p>
+            {% endif %}
           {% endif %}
           {% if block.settings.note != blank %}
             <p class="service-card__note">{{ block.settings.note | escape | newline_to_br }}</p>
@@ -156,6 +163,7 @@
     overflow: hidden;
     border-radius: var(--brand-radius-lg);
     background-color: var(--color-brand-white);
+    box-shadow: 0 0.5rem 1.5rem rgb(var(--color-brand-warm-dark-rgb) / 0.06);
   }
 
   .service-cards__grid--equal-images .service-card__media {
@@ -199,12 +207,22 @@
   }
 
   .service-card__price {
-    color: var(--color-brand-berry);
+    color: var(--color-brand-warm-dark);
     font-family: var(--font-heading--family);
     font-size: 1.75rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.1;
+  }
+
+  .service-cards--price-label .service-card__price {
+    color: var(--color-brand-berry);
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
 
   .service-card__note {
@@ -218,7 +236,7 @@
   }
 
   .service-card__text {
-    flex: 1;
+    flex: 0 1 auto;
   }
 
   .service-cards__dialog {
@@ -361,6 +379,16 @@
         }
       ],
       "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "price_style",
+      "label": "Price style",
+      "options": [
+        { "value": "headline", "label": "Headline, after the text" },
+        { "value": "label", "label": "Small label, under the title" }
+      ],
+      "default": "headline"
     },
     {
       "type": "checkbox",

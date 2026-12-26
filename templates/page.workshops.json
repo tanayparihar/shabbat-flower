@@ -255,7 +255,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,
@@ -451,7 +451,7 @@
         "border_color": "",
         "border_radius": 0,
         "padding-block-start": 100,
-        "padding-block-end": 100
+        "padding-block-end": 0
       }
     },
     "workshop_cards": {
@@ -531,9 +531,10 @@
         "dialog_text": "",
         "dialog_close_label": "Close",
         "no_calendar_text": "",
-        "background_color": "{{ settings.color_palette.color4 }}",
-        "padding_start": 100,
-        "padding_end": 100
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding_start": 48,
+        "padding_end": 100,
+        "price_style": "label"
       }
     },
     "workshop_details": {
@@ -573,7 +574,7 @@
         "button_label": "Enquire about a workshop",
         "button_link": "#workshop-enquiry",
         "note": "",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "padding_start": 100,
         "padding_end": 100
       }
@@ -680,363 +681,10 @@
             "fb_title",
             "fb_body"
           ]
-        },
-        "fb_options": {
-          "type": "group",
-          "name": "Floral bar options",
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 24,
-            "width": "custom",
-            "custom_width": 84,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "fb_a": {
-              "type": "group",
-              "name": "Option A",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "gap": 16,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color5 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 16,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 28,
-                "padding-block-end": 28,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
-              },
-              "blocks": {
-                "fb_a_img": {
-                  "type": "image",
-                  "settings": {
-                    "image": "shopify://shop_images/floral_bar_b3d182aa-1556-4fc4-b3ac-3280840ef9b8.jpg",
-                    "link": "",
-                    "image_ratio": "adapt",
-                    "screen_height": 0,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 12,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "option_a_title": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Option A</h3>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "balance",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color1 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "option_a_price": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>$35 per person</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color3 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "option_a_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Joanne brings everything, flowers, tools, vessels, sets up, and leaves your group to it. She returns afterward to collect the vessels, included at no extra cost nearby with minimal wait; a strike fee applies if she needs to travel far or wait around for pickup.</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "fb_a_img",
-                "option_a_title",
-                "option_a_price",
-                "option_a_text"
-              ]
-            },
-            "fb_b": {
-              "type": "group",
-              "name": "Option B",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "gap": 16,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color5 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 16,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 28,
-                "padding-block-end": 28,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
-              },
-              "blocks": {
-                "fb_b_img": {
-                  "type": "image",
-                  "settings": {
-                    "image": "shopify://shop_images/floral_bar_results_ccb73649-c604-44ce-8ae1-5ce6d7bdd113.jpg",
-                    "link": "",
-                    "image_ratio": "adapt",
-                    "screen_height": 0,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 12,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "option_b_title": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Option B</h3>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "balance",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color1 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "option_b_price": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>$35 per person plus $100 per hour</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color3 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "option_b_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Same as Option A, but Joanne stays and helps guests throughout.</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "italic": false,
-                    "max_lines": "0",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "fb_b_img",
-                "option_b_title",
-                "option_b_price",
-                "option_b_text"
-              ]
-            }
-          },
-          "block_order": [
-            "fb_a",
-            "fb_b"
-          ]
         }
       },
       "block_order": [
-        "fb_head",
-        "fb_options"
+        "fb_head"
       ],
       "name": "Floral Bar",
       "settings": {
@@ -1066,7 +714,7 @@
         "border_color": "",
         "border_radius": 0,
         "padding-block-start": 100,
-        "padding-block-end": 100
+        "padding-block-end": 0
       }
     },
     "enquiry_forms": {
@@ -1817,16 +1465,16 @@
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
+                    "type_preset": "custom",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "1.75rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
                     "italic": false,
                     "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color3 }}",
+                    "text_color": "{{ settings.color_palette.color6 }}",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
@@ -1917,16 +1565,16 @@
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
+                    "type_preset": "custom",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "1.75rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
                     "italic": false,
                     "max_lines": "0",
-                    "text_color": "{{ settings.color_palette.color3 }}",
+                    "text_color": "{{ settings.color_palette.color6 }}",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
@@ -1983,9 +1631,9 @@
             "link": "#floral-bar-enquiry",
             "open_in_new_tab": false,
             "style_class": "button",
-            "custom_button_background": "{{ settings.color_palette.foreground }}",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
+            "custom_button_background": "{{ settings.color_palette.color3 }}",
+            "custom_button_text": "{{ settings.color_palette.color5 }}",
+            "custom_button_border": "{{ settings.color_palette.color3 }}",
             "link_text_color": "",
             "width": "fit-content",
             "custom_width": 100,
@@ -2028,6 +1676,58 @@
         "padding-block-start": 80,
         "padding-block-end": 80
       }
+    },
+    "floral_bar_cards": {
+      "type": "service-cards",
+      "blocks": {
+        "card_a": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/floral_bar_b3d182aa-1556-4fc4-b3ac-3280840ef9b8.jpg",
+            "eyebrow": "Option A",
+            "title": "$35 per person",
+            "text": "Joanne brings everything, flowers, tools, vessels, sets up, and leaves your group to it. She returns afterward to collect the vessels, included at no extra cost nearby with minimal wait; a strike fee applies if she needs to travel far or wait around for pickup.",
+            "price": "",
+            "note": "",
+            "button_label": "",
+            "opens_booking": false,
+            "button_link": ""
+          }
+        },
+        "card_b": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/floral_bar_results_ccb73649-c604-44ce-8ae1-5ce6d7bdd113.jpg",
+            "eyebrow": "Option B",
+            "title": "$35 per person plus $100 per hour",
+            "text": "Same as Option A, but Joanne stays and helps guests throughout.",
+            "price": "",
+            "note": "",
+            "button_label": "",
+            "opens_booking": false,
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_a",
+        "card_b"
+      ],
+      "settings": {
+        "heading": "",
+        "columns": "2",
+        "price_style": "headline",
+        "equal_images": false,
+        "phone_columns": "1",
+        "anchor_id": "",
+        "dialog_title": "",
+        "dialog_text": "",
+        "dialog_close_label": "Close",
+        "no_calendar_text": "",
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding_start": 48,
+        "padding_end": 100
+      }
     }
   },
   "order": [
@@ -2037,6 +1737,7 @@
     "workshop_cards",
     "workshop_details",
     "floral_bar",
+    "floral_bar_cards",
     "floral_bar_details",
     "enquiry_forms",
     "faq",
