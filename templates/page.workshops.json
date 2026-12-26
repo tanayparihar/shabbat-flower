@@ -158,6 +158,13 @@
         "text_above_media_on_mobile": false,
         "media_position_x": 50,
         "media_position_y": 50,
+        "media_zoom": 100,
+        "phone_media_zoom": 100,
+        "phone_custom_focal": false,
+        "phone_focal_x": 50,
+        "phone_focal_y": 50,
+        "phone_text_position": "auto",
+        "phone_overlay_strength": 60,
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
@@ -453,7 +460,7 @@
         "card_bouquet": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_2.jpg",
+            "image": "shopify://shop_images/workshops_carousel_2.webp",
             "eyebrow": "",
             "title": "Handtied Bouquet",
             "text": "A classic, giftable skill, gathering and wrapping a bouquet by hand. Simple market-wrap technique, wrapping paper only, no vases included.",
@@ -481,7 +488,7 @@
         "card_centrepiece": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_3.jpg",
+            "image": "shopify://shop_images/workshops_carousel_3.webp",
             "eyebrow": "",
             "title": "Centrepiece",
             "text": "Building a full arrangement in a vessel, best for a group that wants to get into the design side of things.",
@@ -495,7 +502,7 @@
         "card_byo": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_1.jpg",
+            "image": "shopify://shop_images/workshops_carousel_1.webp",
             "eyebrow": "",
             "title": "BYO Workshop",
             "text": "Your group supplies the flowers, Joanne tells you what and how much to buy beforehand, then leads the session.",
@@ -516,10 +523,10 @@
       "name": "Workshops",
       "settings": {
         "heading": "",
-        "anchor_id": "workshop-types",
         "columns": "4",
-        "phone_columns": "2",
         "equal_images": true,
+        "phone_columns": "2",
+        "anchor_id": "workshop-types",
         "dialog_title": "",
         "dialog_text": "",
         "dialog_close_label": "Close",
@@ -535,7 +542,6 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "icon": "",
             "title": "Sessions & booking",
             "description": "Sessions run 1 to 2 hours depending on size, complexity, and level. Booked by request, at least 2 weeks ahead, a 50% deposit in advance to hold the date. Cancellations need at least 10 days notice."
           }
@@ -543,7 +549,6 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "icon": "",
             "title": "Group size",
             "description": "Minimum 10, maximum 20 guests, pricing may vary outside that range."
           }
@@ -551,7 +556,6 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "icon": "",
             "title": "What we’d ask from you",
             "description": "Tables and chairs, water access, trash cans, good lighting, a clean workspace. Indoors or outdoors, shaded. You’re welcome to bring your own food and drink for the group."
           }
@@ -1412,14 +1416,14 @@
       ],
       "settings": {
         "anchor": "plan",
+        "popup": true,
+        "close_label": "Close",
         "eyebrow": "Private bookings",
         "heading": "Plan your workshop or Floral Bar",
         "text": "No live checkout: final price depends on confirmed headcount. Joanne reviews your request, confirms the date, and replies with a full quote by email.",
         "background_color": "{{ settings.color_palette.background }}",
         "padding_start": 100,
-        "padding_end": 100,
-        "popup": true,
-        "close_label": "Close"
+        "padding_end": 100
       }
     },
     "faq": {
@@ -1900,31 +1904,36 @@
         "photo_1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_1.jpg"
+            "image": "shopify://shop_images/workshops_carousel_1.webp",
+            "alt": ""
           }
         },
         "photo_2": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_2.jpg"
+            "image": "shopify://shop_images/workshops_carousel_2.webp",
+            "alt": ""
           }
         },
         "photo_3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_3.jpg"
+            "image": "shopify://shop_images/workshops_carousel_3.webp",
+            "alt": ""
           }
         },
         "photo_4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_4.jpg"
+            "image": "shopify://shop_images/workshops_carousel_4.webp",
+            "alt": ""
           }
         },
         "photo_6": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/workshops_carousel_6.jpg"
+            "image": "shopify://shop_images/workshops_carousel_6.webp",
+            "alt": ""
           }
         }
       },
