@@ -12,6 +12,84 @@
  */
 {
   "sections": {
+    "about_hero": {
+      "type": "hero",
+      "blocks": {
+        "hero_heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>Every arrangement<br/>begins with a feeling.</h1>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "h1",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "italic": false,
+            "max_lines": "0",
+            "text_color": "{{ settings.color_palette.color1 }}",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hero_heading"
+      ],
+      "name": "About hero",
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/hero_image_home_mobile.jpg",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "section_width": "page-width",
+        "section_height": "custom",
+        "text_above_media_on_mobile": false,
+        "media_position_x": 73,
+        "media_position_y": 68,
+        "media_zoom": 100,
+        "phone_media_zoom": 100,
+        "phone_custom_focal": false,
+        "phone_focal_x": 50,
+        "phone_focal_y": 50,
+        "phone_text_position": "top",
+        "phone_overlay_strength": 60,
+        "section_height_custom": 80,
+        "section_height_mobile": 70,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": false,
+        "overlay_color": "#f8f5f1e6",
+        "overlay_style": "gradient",
+        "gradient_direction": "to right",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 90,
+        "padding-block-end": 90
+      }
+    },
     "about_story": {
       "type": "section",
       "name": "About story",
@@ -52,33 +130,6 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "about_heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h1>Every arrangement<br/>begins with a feeling.</h1>",
-                "text_color": "{{ settings.color_palette.color1 }}",
-                "width": "100%",
-                "max_width": "none",
-                "alignment": "center",
-                "type_preset": "h1",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0,
-                "max_lines": "0",
-                "italic": false
-              },
-              "blocks": {}
-            },
             "about_opening": {
               "type": "group",
               "name": "Opening",
@@ -261,7 +312,69 @@
                 "italic": false
               },
               "blocks": {}
-            },
+            }
+          },
+          "block_order": [
+            "about_opening",
+            "about_roots"
+          ]
+        }
+      },
+      "block_order": [
+        "about_content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "page-width",
+        "section_height": "",
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "about_studio": {
+      "type": "section",
+      "name": "Studio practice",
+      "blocks": {
+        "about_content": {
+          "type": "group",
+          "name": "Story",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 100,
+            "width": "custom",
+            "custom_width": 92,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "open_in_new_tab": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
             "about_studio": {
               "type": "group",
               "name": "Studio",
@@ -386,100 +499,266 @@
                 }
               },
               "block_order": [
-                "about_studio_text",
-                "about_studio_image"
+                "about_studio_image",
+                "about_studio_text"
               ]
-            },
-            "about_market": {
-              "type": "text",
+            }
+          },
+          "block_order": [
+            "about_studio"
+          ]
+        }
+      },
+      "block_order": [
+        "about_content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "page-width",
+        "section_height": "",
+        "background_color": "{{ settings.color_palette.color4 }}",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "about_market": {
+      "type": "section",
+      "name": "Market and garden",
+      "blocks": {
+        "about_content": {
+          "type": "group",
+          "name": "Story",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 100,
+            "width": "custom",
+            "custom_width": 92,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "open_in_new_tab": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "about_market_grid": {
+              "type": "group",
+              "name": "Market and garden",
               "settings": {
-                "text": "<p>Every Wednesday I go to the downtown flower market. I lay everything out on the table and start pairing colours. I take my time. I touch the stems, check the freshness, test combinations. I know most of the vendors by name: many from Mexico, some from South America, some from as far as Poland. The picking is where the arrangement begins, long before I touch a single stem at home.</p>",
-                "text_color": "",
-                "width": "100%",
-                "max_width": "none",
-                "alignment": "left",
-                "type_preset": "custom",
-                "font": "var(--font-body--family)",
-                "font_size": "1.25rem",
-                "line_height": "loose",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0,
-                "max_lines": "0",
-                "italic": false
-              },
-              "blocks": {}
-            },
-            "about_market_image": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/flowers_from_the_market.jpg",
-                "image_ratio": "adapt",
-                "width": "custom",
-                "custom_width": 45,
+                "content_direction": "row",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "center",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 40,
+                "width": "fill",
+                "custom_width": 100,
                 "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
                 "border": "none",
-                "border_radius": 8,
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "open_in_new_tab": false,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
-              "blocks": {}
-            },
-            "about_colour": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Colour leads everything. Always. Sometimes I feel purple. Sometimes warm and golden. Sometimes something sharp and unexpected. The colour finds me first, and the arrangement follows from there. That is the only way I know how to work.</p><p>When I work with flowers my head travels somewhere else. My architecture training, my eye for interiors, my instinct for colour. It all meets there. Every arrangement reflects that particular week. My mood, my energy, whatever that Friday asked for.</p><p>I do not recreate arrangements, even my own. Every piece belongs to the moment it was made in—the flowers at the market that morning, the light in the studio, what the week brought. What stays consistent is the style and the eye behind it. You will always get something that is unmistakably mine.</p>",
-                "text_color": "",
-                "width": "100%",
-                "max_width": "none",
-                "alignment": "left",
-                "type_preset": "custom",
-                "font": "var(--font-body--family)",
-                "font_size": "1.25rem",
-                "line_height": "loose",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0,
-                "max_lines": "0",
-                "italic": false
+              "blocks": {
+                "about_market_img1": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/flowers_from_the_market.jpg",
+                    "image_ratio": "adapt",
+                    "width": "custom",
+                    "custom_width": 47,
+                    "width_mobile": "fill",
+                    "height": "fit",
+                    "border": "none",
+                    "border_radius": 8,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "about_market_img2": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/Garden.jpg",
+                    "image_ratio": "adapt",
+                    "width": "custom",
+                    "custom_width": 47,
+                    "width_mobile": "fill",
+                    "height": "fit",
+                    "border": "none",
+                    "border_radius": 8,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "about_market_text1": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Every Wednesday I go to the downtown flower market. I lay everything out on the table and start pairing colours. I take my time. I touch the stems, check the freshness, test combinations. I know most of the vendors by name: many from Mexico, some from South America, some from as far as Poland. The picking is where the arrangement begins, long before I touch a single stem at home.</p>",
+                    "text_color": "",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "loose",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "max_lines": "0",
+                    "italic": false
+                  },
+                  "blocks": {}
+                },
+                "about_market_text2": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Colour leads everything. Always. Sometimes I feel purple. Sometimes warm and golden. Sometimes something sharp and unexpected. The colour finds me first, and the arrangement follows from there. That is the only way I know how to work.</p><p>When I work with flowers my head travels somewhere else. My architecture training, my eye for interiors, my instinct for colour. It all meets there. Every arrangement reflects that particular week. My mood, my energy, whatever that Friday asked for.</p><p>I do not recreate arrangements, even my own. Every piece belongs to the moment it was made in—the flowers at the market that morning, the light in the studio, what the week brought. What stays consistent is the style and the eye behind it. You will always get something that is unmistakably mine.</p>",
+                    "text_color": "",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "loose",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "max_lines": "0",
+                    "italic": false
+                  },
+                  "blocks": {}
+                }
               },
-              "blocks": {}
-            },
-            "about_garden_image": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/Garden.jpg",
-                "image_ratio": "adapt",
-                "width": "custom",
-                "custom_width": 45,
-                "width_mobile": "fill",
-                "height": "fit",
-                "border": "none",
-                "border_radius": 8,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
+              "block_order": [
+                "about_market_img1",
+                "about_market_img2",
+                "about_market_text1",
+                "about_market_text2"
+              ]
+            }
+          },
+          "block_order": [
+            "about_market_grid"
+          ]
+        }
+      },
+      "block_order": [
+        "about_content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "page-width",
+        "section_height": "",
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "about_closing": {
+      "type": "section",
+      "name": "Closing",
+      "blocks": {
+        "about_content": {
+          "type": "group",
+          "name": "Story",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 40,
+            "width": "custom",
+            "custom_width": 92,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "open_in_new_tab": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
             "about_closing": {
               "type": "group",
               "name": "Closing words",
@@ -639,49 +918,80 @@
                   },
                   "blocks": {}
                 },
-                "about_explore_link": {
-                  "type": "text",
+                "about_explore_buttons": {
+                  "type": "group",
+                  "name": "Buttons",
                   "settings": {
-                    "text": "<p><a href=\"/pages/order-once\">Order Once →</a></p>",
-                    "text_color": "{{ settings.color_palette.color3 }}",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "center",
-                    "type_preset": "h6",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
+                    "content_direction": "row",
+                    "vertical_on_mobile": false,
+                    "horizontal_alignment": "center",
+                    "vertical_alignment": "center",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "gap": 14,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "background_media": "none",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 0,
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "open_in_new_tab": false,
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0,
-                    "max_lines": "0",
-                    "italic": false
+                    "padding-inline-end": 0
                   },
-                  "blocks": {}
+                  "blocks": {
+                    "about_btn_subscribe": {
+                      "type": "button",
+                      "settings": {
+                        "label": "Subscribe",
+                        "link": "shopify://pages/subscribe",
+                        "open_in_new_tab": false,
+                        "style_class": "button",
+                        "width": "fit-content",
+                        "width_mobile": "fit-content"
+                      },
+                      "blocks": {}
+                    },
+                    "about_btn_order": {
+                      "type": "button",
+                      "settings": {
+                        "label": "Order Once",
+                        "link": "shopify://pages/order-once",
+                        "open_in_new_tab": false,
+                        "style_class": "button-secondary",
+                        "width": "fit-content",
+                        "width_mobile": "fit-content"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "about_btn_subscribe",
+                    "about_btn_order"
+                  ]
                 }
               },
               "block_order": [
                 "about_explore_text",
-                "about_explore_link"
+                "about_explore_buttons"
               ]
             }
           },
           "block_order": [
-            "about_heading",
-            "about_opening",
-            "about_roots",
-            "about_studio",
-            "about_market",
-            "about_market_image",
-            "about_colour",
-            "about_garden_image",
             "about_closing",
             "about_explore"
           ]
@@ -697,13 +1007,17 @@
         "gap": 0,
         "section_width": "page-width",
         "section_height": "",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "padding-block-start": 100,
         "padding-block-end": 100
       }
     }
   },
   "order": [
-    "about_story"
+    "about_hero",
+    "about_story",
+    "about_studio",
+    "about_market",
+    "about_closing"
   ]
 }

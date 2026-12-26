@@ -249,7 +249,7 @@
             "zip_note": {
               "type": "text",
               "settings": {
-                "text": "<p>We deliver across select areas in Los Angeles. Check your recipient’s area here.</p>",
+                "text": "<p>We deliver across select areas in Los Angeles. Check your recipient’s area <a href=\"/pages/build-gift#build-gift\">here</a>.</p>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "center",
@@ -280,32 +280,12 @@
                 "custom_liquid": ""
               },
               "blocks": {}
-            },
-            "smart_zipcode_tracker_star_rating_zip1": {
-              "type": "shopify://apps/smart-zipcode-tracker/blocks/star_rating/6c1cea7c-ccbe-4a71-a72d-e732de2b5839",
-              "settings": {
-                "widget_position": "Customized",
-                "palceholder_text": "Enter Your Zipcode",
-                "only_for_text": "DELIVERY OPTIONS",
-                "show_delivery_icons": true,
-                "icons_select": "🚚",
-                "button_for_extention": "Check",
-                "succes_massege": "We deliver to your zipcode.",
-                "failure_massage": "Unfortunately we do not ship to your zipcode.",
-                "request_button": "Request Zipcode",
-                "request_add_zipcode": "Add Zipcode",
-                "request_name": "Name",
-                "request_zipcode": "Zipcode",
-                "request_submit": "Submit",
-                "service_check": "Check whether we deliver/service in your area"
-              }
             }
           },
           "block_order": [
             "club_statement",
             "zip_note",
-            "zip_checker",
-            "smart_zipcode_tracker_star_rating_zip1"
+            "zip_checker"
           ]
         }
       },
