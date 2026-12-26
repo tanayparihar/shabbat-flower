@@ -177,6 +177,13 @@
         "text_above_media_on_mobile": false,
         "media_position_x": 70,
         "media_position_y": 50,
+        "media_zoom": 100,
+        "phone_media_zoom": 100,
+        "phone_custom_focal": false,
+        "phone_focal_x": 50,
+        "phone_focal_y": 50,
+        "phone_text_position": "auto",
+        "phone_overlay_strength": 60,
         "section_height_custom": 85,
         "section_height_mobile": 80,
         "background_color": "rgba(0,0,0,0)",
@@ -301,7 +308,7 @@
           }
         },
         "booking_calendar": {
-          "type": "shopify://apps/easy-appointment-booking/blocks/event_calendar/cc7b690c-65b5-4bb4-a46c-1e4bd73e1c12",
+          "type": "shopify://apps/easy-appointments/blocks/event_calendar/cc7b690c-65b5-4bb4-a46c-1e4bd73e1c12",
           "settings": {
             "height": 600,
             "iframe_title": "Easy Appointment Booking Calendar",
@@ -333,6 +340,9 @@
       "name": "Consultation options",
       "settings": {
         "heading": "",
+        "columns": "3",
+        "equal_images": false,
+        "phone_columns": "1",
         "anchor_id": "consultations",
         "dialog_title": "Book your free call",
         "dialog_text": "Available Mondays, 10:30am–12:30pm LA time. Book at least 24 hours in advance.",
@@ -365,6 +375,8 @@
       ],
       "settings": {
         "anchor": "project-enquiry",
+        "popup": false,
+        "close_label": "Close",
         "eyebrow": "Full project",
         "heading": "Enquire about a full project",
         "text": "No payment at this step. Joanne usually responds within 48 hours via text message or email.",
@@ -767,31 +779,29 @@
         "photo_1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Consultations_carousel_1.jpg"
+            "image": "shopify://shop_images/Consultations_carousel_1.jpg",
+            "alt": ""
           }
         },
         "photo_2": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/consultations_carousel_2.jpg"
+            "image": "shopify://shop_images/consultations_carousel_2.webp",
+            "alt": ""
           }
         },
         "photo_3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/consultations_carousel_3.jpg"
+            "image": "shopify://shop_images/consultations_carousel_3.webp",
+            "alt": ""
           }
         },
         "photo_4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/consultations_carousel5.jpg"
-          }
-        },
-        "photo_5": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/Consultations_carousel_4.jpg"
+            "image": "shopify://shop_images/consultations_carousel_5.webp",
+            "alt": ""
           }
         }
       },
@@ -799,8 +809,7 @@
         "photo_1",
         "photo_2",
         "photo_3",
-        "photo_4",
-        "photo_5"
+        "photo_4"
       ],
       "name": "Recent events",
       "settings": {
