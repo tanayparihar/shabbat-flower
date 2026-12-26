@@ -313,3 +313,32 @@
     .product-button .button-unstyled {width: 100%; justify-content: space-between;}
   }
 }
+
+/* Workshops: centred intro text and numbers sitting on the connecting line (Framer) */
+.tpl-page-workshops [id$="__workshops"] [class*="ws_body"] {max-width: 40rem; margin-inline: auto;}
+.tpl-page-workshops [id$="__workshop_details"] {
+  .how-it-works__icon-row {display: none;}
+  .how-it-works__step {gap: 1.5rem;}
+  @media (min-width: 750px) {
+    .how-it-works__steps {gap: 2.5rem 0;}
+    .how-it-works__number {
+      display: flex; align-items: center; align-self: stretch; gap: 1rem;
+      &::before, &::after {content: ''; flex: 1; height: 1px; background-color: var(--color-brand-berry);}
+    }
+    .how-it-works__title, .how-it-works__description {padding-inline: 1rem;}
+  }
+}
+
+/* Body text as in Framer: 0.02em tracking, 1.45 leading, Plus Jakarta alternates (lighter, more open look) */
+body {font-feature-settings: "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;}
+.text-block.custom-typography p,
+.service-card__text,
+.service-card__note,
+.how-it-works__description {letter-spacing: 0.02em; line-height: 1.45;}
+.service-card__note {letter-spacing: 0;}
+[class*="fb_size_label"] p, [class*="fb_ask_label"] p {letter-spacing: -0.01em; line-height: 1.2;}
+
+/* Consultations hero: text starts at the top left, as in Framer */
+.tpl-page-consultations [id$="__hero"] {
+  @media (min-width: 810px) {.hero__content-wrapper {justify-content: flex-start; padding-block-start: 4rem;}}
+}

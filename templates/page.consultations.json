@@ -130,9 +130,9 @@
                 "link": "#consultations",
                 "open_in_new_tab": false,
                 "style_class": "button",
-                "custom_button_background": "{{ settings.color_palette.color3 }}",
-                "custom_button_text": "{{ settings.color_palette.color5 }}",
-                "custom_button_border": "{{ settings.color_palette.color3 }}",
+                "custom_button_background": "{{ settings.color_palette.color5 }}",
+                "custom_button_text": "{{ settings.color_palette.color1 }}",
+                "custom_button_border": "{{ settings.color_palette.color5 }}",
                 "link_text_color": "",
                 "width": "fit-content",
                 "custom_width": 100,
@@ -246,7 +246,7 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": false,
@@ -268,7 +268,7 @@
         "card_free": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/consultation_only.jpg",
+            "image": "shopify://shop_images/consultations_carousel_2.webp",
             "eyebrow": "Free 20-minute call",
             "title": "Not sure where to start?",
             "text": "A short call to talk through your event, no cost, no commitment. Half the time, this is all it takes to point you in the right direction. If you need more, we’ll go from there.",
@@ -282,7 +282,7 @@
         "card_online": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/consultation_and_delivery.jpg",
+            "image": "shopify://shop_images/consultation_only.jpg",
             "eyebrow": "Online consultation",
             "title": "Guidance and advice",
             "text": "Sometimes you simply need direction: what flowers to buy, how to combine colour and texture, how to make the most of your space. Joanne shares her expertise over a call, and you take it from there. Perfect for anyone styling their own event or celebration, and wanting to get it right.",
@@ -380,7 +380,7 @@
         "eyebrow": "Full project",
         "heading": "Enquire about a full project",
         "text": "No payment at this step. Joanne usually responds within 48 hours via text message or email.",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color4 }}",
         "padding_start": 100,
         "padding_end": 100
       }
